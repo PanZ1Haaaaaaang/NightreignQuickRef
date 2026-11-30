@@ -7,9 +7,10 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
+  '防御强度机制与格挡耗精说明',
   '渡夜者能力/技艺/绝招效果的 Smithbox 核验',
   '道具/采集效果补全与 Smithbox 核验',
-  '大盾数值 + 防御强度说明',
+  '大盾数值表',
   '夜王弱点累积值',
   '冲击力机制',
   '黑焰烧血机制',
@@ -30,7 +31,7 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
   },
   {
     page: '机制',
-    items: ['大盾与防御强度待补充'],
+    items: ['大盾数值待核对'],
   },
   {
     page: '游戏机制',

@@ -699,17 +699,21 @@ export interface GuardMechanicEntry {
   name: string;
   type: '1类' | '2类';
   effect: string;
-  /** 解包 = 已用 Smithbox 核对；社区 = 来自社区旧表；待核对 = 数值已知过时但尚未核对 */
-  source: '解包' | '社区' | '待核对';
+  source: '解包' | '社区';
 }
 
 export interface GuardMechanicData {
-  meta: { source: string; verifiedAt: string; note: string };
+  meta: { source: string; verifiedAt: string };
   intro: string;
   types: { key: string; desc: string }[];
+  calculation: {
+    formula: string;
+    example: string;
+    examples: { setup: string; result: string }[];
+  };
   entries: GuardMechanicEntry[];
   upgrade: { note: string; columns: string[]; rows: string[][] };
-  notes: string[];
+  notes: { title: string; desc: string }[];
 }
 
 // ===== 黑夜入侵者武器词条（src/data/zh-CN/invader-affixes.json） =====

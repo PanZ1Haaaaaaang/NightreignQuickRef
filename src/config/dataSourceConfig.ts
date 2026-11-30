@@ -23,6 +23,12 @@ export interface DataSourceGroup {
   showDivider?: boolean;
 }
 
+export const GUARD_BOOST_REFERENCE: DataSourceItem = {
+  title: '防御强度与格挡耗精的玩家实测',
+  url: 'https://www.reddit.com/r/Nightreign/comments/1tjahzv/',
+  icon: 'link',
+};
+
 /**
  * 数据来源链接配置
  * 按分组组织，支持自动添加分隔线
@@ -178,6 +184,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
     name: '其他资源',
     showDivider: true,
     items: [
+      GUARD_BOOST_REFERENCE,
       {
         title: '黑夜君临官方网站（新闻 / 维护公告）',
         url: 'https://nightreign.eldenring.jp/news.html',

@@ -4,6 +4,7 @@ import type { TableColumnsType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import Panel from '@/components/common/Panel';
+import { GUARD_BOOST_REFERENCE } from '@/config/dataSourceConfig';
 import shieldData from '@/data/zh-CN/greatshields.json';
 import mechanicJson from '@/data/zh-CN/guard-boost-mechanics.json';
 import type { DamageType, GuardMechanicData } from '@/types';
@@ -13,7 +14,7 @@ import styles from './greatShieldView.module.css';
 const GUARDIAN_SHIELD = '守护者的大盾';
 
 // 防御强度机制（数据见 src/data/zh-CN/guard-boost-mechanics.json）
-const MECHANIC = mechanicJson as unknown as GuardMechanicData;
+const MECHANIC = mechanicJson as GuardMechanicData;
 
 interface ShieldRow {
   name: string;
@@ -104,9 +105,6 @@ const NUMBER_COLUMNS: NumberColumn[] = [
   { key: 'holy', title: '神圣抗性', damageType: 'holy' },
 ];
 
-/**
- * 大盾页面：左侧数值表（图片列先留空，后续补图），右侧「防御强度机制」占位。
- */
 const GreatShieldView: React.FC = () => {
   const dataSource = useMemo(() => shieldData as ShieldRow[], []);
 
@@ -198,6 +196,29 @@ const GreatShieldView: React.FC = () => {
             ))}
           </ul>
 
+          <h4 className={styles.mechSubtitle}>格挡耗精怎么算</h4>
+          <p className={styles.mechFormula}>{MECHANIC.calculation.formula}</p>
+          <p className={styles.mechIntro}>{MECHANIC.calculation.example}</p>
+          <table className={styles.mechTable}>
+            <thead>
+              <tr>
+                <th scope="col">生效配置</th>
+                <th scope="col">每次格挡耗精</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MECHANIC.calculation.examples.map(({ setup, result }) => (
+                <tr key={setup}>
+                  <th scope="row" className={styles.mechSetup}>
+                    {setup}
+                  </th>
+                  <td>{result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h4 className={styles.mechSubtitle}>防御强度与耗精的来源</h4>
           <table className={styles.mechTable}>
             <thead>
               <tr>
@@ -242,12 +263,23 @@ const GreatShieldView: React.FC = () => {
             </tbody>
           </table>
           <div className={styles.note}>{MECHANIC.upgrade.note}</div>
+          <h4 className={styles.mechSubtitle}>格挡规则与例外</h4>
           <ul className={styles.mechNotes}>
-            {MECHANIC.notes.map((note) => (
-              <li key={note}>{note}</li>
+            {MECHANIC.notes.map(({ title, desc }) => (
+              <li key={title}>
+                <b>{title}</b> {desc}
+              </li>
             ))}
           </ul>
-          <div className={styles.note}>{MECHANIC.meta.source}</div>
+          <div className={styles.note}>
+            <div>
+              {MECHANIC.meta.source} · 核验于{' '}
+              <time dateTime={MECHANIC.meta.verifiedAt}>{MECHANIC.meta.verifiedAt}</time>
+            </div>
+            <a href={GUARD_BOOST_REFERENCE.url} target="_blank" rel="noopener noreferrer">
+              {GUARD_BOOST_REFERENCE.title}
+            </a>
+          </div>
         </Panel>
       </div>
     </div>
