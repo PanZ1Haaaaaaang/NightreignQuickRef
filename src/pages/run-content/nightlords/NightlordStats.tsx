@@ -7,6 +7,7 @@ import { getAbsorptionClass, getResistanceClass } from '@/components/common/comb
 import tableStyles from '@/components/common/combatTable.module.css';
 import bossData from '@/data/zh-CN/nightlords.json';
 import type { BossData } from '@/types';
+import NightlordPoiseTable from './NightlordPoiseTable';
 import styles from './nightlordStats.module.css';
 import nightOfTheBeast from '@/assets/BossRelics/night-of-the-beast.avif';
 import darkNightOfTheBaron from '@/assets/BossRelics/dark-night-of-the-baron.avif';
@@ -24,20 +25,6 @@ const nightlordRows: BossData[] = bossData;
 const NightlordStats = () => {
   const [playerCount, setPlayerCount] = useState<number>(1); // 添加人数选择状态
   const [deepNightDepth, setDeepNightDepth] = useState<number>(0); // 0=普通，1~5=深夜深度
-
-  // 计算韧性函数
-  const calculatePoise = (basePoise: number, record: BossData): number | string => {
-    const poiseMultipliers = {
-      1: 1, // 单人
-      2: 1.82, // 双人
-      3: 3.33, // 三人
-    };
-    const scaledPoise = basePoise * poiseMultipliers[playerCount as keyof typeof poiseMultipliers];
-    if (deepNightDepth === 0) return Math.round(scaledPoise);
-    const damageRate = record.deepNightPoiseDamageRate?.[deepNightDepth - 1] ?? 1;
-    const dlcMultiplier = record.deepNightDlcPoiseMultiplier ?? 1;
-    return (scaledPoise / damageRate / dlcMultiplier).toFixed(2);
-  };
 
   // 计算抗性函数
   const calculateResistance = (baseResistance: number | string): number | string => {
@@ -101,12 +88,6 @@ const NightlordStats = () => {
 
   const resistanceFooter = () => (
     <div className="footer-text">
-      <div>
-        ◦ 韧性倍率：单人100%，双人182%，三人333%｜ 普通韧性 = 基础韧性 × 韧性倍率 ｜ 永夜王韧性 = 永夜王韧性 × 韧性倍率
-      </div>
-      {deepNightDepth > 0 && (
-        <div>◦ 深夜韧性 = 韧性 × 人数倍率 ÷ 削韧承受倍率（0.88~0.84）；DLC 夜王再 ÷1.136（合体安定者除外）</div>
-      )}
       <div>◦ 抗性(异常耐受上限)倍率：单人100%，双人267%，三人400%｜ 抗性 = 基础抗性 × 抗性倍率</div>
     </div>
   );
@@ -421,37 +402,6 @@ const NightlordStats = () => {
       render: (text) => <strong>{text}</strong>,
     },
     {
-      title: `韧性(${playerCount}人${deepNightDepth > 0 ? `·深度${deepNightDepth}` : ''})`,
-      children: [
-        {
-          title: '基础韧性',
-          dataIndex: 'basePoise',
-          key: 'basePoise',
-          width: 70,
-          align: 'center',
-          render: (value, record) => {
-            if (typeof value === 'number') {
-              return <span className={styles.healthBase}>{calculatePoise(value, record)}</span>;
-            }
-            return <span className={styles.healthBase}>{value}</span>;
-          },
-        },
-        {
-          title: '永夜王韧性',
-          dataIndex: 'nightreignPoise',
-          key: 'nightreignPoise',
-          width: 80,
-          align: 'center',
-          render: (value, record) => {
-            if (typeof value === 'number') {
-              return <span className={styles.healthNightreign}>{calculatePoise(value, record)}</span>;
-            }
-            return <span className={styles.healthNightreign}>{value}</span>;
-          },
-        },
-      ],
-    },
-    {
       title: `抗性 (${playerCount}人)`,
       children: [
         {
@@ -576,7 +526,7 @@ const NightlordStats = () => {
           <Radio.Button value={2}>双人模式</Radio.Button>
           <Radio.Button value={3}>三人模式</Radio.Button>
         </Radio.Group>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className={styles.depthControl}>
           <span style={{ color: 'var(--theme-text-secondary, #999)', fontSize: '13px' }}>深夜深度</span>
           <Segmented
             value={deepNightDepth}
@@ -614,6 +564,7 @@ const NightlordStats = () => {
         bordered
         footer={resistanceFooter}
       />
+      <NightlordPoiseTable bosses={nightlordRows} playerCount={playerCount} deepNightDepth={deepNightDepth} />
     </div>
   );
 };

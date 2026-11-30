@@ -26,3 +26,34 @@
 body[tomato-theme='dark'] .healthNightreign {
   color: #b240ff !important; /* 浅紫色 - 深色模式下更清晰 */
 }
+
+.poiseSection {
+  margin-block-start: 24px;
+}
+
+.depthControl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.poiseForm {
+  color: var(--theme-text-secondary);
+  font-size: 12px;
+}
+
+.poiseNotes {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px 0;
+}
+
+.poiseNotes dt {
+  font-weight: 600;
+}
+
+.poiseNotes dd {
+  margin-inline-start: 0;
+}

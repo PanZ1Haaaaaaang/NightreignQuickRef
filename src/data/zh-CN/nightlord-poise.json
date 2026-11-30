@@ -1,0 +1,423 @@
+{
+  "multiplayerDamageAndRecoveryRates": {
+    "7767": [
+      1,
+      0.55,
+      0.3
+    ],
+    "98818": [
+      1,
+      0.7,
+      0.55
+    ],
+    "98822": [
+      1,
+      0.75,
+      0.5
+    ]
+  },
+  "forms": [
+    {
+      "bossId": 1,
+      "form": "普通 / 永夜开场（含分身）",
+      "npcParamIds": [
+        75000020,
+        75001020,
+        75002020,
+        75003020,
+        75000210,
+        75002210,
+        75003210
+      ],
+      "basePoise": 120,
+      "recoveryTimeCorrection": 0.84615386,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 1,
+      "form": "永夜强化后（本体）",
+      "npcParamIds": [
+        75000210
+      ],
+      "basePoise": 120,
+      "recoveryTimeCorrection": 0.84615386,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 0.95,
+      "notes": "部分动作另有 60 点打断韧性。常规永夜分身也受到 ×0.85 的削韧。"
+    },
+    {
+      "bossId": 2,
+      "form": "普通 / 永夜开场",
+      "npcParamIds": [
+        75100020,
+        75110010
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": 1.3076923,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 2,
+      "form": "永夜强化后",
+      "npcParamIds": [
+        75110010
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": 1.3076923,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 0.95,
+      "notes": "部分动作另有 30 或 50 点打断韧性。"
+    },
+    {
+      "bossId": 3,
+      "form": "普通 / 永夜开场（含合体）",
+      "npcParamIds": [
+        75200020,
+        75200110,
+        75200120
+      ],
+      "basePoise": 100,
+      "recoveryTimeCorrection": 0.53846157,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 3,
+      "form": "永夜分离后",
+      "npcParamIds": [
+        75200030
+      ],
+      "basePoise": 100,
+      "recoveryTimeCorrection": 0.53846157,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 1.117647
+    },
+    {
+      "bossId": 4,
+      "form": "普通 / 永夜开场（含合体）",
+      "npcParamIds": [
+        75300010,
+        75300110,
+        75300120
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": 1.3076923,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 4,
+      "form": "永夜分离后",
+      "npcParamIds": [
+        75300020
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": 1.3076923,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 1.117647
+    },
+    {
+      "bossId": 5,
+      "form": "永夜登场后",
+      "npcParamIds": [
+        75210010
+      ],
+      "basePoise": 100,
+      "recoveryTimeCorrection": 0.53846157,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 0.95
+    },
+    {
+      "bossId": 6,
+      "form": "普通",
+      "npcParamIds": [
+        75400020
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": -1.0,
+      "recoveryRate": 0.0,
+      "multiplayerCorrectionId": 7767,
+      "notes": "部分动作另有 60 点打断韧性。"
+    },
+    {
+      "bossId": 7,
+      "form": "永夜一阶段",
+      "npcParamIds": [
+        75400100
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": -1.0,
+      "recoveryRate": 0.0,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 6,
+      "form": "永夜二阶段",
+      "npcParamIds": [
+        75410000
+      ],
+      "basePoise": 600,
+      "recoveryTimeCorrection": -1.0,
+      "recoveryRate": 0.0,
+      "multiplayerCorrectionId": 7767,
+      "notes": "部分动作另有 40 点打断韧性。"
+    },
+    {
+      "bossId": 8,
+      "form": "普通",
+      "npcParamIds": [
+        75600020
+      ],
+      "basePoise": 120,
+      "recoveryTimeCorrection": 0.8462,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 8,
+      "form": "永夜一阶段",
+      "npcParamIds": [
+        75610010
+      ],
+      "basePoise": 120,
+      "recoveryTimeCorrection": 0.2308,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "recoveryEffectRate": 1
+    },
+    {
+      "bossId": 8,
+      "form": "永夜二阶段",
+      "npcParamIds": [
+        75610010
+      ],
+      "basePoise": 120,
+      "recoveryTimeCorrection": 0.2308,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "recoveryEffectRate": 1,
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 0.95
+    },
+    {
+      "bossId": 9,
+      "form": "普通 / 永夜开场",
+      "npcParamIds": [
+        76000010,
+        76001010
+      ],
+      "basePoise": 155,
+      "recoveryTimeCorrection": 1.3846154,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "notes": "部分动作另有打断韧性，雷电可提高部分动作的削韧。"
+    },
+    {
+      "bossId": 9,
+      "form": "永夜强化后",
+      "npcParamIds": [
+        76001010
+      ],
+      "basePoise": 155,
+      "recoveryTimeCorrection": 1.3846154,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "notes": "部分动作另有打断韧性，雷电可提高部分动作的削韧。",
+      "phaseDamageRate": 0.85,
+      "deepNightPhaseDamageRate": 0.95
+    },
+    {
+      "bossId": 10,
+      "form": "普通",
+      "npcParamIds": [
+        49000010
+      ],
+      "basePoise": 160,
+      "recoveryTimeCorrection": 1.4615384,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 10,
+      "form": "永夜一阶段",
+      "npcParamIds": [
+        49010010
+      ],
+      "basePoise": 160,
+      "recoveryTimeCorrection": 3.7209303,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 10,
+      "form": "永夜二阶段",
+      "npcParamIds": [
+        49010010
+      ],
+      "basePoise": 160,
+      "recoveryTimeCorrection": 3.7209303,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "phaseDamageRate": 0.35,
+      "deepNightPhaseDamageRate": 0.95,
+      "notes": "转阶段施法期间可免受削韧。"
+    },
+    {
+      "bossId": 11,
+      "form": "普通",
+      "npcParamIds": [
+        75800010
+      ],
+      "basePoise": 130,
+      "recoveryTimeCorrection": 1.0,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 12,
+      "form": "普通",
+      "npcParamIds": [
+        75802010
+      ],
+      "basePoise": 130,
+      "recoveryTimeCorrection": 1.0,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767
+    },
+    {
+      "bossId": 14,
+      "form": "普通 / 永夜开场",
+      "npcParamIds": [
+        76200010,
+        76200020,
+        76200030,
+        76200040,
+        76200050,
+        76200060,
+        76200070,
+        76200310,
+        76200320,
+        76200330,
+        76200340,
+        76200350,
+        76200360,
+        76200370
+      ],
+      "basePoise": 75,
+      "recoveryTimeCorrection": 0.15384616,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "dlcCorrection": true
+    },
+    {
+      "bossId": 15,
+      "form": "普通头领",
+      "npcParamIds": [
+        76200010,
+        76200020,
+        76200030,
+        76200040,
+        76200050,
+        76200060,
+        76200070
+      ],
+      "basePoise": 75,
+      "recoveryTimeCorrection": 0.15384616,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "dlcCorrection": true,
+      "phaseDamageRate": 0.75,
+      "notes": "头领持有 60606，75 ÷ 0.75 = 100。此数值尚未计入通用 DLC 和人数补正。"
+    },
+    {
+      "bossId": 14,
+      "form": "永夜疯癫个体",
+      "npcParamIds": [
+        76200210,
+        76200220,
+        76200230,
+        76200240,
+        76200250,
+        76200260,
+        76200270
+      ],
+      "basePoise": 75,
+      "recoveryTimeCorrection": 0.15384616,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 98818,
+      "dlcCorrection": true,
+      "notes": "复活强化提高个体打出的削韧，回韧速度按疯癫个体计算。"
+    },
+    {
+      "bossId": 16,
+      "form": "永夜合体",
+      "npcParamIds": [
+        46410010
+      ],
+      "basePoise": 120,
+      "recoveryTimeCorrection": 0.84615386,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 98822,
+      "notes": "使用独立韧性条和多人补正。"
+    },
+    {
+      "bossId": 17,
+      "form": "一阶段",
+      "npcParamIds": [
+        76100010
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": 1.3076923,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "dlcCorrection": true
+    },
+    {
+      "bossId": 18,
+      "form": "二阶段",
+      "npcParamIds": [
+        76100010
+      ],
+      "basePoise": 150,
+      "recoveryTimeCorrection": 1.3076923,
+      "recoveryRate": 0.29,
+      "multiplayerCorrectionId": 7767,
+      "dlcCorrection": true,
+      "notes": "远征中由同一个实体进入二阶段，沿用基础回韧参数。"
+    }
+  ],
+  "notes": [
+    {
+      "title": "利普拉 · 韧性与战斗阶段",
+      "description": "触发发狂是否清空此前累积的削韧，仍待实测。"
+    },
+    {
+      "title": "哈尔莫妮亚 · 共享血条",
+      "description": "每个个体分别计算韧性。界面上的共享血条是独立实体，没有可供削减的韧性。普通头领继承个体的回韧计时。永夜开场、疯癫个体、合体的韧性分别按上表计算。"
+    }
+  ],
+  "depthDamageRates": [
+    1,
+    0.88,
+    0.87,
+    0.86,
+    0.85,
+    0.84
+  ],
+  "dlcDamageRates": {
+    "standard": 0.88,
+    "deepNight": 0.99968
+  }
+}
