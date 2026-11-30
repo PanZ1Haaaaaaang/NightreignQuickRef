@@ -44,15 +44,17 @@ export const getResistanceClass = (value: number | string): string => {
   }
 
   const numValue = typeof value === 'string' ? parseInt(value) : value;
+  if (!Number.isFinite(numValue)) {
+    return '';
+  }
 
   if (numValue <= 154) {
     return styles.resistanceLow;
-  } else if (numValue <= 252) {
-    return styles.resistanceMedium;
-  } else if (numValue <= 542) {
-    return styles.resistanceHigh;
   }
-  return '';
+  if (numValue <= 252) {
+    return styles.resistanceMedium;
+  }
+  return styles.resistanceHigh;
 };
 
 // 吸收率 → 颜色类名

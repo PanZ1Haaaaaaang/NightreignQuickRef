@@ -7,6 +7,7 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
+  '夜王韧性系统',
   '永夜利普拉技能的参数与战斗事件核验',
   '防御强度机制与格挡耗精说明',
   '渡夜者能力/技艺/绝招效果的 Smithbox 核验',
