@@ -15,7 +15,8 @@ import type {
   InvaderWeaponAffixData,
 } from '@/types';
 import { POTENTIAL_POOL_LABEL } from '@/config/potentialPoolConfig';
-import { TERRAIN_OPTIONS, terrainOf, type TerrainKey } from './terrainConfig';
+import type { TerrainKey } from '@/config/terrainConfig';
+import { TERRAIN_OPTIONS, terrainOf } from './terrainConfig';
 import {
   adjustSegmentPercents,
   calcDiscovery,

@@ -1,25 +1,5 @@
 import type { DropGroup } from '@/types';
-
-/** 特殊地形：游戏内英文名 / 中文名 / 页面下拉用的常见叫法 */
-export type TerrainKey = 'mountaintop' | 'crater' | 'rottedWoods' | 'shroudedCity' | 'greatHollow';
-
-export interface TerrainMeta {
-  key: TerrainKey;
-  /** 游戏内英文名 */
-  en: string;
-  /** 游戏内中文名 */
-  zh: string;
-  /** 玩家常用叫法（「特殊地形」下拉里显示这个） */
-  commonName: string;
-}
-
-export const TERRAIN_CONFIG: TerrainMeta[] = [
-  { key: 'mountaintop', en: 'Mountaintop', zh: '山顶', commonName: '山顶' },
-  { key: 'crater', en: 'The Crater', zh: '火山口', commonName: '火山' },
-  { key: 'rottedWoods', en: 'Rotted Woods', zh: '腐败森林', commonName: '腐败森林' },
-  { key: 'shroudedCity', en: 'Noklateo, the Shrouded City', zh: '隐城诺克拉提奥', commonName: '隐城' },
-  { key: 'greatHollow', en: 'The Great Hollow', zh: '大空洞', commonName: '大空洞' },
-];
+import { TERRAIN_CONFIG, type TerrainKey } from '@/config/terrainConfig';
 
 export const TERRAIN_OPTIONS = TERRAIN_CONFIG.map(({ key, commonName }) => ({ value: key, label: commonName }));
 

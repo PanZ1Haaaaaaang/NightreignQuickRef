@@ -12,6 +12,7 @@ import { SearchOutlined } from '@ant-design/icons';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
+import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { DEEP_NIGHT_IN_GAME_TYPE_ORDER } from '@/config/entryTypeConfig';
 import { POTENTIAL_POOL_TAGS } from '@/config/potentialPoolConfig';
@@ -506,6 +507,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
         item.name || '',
         item.effect || '',
         item.type || '',
+        item.region || '',
         item.singleGridQty?.toString() || '',
       ].map((field) => String(field).toLowerCase());
 
@@ -866,18 +868,17 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
       sortOrder: sortedInfo.columnKey === 'type' ? sortedInfo.order : null,
     },
     {
-      title: '单格数量',
+      title: '单格数量 / 采集区域',
       dataIndex: 'singleGridQty',
       key: 'singleGridQty',
-      width: '8%',
+      width: 145,
       align: 'center',
-      render: (text) => text || '-',
+      render: (text, item) => (item.region ? <SpecialTerrainTag name={item.region} /> : text || '-'),
     },
     {
       title: '效果',
       dataIndex: 'effect',
       key: 'effect',
-      width: '70%',
       render: (text) => renderImpulseText(text || '-'),
     },
   ];
@@ -1128,7 +1129,10 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
 
     // 道具效果表格 footer
     const itemEffectFooter = () => (
-      <div className="footer-text">表内所有攻击力、异常值全部为固定值，不随等级成长，不吃任何补正。</div>
+      <div className="footer-text">
+        <div>基础道具效果与单格数量按 Smithbox 导出的参数核对。道具升阶见「角色数据」中的「学者携物知识」。</div>
+        <div>投掷物等的攻击力沿用参数基数 ×0.6 向下取整的展示口径。实战扣血还受目标防御与减伤影响。</div>
+      </div>
     );
 
     return (
@@ -1140,6 +1144,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
         onPageSizeChange={setPageSize}
         rowKey="name"
         onChange={handleItemEffectTableChange}
+        scroll={{ x: 600 }}
         size="small"
         bordered
         loading={data.loading}
@@ -1173,7 +1178,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
             <div className="filter-controls">
               <CustomSearch
                 key={paginationReset}
-                placeholder={`搜索 ${tabKey} 关键字`}
+                placeholder="搜索名称、效果或采集区域"
                 value={searchKeyword}
                 onChange={setSearchKeyword}
                 className="custom-search-input"

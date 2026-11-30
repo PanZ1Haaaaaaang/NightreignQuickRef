@@ -55,6 +55,7 @@ export interface ItemEffect {
   effect: string;
   singleGridQty: string;
   type: string;
+  region?: string;
 }
 
 // 缓存数据类型

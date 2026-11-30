@@ -3,6 +3,7 @@ import { Button, Space, Spin, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { Line } from '@ant-design/plots';
 import { throttle } from 'lodash';
+import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
 import { typeColorMap } from '@/types';
 import type { EntryData } from '@/types';
 import DataManager from '@/utils/dataManager';
@@ -32,10 +33,7 @@ const curseData = [
   { rune: '1500000', damageIncrease: 97.26 },
 ];
 
-const getTypeColor = (type: string | null | undefined): string => {
-  if (!type) return 'default';
-  return typeColorMap[type] || 'default';
-};
+const terrainTypePrefix = '特殊地形：';
 
 const specialEventColumns: ColumnsType<EntryData> = [
   {
@@ -60,7 +58,13 @@ const specialEventColumns: ColumnsType<EntryData> = [
     key: 'entry_type',
     align: 'center',
     width: '15%',
-    render: (text) => (text ? <Tag color={getTypeColor(text)}>{text}</Tag> : '-'),
+    render: (text: EntryData['entry_type']) => {
+      if (!text) return '-';
+      if (text.startsWith(terrainTypePrefix)) {
+        return <SpecialTerrainTag name={text.slice(terrainTypePrefix.length)} label={text} />;
+      }
+      return <Tag color={typeColorMap[text] || 'default'}>{text}</Tag>;
+    },
     sorter: (a, b) => {
       const typeA = a.entry_type || '';
       const typeB = b.entry_type || '';

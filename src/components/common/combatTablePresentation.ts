@@ -1,3 +1,4 @@
+import { findSpecialTerrain } from '@/config/terrainConfig';
 import styles from './combatTable.module.css';
 
 const locationColorMap: Record<string, string> = {
@@ -20,10 +21,6 @@ const locationColorMap: Record<string, string> = {
   主城楼顶: 'gold',
   野外蓝名: 'blue',
   野外红名: 'red',
-  火山口: 'purple',
-  山顶: 'purple',
-  隐城: 'purple',
-  腐败森林: 'purple',
   第一夜: 'geekblue',
   第二夜: 'cyan',
   突发事件: 'yellow',
@@ -37,7 +34,7 @@ const locationColorMap: Record<string, string> = {
 // 位置 → Tag 颜色
 export const getLocationColor = (location: string | null | undefined): string => {
   if (!location) return 'default';
-  return locationColorMap[location] || 'default';
+  return findSpecialTerrain(location)?.color ?? locationColorMap[location] ?? 'default';
 };
 
 // 抗性数值 → 颜色类名

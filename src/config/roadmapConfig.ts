@@ -7,6 +7,7 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
+  '道具/采集效果补全与 Smithbox 核验',
   '大盾数值 + 防御强度说明',
   '夜王弱点累积值',
   '冲击力机制',
@@ -46,9 +47,5 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
   {
     page: '永夜利普拉技能',
     items: ['待验证'],
-  },
-  {
-    page: '道具/采集效果',
-    items: ['待补充'],
   },
 ];
