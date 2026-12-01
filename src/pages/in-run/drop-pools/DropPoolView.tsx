@@ -44,12 +44,13 @@ const kindLabel = (kind: string) => DATA.meta.kinds[kind as keyof typeof DATA.me
 /**
  * 当前状态下这颗球实际展示的选项：
  * - 普通模式：普通掉落
- * - 深夜 · 普通据点：沿用普通掉落
+ * - 深夜 · 普通据点：优先使用深夜专用掉落，否则沿用普通掉落
  * - 深夜 · 变异据点：+10 那套（选项数不变，池子升级）
  * - 深夜 · 入侵据点：+50 那套（要塞 / 教堂变成 3 个选项，boss 只用这套池）
  */
 const optionsOf = (group: DropGroup, nightMode: boolean, nightState: NightState) => {
   if (nightMode) {
+    if (nightState === 'normal' && group.deepNightOptions?.length) return group.deepNightOptions;
     if (nightState === 'mutation' && group.mutationOptions?.length) return group.mutationOptions;
     if (nightState === 'invasion' && group.invasionOptions?.length) return group.invasionOptions;
   }
@@ -62,9 +63,11 @@ const hasState = (group: DropGroup, nightState: NightState) => {
   return true;
 };
 
-/** 当前展示的选项里是否能出金：只要有权重带金武器池 / 金角色池就算 */
+/** 当前展示的选项里是否能出金，包括金武器池及单件金武。 */
 const hasGoldDrop = (options: DropOption[]) =>
-  options.some((option) => option.segments.some(([, kind]) => kind === 'goldWeapon' || kind === 'goldChar'));
+  options.some((option) =>
+    option.segments.some(([, kind]) => kind === 'goldWeapon' || kind === 'goldChar' || kind === 'goldWeaponItem'),
+  );
 
 /**
  * 单个槽位：百分比 + 掉落类型
@@ -101,7 +104,10 @@ const SegmentChip: React.FC<{
   } else if (kind === 'redWeaponItem') {
     label = note ? `${note}（诅咒）` : kindLabel(kind);
     className = KIND_CLASS[kind] ?? '';
-  } else if ((kind === 'specialBuff' || kind === 'weaponItem') && note) {
+  } else if (
+    (kind === 'specialBuff' || kind === 'weaponItem' || kind === 'goldWeaponItem' || kind === 'goods') &&
+    note
+  ) {
     label = note;
   } else if (kind === 'accessory' && note) {
     label = `护符池（${note}）`;
@@ -322,7 +328,7 @@ const DropPoolView: React.FC = () => {
       // 特殊地形（火山 / 山顶 / 隐城 / 大空洞）
       if (terrain && terrainOf(group) !== terrain) return false;
       const options = optionsOf(group, night, nightState);
-      // 只看能出金：当前展示的选项里带金武器池 / 金角色池
+      // 只看能出金：当前展示的选项里有任意金武器来源
       if (goldOnly && !hasGoldDrop(options)) return false;
       if (search) {
         const ids = options.map((option) => String(option.id));
@@ -379,8 +385,9 @@ const DropPoolView: React.FC = () => {
           <div className={styles.introDesc}>
             <div>∘ 普通模式：据点 / 精英的普通掉落，选项数量 2~3 个。</div>
             <div>
-              ∘ 深夜模式：据点分三种状态 —— 普通据点沿用普通掉落；「变异」指红皮怪，选项数量不变、池子升级；
-              「入侵」（灾域）会让 要塞 / 教堂的球变成 3 个选项，且 boss 只使用入侵那套池。
+              ∘
+              深夜模式：普通据点通常沿用普通掉落，远古魔法师塔有专用深夜掉落。「变异」指红皮怪，选项数量不变、池子升级。
+              「入侵」（灾域）会让要塞和教堂的球变成 3 个选项，首领使用入侵池。
             </div>
             <div>
               ∘ 深夜 · 入侵据点还会出现「黑夜入侵者」：大教堂、小型要塞固定单入侵者，其他据点均为双入侵者； 固定 2

@@ -268,7 +268,7 @@ export const NAV_PAGES: NavPage[] = [
     slug: 'drop-pools',
     label: '掉落池',
     icon: '🎁',
-    desc: '133 组掉球的选项分布、概率与观察力模拟',
+    desc: '135 组掉球的选项分布、概率与观察力模拟',
     badges: ['局内'],
     group: '局内实战',
     sections: [{ key: '掉球总览', label: '🎁 掉落池总览', anchorId: 'drop-pool-top' }],

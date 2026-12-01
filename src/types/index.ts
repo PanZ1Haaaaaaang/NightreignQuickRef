@@ -332,6 +332,15 @@ export type DropKind =
   | 'narrowBlueChar'
   | 'narrowPurpleWeapon'
   | 'narrowRedWeapon'
+  | 'blueStaff'
+  | 'purpleStaff'
+  | 'redStaff'
+  | 'blueMagicWeapon'
+  | 'purpleMagicWeapon'
+  | 'redMagicWeapon'
+  | 'goldWeaponItem'
+  | 'tear'
+  | 'goods'
   | 'buff'
   | 'accessory'
   | 'wending'
@@ -346,10 +355,10 @@ export type DropKind =
 
 /**
  * 掉落段（紧凑数组，控制 JSON 体积）：[百分比, 掉落类型, 潜在能力池?, note?, detail?, luck?]
- * - kind 为上面的 22 种；标签文字在 `meta.kinds`
+ * - kind 的标签文字在 `meta.kinds`
  * - 第三项仅 buff 段有：normal / purple / night1 / night1b / night2（见 config/potentialPoolConfig.ts）
  * - 第四项 note：元素变体（出血 / 冻伤 / 火焰…）、护符分类、特殊效果名等，部分 kind 会把它当标签
- * - 第五项 detail：悬停说明，只放池内拆分比例（癫火武器段放具体武器名）
+ * - 第五项 detail：悬停说明，如池内拆分比例或条目范围
  * - 第六项 luck：1 = 该槽位受「观察力」影响（解包 ItemLotParam_enemy 的 enableLuck），观察力越高权重越高
  */
 export type DropSegment = [
@@ -734,6 +743,8 @@ export interface DropGroup {
   invader?: boolean;
   /** 普通掉落 */
   options: DropOption[];
+  /** 深夜 · 普通据点的专用掉落。省略时沿用普通模式。 */
+  deepNightOptions?: DropOption[];
   /** 深夜 · 变异（红皮怪）：选项数不变，池子升级 */
   mutationOptions?: DropOption[];
   /** 深夜 · 入侵（灾域）：要塞 / 教堂变成 3 选项，boss 只用这套池 */
