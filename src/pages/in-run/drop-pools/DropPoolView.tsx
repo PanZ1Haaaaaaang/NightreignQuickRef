@@ -15,7 +15,7 @@ import type {
   InvaderWeaponAffixData,
 } from '@/types';
 import { POTENTIAL_POOL_LABEL } from '@/config/potentialPoolConfig';
-import { MAGE_TOWER_TALISMAN_SOURCE } from '@/config/talismanCategoryConfig';
+import { TALISMAN_DROP_POOLS } from '@/config/talismanCategoryConfig';
 import type { TerrainKey } from '@/config/terrainConfig';
 import { TERRAIN_OPTIONS, terrainOf } from './terrainConfig';
 import {
@@ -28,7 +28,7 @@ import {
 import { BASE_POOL_KINDS, KIND_CLASS } from './poolKinds';
 import BasePoolDrawer from './BasePoolDrawer';
 import PotentialPoolDrawer from './PotentialPoolDrawer';
-import TalismanPoolDrawer from './TalismanPoolDrawer';
+import TalismanPoolDrawer, { type TalismanPoolSelection } from './TalismanPoolDrawer';
 import DiscoveryDrawer from './DiscoveryDrawer';
 import styles from './dropPoolView.module.css';
 
@@ -86,7 +86,7 @@ const SegmentChip: React.FC<{
   adjustedPercent?: number;
   onPoolClick?: (kind: string) => void;
   onBuffClick?: (pool: string) => void;
-  onTalismanPoolClick?: (percent: number) => void;
+  onTalismanPoolClick?: (pool: TalismanPoolSelection) => void;
   /** 入侵者武器：该武器的词条概率（只在「选项 1」的武器槽位上带） */
   affixes?: InvaderWeaponAffix[];
   /** 词条池 ID（AttachEffectTableParam），显示在 tooltip 里便于核对 */
@@ -118,13 +118,14 @@ const SegmentChip: React.FC<{
 
   const canOpenBasePool = BASE_POOL_KINDS.has(kind) && Boolean(onPoolClick);
   const canOpenBuff = kind === 'buff' && pool && onBuffClick;
-  const canOpenTalismanPool = kind === 'accessory' && note === MAGE_TOWER_TALISMAN_SOURCE && onTalismanPoolClick;
+  const talismanPoolName = kind === 'accessory' ? TALISMAN_DROP_POOLS.find((name) => name === note) : undefined;
+  const canOpenTalismanPool = talismanPoolName && onTalismanPoolClick;
   const openPool = canOpenBasePool
     ? () => onPoolClick?.(kind)
     : canOpenBuff
       ? () => onBuffClick(pool)
       : canOpenTalismanPool
-        ? () => onTalismanPoolClick(adjustedPercent ?? percent)
+        ? () => onTalismanPoolClick({ name: talismanPoolName, percent: adjustedPercent ?? percent, detail })
         : undefined;
   const chipClass = `${styles.segment} ${className}`;
 
@@ -204,7 +205,7 @@ const DropCard: React.FC<{
   nightState: NightState;
   onPoolClick?: (kind: string) => void;
   onBuffClick?: (pool: string) => void;
-  onTalismanPoolClick: (percent: number) => void;
+  onTalismanPoolClick: (pool: TalismanPoolSelection) => void;
   /** 观察力模拟：换算后的槽位权重，100 时不做换算 */
   discovery: number;
 }> = ({ group, nightMode, nightState, onPoolClick, onBuffClick, onTalismanPoolClick, discovery }) => {
@@ -297,7 +298,9 @@ const DropPoolView = () => {
   /** 潜在能力池明细：当前池 key（normal / purple / …） */
   const [buffOpen, setBuffOpen] = useState(false);
   const [buffPool, setBuffPool] = useState<string | null>(null);
-  const [talismanPool, setTalismanPool] = useState({ open: false, percent: 0 });
+  const [talismanPool, setTalismanPool] = useState<{ open: boolean; selection?: TalismanPoolSelection }>({
+    open: false,
+  });
   /** 观察力模拟：来源选择 + 换算后的观察力 */
   const [discoveryOpen, setDiscoveryOpen] = useState(false);
   const [discoverySetup, setDiscoverySetup] = useState<DiscoverySetup>(() => {
@@ -514,7 +517,7 @@ const DropPoolView = () => {
                 nightState={nightState}
                 onPoolClick={openBasePool}
                 onBuffClick={openBuffPool}
-                onTalismanPoolClick={(percent) => setTalismanPool({ open: true, percent })}
+                onTalismanPoolClick={(selection) => setTalismanPool({ open: true, selection })}
                 discovery={discovery}
               />
             ))}

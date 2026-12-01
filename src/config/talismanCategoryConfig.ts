@@ -14,7 +14,9 @@ export interface TalismanCategoryMeta {
 
 export const MAGE_TOWER_TALISMAN_SOURCE = '魔法师塔';
 
-export const TALISMAN_CATEGORY_ORDER = [MAGE_TOWER_TALISMAN_SOURCE, '属性抗性类', '增伤类', '杂项类', '其他'] as const;
+export const TALISMAN_DROP_POOLS = [MAGE_TOWER_TALISMAN_SOURCE, '属性抗性类', '增伤类', '杂项类'] as const;
+export type TalismanDropPoolName = (typeof TALISMAN_DROP_POOLS)[number];
+export const TALISMAN_CATEGORY_ORDER = [...TALISMAN_DROP_POOLS, '其他'] as const;
 
 export const TALISMAN_CATEGORIES: Record<string, TalismanCategoryMeta> = {
   [MAGE_TOWER_TALISMAN_SOURCE]: {

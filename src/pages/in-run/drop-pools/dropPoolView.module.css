@@ -660,6 +660,17 @@ body[tomato-theme='dark'] .basePoolTable tr.basePoolActiveRow > td,
   flex-direction: column;
 }
 
+.talismanPoolCondition {
+  margin: 4px 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-bg-secondary);
+  color: var(--color-text-1);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .buffItem {
   padding: 10px 0;
   border-bottom: 1px solid var(--theme-border);

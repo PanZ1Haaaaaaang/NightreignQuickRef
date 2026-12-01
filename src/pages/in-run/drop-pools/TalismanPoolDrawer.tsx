@@ -1,18 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Drawer, Empty, Spin } from 'antd';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
-import { MAGE_TOWER_TALISMAN_SOURCE } from '@/config/talismanCategoryConfig';
+import { MAGE_TOWER_TALISMAN_SOURCE, type TalismanDropPoolName } from '@/config/talismanCategoryConfig';
 import { groupTalismanEntries, loadTalismanEntries } from '@/features/entries/talismanEntries';
 import type { EntryData } from '@/types';
 import styles from './dropPoolView.module.css';
 
+export interface TalismanPoolSelection {
+  name: TalismanDropPoolName;
+  percent: number;
+  detail?: string | null;
+}
+
 interface TalismanPoolDrawerProps {
   open: boolean;
   onClose: () => void;
-  percent: number;
+  selection?: TalismanPoolSelection;
 }
 
-const TalismanPoolDrawer = ({ open, onClose, percent }: TalismanPoolDrawerProps) => {
+const TalismanPoolDrawer = ({ open, onClose, selection }: TalismanPoolDrawerProps) => {
   const [entries, setEntries] = useState<EntryData[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -31,13 +37,16 @@ const TalismanPoolDrawer = ({ open, onClose, percent }: TalismanPoolDrawerProps)
     };
   }, [open, entries, failed]);
 
-  const talismans = useMemo(
-    () =>
-      groupTalismanEntries(entries ?? []).filter((effects) =>
-        effects.some(({ dropSources }) => dropSources?.includes(MAGE_TOWER_TALISMAN_SOURCE)),
+  const name = selection?.name;
+  const percent = selection?.percent ?? 0;
+  const talismans = useMemo(() => {
+    if (!entries || !name) return [];
+    return groupTalismanEntries(entries).filter((effects) =>
+      effects.some((effect) =>
+        name === MAGE_TOWER_TALISMAN_SOURCE ? effect.dropSources?.includes(name) : effect.category === name,
       ),
-    [entries],
-  );
+    );
+  }, [entries, name]);
 
   return (
     <Drawer
@@ -47,15 +56,16 @@ const TalismanPoolDrawer = ({ open, onClose, percent }: TalismanPoolDrawerProps)
       zIndex={1100}
       title={
         <div className={styles.basePoolTitle}>
-          <span className={styles.basePoolTitleMain}>护符池 · {MAGE_TOWER_TALISMAN_SOURCE}</span>
+          <span className={styles.basePoolTitleMain}>护符池 · {name}</span>
           <span className={styles.basePoolTitleSub}>
-            掉落选项有 {percent}% 概率出护符
+            该护符池有 {percent}% 概率出护符
             {talismans.length > 0 && ` · 共 ${talismans.length} 件`}
           </span>
         </div>
       }
       styles={{ body: { padding: '8px 16px 16px' } }}
     >
+      {selection?.detail && <div className={styles.talismanPoolCondition}>{selection.detail}</div>}
       {failed ? (
         <Empty description={<span role="alert">护符词条加载失败。</span>}>
           <Button type="primary" onClick={() => window.location.reload()}>
@@ -72,8 +82,8 @@ const TalismanPoolDrawer = ({ open, onClose, percent }: TalismanPoolDrawerProps)
       ) : (
         <>
           <div className={styles.buffEffect}>
-            池内各护符等权，每件约 {(100 / talismans.length).toFixed(2)}%，折合本选项约{' '}
-            {(percent / talismans.length).toFixed(2)}%。
+            池内各护符等权，每件约 {(100 / talismans.length).toFixed(2)}%
+            {percent < 100 && `，折合本选项约 ${(percent / talismans.length).toFixed(2)}%`}。
           </div>
           <div className={styles.buffList}>
             {talismans.map((effects) => (
