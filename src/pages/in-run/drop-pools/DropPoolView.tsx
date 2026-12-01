@@ -128,6 +128,9 @@ const SegmentChip: React.FC<{
         ? () => onTalismanPoolClick({ name: talismanPoolName, percent: adjustedPercent ?? percent, detail })
         : undefined;
   const chipClass = `${styles.segment} ${className}`;
+  const detailText = kind === 'flameWeapon' && detail ? `可能的武器：${detail}` : detail;
+  const luckHint = luck ? '受观察力影响：观察力越高，该槽位权重越高' : undefined;
+  const description = [detailText, luckHint].filter(Boolean).join(' ') || undefined;
 
   const chipContent = (
     <>
@@ -141,14 +144,19 @@ const SegmentChip: React.FC<{
     </>
   );
   const chip = openPool ? (
-    <button type="button" className={`${chipClass} ${styles.clickable}`} aria-haspopup="dialog" onClick={openPool}>
+    <button
+      type="button"
+      className={`${chipClass} ${styles.clickable}`}
+      aria-haspopup="dialog"
+      aria-description={description}
+      onClick={openPool}
+    >
       {chipContent}
     </button>
   ) : (
     <span className={chipClass}>{chipContent}</span>
   );
 
-  const detailText = kind === 'flameWeapon' && detail ? `可能的武器：${detail}` : detail;
   const clickHint = canOpenBasePool
     ? '点击查看基池对照表'
     : canOpenBuff
@@ -161,7 +169,7 @@ const SegmentChip: React.FC<{
       <div className={styles.tipBox}>
         {detailText && <div>{detailText}</div>}
         {clickHint && <div className={styles.tipHint}>{clickHint}</div>}
-        {luck ? <div className={styles.tipHint}>受观察力影响：观察力越高，该槽位权重越高</div> : null}
+        {luckHint && <div className={styles.tipHint}>{luckHint}</div>}
         {affixes && affixes.length > 0 ? (
           <div>
             <div className={styles.tipHint}>
@@ -187,7 +195,8 @@ const SegmentChip: React.FC<{
       <Tooltip
         title={tooltip}
         placement="bottom"
-        trigger={openPool ? ['hover', 'focus'] : 'hover'}
+        // 抽屉关闭后会将焦点还给按钮，提示仅由悬停触发。
+        trigger="hover"
         mouseEnterDelay={0.2}
         // 词条概率的列表用更宽的 tooltip，避免长词条名换行
         classNames={affixes && affixes.length > 0 ? { root: styles.affixTip } : undefined}
