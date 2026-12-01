@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Image, Input, Segmented, Select, Table, Tag } from 'antd';
+import { Collapse, Image, Input, Segmented, Select, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import weaknessJson from '@/data/zh-CN/boss-weaknesses.json';
@@ -9,27 +9,33 @@ import PagedTable from '@/components/common/PagedTable';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import StatusIcon from '@/components/common/StatusIcon';
 import beastImg from '@/assets/BossRelics/night-of-the-beast.avif';
+import championImg from '@/assets/BossRelics/night-of-the-champion.avif';
 import fathomImg from '@/assets/BossRelics/night-of-the-fathom.avif';
 import miasmaImg from '@/assets/BossRelics/night-of-the-miasma.avif';
 import demonImg from '@/assets/BossRelics/night-of-the-demon.avif';
 import lordImg from '@/assets/BossRelics/night-of-the-lord.avif';
 import dregsImg from '@/assets/BossRelics/the-night-of-dregs.avif';
+import balancersImg from '@/assets/BossRelics/the-will-of-the-balancers.avif';
 import styles from './weaknessSection.module.css';
 
 const BOSS_IMAGES = {
   beast: beastImg,
+  champion: championImg,
   fathom: fathomImg,
   miasma: miasmaImg,
   demon: demonImg,
   lord: lordImg,
   dregs: dregsImg,
+  balancers: balancersImg,
 };
 type PlayerCount = '1' | '2' | '3';
+type BuildupTab = 'actions' | 'arts' | 'spells' | 'items';
 
 interface BossWeaknessRow {
   boss: string;
   image: keyof typeof BOSS_IMAGES;
   stage: string;
+  attribute: string;
   single: string;
   duo: string;
   trio: string;
@@ -42,11 +48,15 @@ interface BuildupRow {
   value: string;
 }
 
+type InterruptRow = (typeof weaknessJson.interrupts)[number];
+
 interface WeaknessData {
   meta: { title: string; author: string; source: string; sourceUrl: string; videoUrl: string; note: string };
   intro: string;
-  notes: string[];
   bosses: BossWeaknessRow[];
+  mechanics: typeof weaknessJson.mechanics;
+  interrupts: InterruptRow[];
+  playerNotes: Record<BuildupTab, string>;
   actions: { columns: string[]; rows: string[][] };
   arts: BuildupRow[];
   spells: BuildupRow[];
@@ -54,6 +64,13 @@ interface WeaknessData {
 }
 
 const DATA = weaknessJson as unknown as WeaknessData;
+
+const videoUrl = (part: number, time?: number) => {
+  const url = new URL(DATA.meta.videoUrl);
+  url.searchParams.set('p', String(part));
+  if (time !== undefined) url.searchParams.set('t', String(time));
+  return url.toString();
+};
 
 /** 带「可变」等后缀的属性按主名上色。 */
 const ATTR_COLOR: Record<string, string> = {
@@ -135,6 +152,14 @@ const groupSpans = (rows: BossWeaknessRow[]) => {
 
 const PLAYER_LABEL: Record<PlayerCount, string> = { '1': '单人', '2': '双人', '3': '三人' };
 
+const INTERRUPT_COLUMNS: TableColumnsType<InterruptRow> = [
+  { title: '夜王', dataIndex: 'boss', width: 120 },
+  { title: '动作窗口', dataIndex: 'window', width: 230 },
+  { title: '单人基础值', dataIndex: 'poise', width: 100, align: 'center' },
+  { title: '属性加成与示例', dataIndex: 'bonus' },
+  { title: '多人修正', dataIndex: 'multiplayer', width: 165 },
+];
+
 const BuildupTable: React.FC<{
   rows: BuildupRow[];
   category: string;
@@ -181,7 +206,7 @@ const BuildupTable: React.FC<{
 
 const WeaknessSection: React.FC = () => {
   const [playerCount, setPlayerCount] = useState<PlayerCount>('1');
-  const [tab, setTab] = useState<'actions' | 'arts' | 'spells' | 'items'>('actions');
+  const [tab, setTab] = useState<BuildupTab>('actions');
   const [keyword, setKeyword] = useState('');
   const [damageTypes, setDamageTypes] = useState<string[]>([]);
 
@@ -211,6 +236,14 @@ const WeaknessSection: React.FC = () => {
     },
     { title: '阶段', dataIndex: 'stage', key: 'stage', width: 220 },
     {
+      title: '累积属性',
+      dataIndex: 'attribute',
+      key: 'attribute',
+      width: 105,
+      onCell: (_, index) => ({ rowSpan: spans[index ?? 0] ?? 0 }),
+      render: attrTag,
+    },
+    {
       title: `阈值（${PLAYER_LABEL[playerCount]}）`,
       dataIndex: thresholdKey,
       key: thresholdKey,
@@ -238,17 +271,9 @@ const WeaknessSection: React.FC = () => {
     <div className={styles.wrap} id="weakness-data">
       <p className={styles.intro}>{DATA.intro}</p>
 
-      <div className={styles.noteGrid}>
-        {DATA.notes.map((note) => (
-          <div key={note} className={styles.noteItem}>
-            {note}
-          </div>
-        ))}
-      </div>
-
       <h4 className={styles.sectionTitle}>
         夜王弱点阈值
-        <span className={styles.sectionHint}>格内三个数依次对应第 0 / 1 / 2 次触发</span>
+        <span className={styles.sectionHint}>多个数值依次对应首次、第二次、第三次触发</span>
       </h4>
       <div className={styles.toolbar}>
         <Segmented
@@ -268,13 +293,62 @@ const WeaknessSection: React.FC = () => {
         size="small"
         bordered
         pagination={false}
-        scroll={{ x: 760 }}
+        scroll={{ x: 930 }}
       />
 
-      <h4 className={styles.sectionTitle}>
-        玩家侧累积值
-        <span className={styles.sectionHint}>种类与模组不同会直接影响累积值</span>
-      </h4>
+      <h4 className={styles.sectionTitle}>机制细节</h4>
+      <Collapse
+        size="small"
+        defaultActiveKey={['calculation']}
+        items={[
+          ...DATA.mechanics.map(({ key, title, videoPart, time, notes }) => ({
+            key,
+            label: title,
+            children: (
+              <>
+                <ul className={styles.mechanicNotes}>
+                  {notes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+                <p className={styles.source}>
+                  <a href={videoUrl(videoPart, time)} target="_blank" rel="noreferrer">
+                    {`视频 P${videoPart} · ${Math.floor(time / 60)}:${String(time % 60).padStart(2, '0')}`}
+                  </a>
+                </p>
+              </>
+            ),
+          })),
+          {
+            key: 'interrupts',
+            label: '临时失衡条与招式打断',
+            children: (
+              <>
+                <p className={styles.intro}>
+                  临时失衡条只在特定招式中生效，独立计算削韧、属性加成和多人修正。以远征为基准，深夜 1 的弗格尔约需 1.13
+                  倍削韧，深夜 5 的普通玛利斯和弗格尔约需 1.19 倍。
+                </p>
+                <Table
+                  columns={INTERRUPT_COLUMNS}
+                  dataSource={DATA.interrupts}
+                  rowKey="id"
+                  size="small"
+                  bordered
+                  pagination={false}
+                  scroll={{ x: 820 }}
+                />
+                <p className={styles.source}>
+                  <a href={videoUrl(1, 728)} target="_blank" rel="noreferrer">
+                    视频 P1 · 12:08
+                  </a>
+                </p>
+              </>
+            ),
+          },
+        ]}
+      />
+
+      <h4 className={styles.sectionTitle}>玩家侧累积值</h4>
       <div className={styles.toolbar}>
         <Segmented
           value={tab}
@@ -313,6 +387,7 @@ const WeaknessSection: React.FC = () => {
         </div>
       </div>
 
+      <p className={styles.intro}>{DATA.playerNotes[tab]}</p>
       {tab === 'actions' ? (
         <Table
           dataSource={actionRows}
@@ -343,8 +418,12 @@ const WeaknessSection: React.FC = () => {
           bilibili 专栏
         </a>{' '}
         · 机制演示{' '}
-        <a href={DATA.meta.videoUrl} target="_blank" rel="noreferrer">
-          bilibili 视频
+        <a href={videoUrl(1)} target="_blank" rel="noreferrer">
+          主视频
+        </a>
+        {' · '}
+        <a href={videoUrl(2)} target="_blank" rel="noreferrer">
+          永夜利普拉补充
         </a>
         。{DATA.meta.note}
       </div>

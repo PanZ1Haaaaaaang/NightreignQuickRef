@@ -7,22 +7,15 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
+  '夜王弱点累积公式、临时失衡条与永夜利普拉机制',
   '夜王韧性系统',
   '永夜利普拉技能的参数与战斗事件核验',
   '防御强度机制与格挡耗精说明',
   '渡夜者能力/技艺/绝招效果的 Smithbox 核验',
   '道具/采集效果补全与 Smithbox 核验',
-  '大盾数值表',
-  '夜王弱点累积值',
-  '冲击力机制',
-  '黑焰烧血机制',
-  '学者能力',
-  '执行者技艺',
   '仇恨机制',
-  '即死与骤死机制',
   '异常值说明',
   '武器补正适配度',
-  '翻滚与闪避帧数补充',
 ];
 
 export const ROADMAP_TODO: RoadmapTodoGroup[] = [
@@ -37,9 +30,5 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
   {
     page: '游戏机制',
     items: ['补充仇恨机制更多细节'],
-  },
-  {
-    page: '夜王弱点累积值',
-    items: ['补充Supuritto的视频更多细节内容'],
   },
 ];

@@ -11,26 +11,14 @@
   color: var(--color-text-2);
 }
 
-.noteGrid {
+.mechanicNotes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 4px 18px;
-  margin-bottom: 6px;
-}
-
-.noteItem {
-  position: relative;
-  padding-left: 14px;
-  font-size: 12px;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 1.4em;
+  font-size: 13px;
   line-height: 1.75;
   color: var(--color-text-2);
-}
-
-.noteItem::before {
-  content: '•';
-  position: absolute;
-  left: 2px;
-  color: var(--theme-primary);
 }
 
 .sectionTitle {
