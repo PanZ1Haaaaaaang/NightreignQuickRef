@@ -34,6 +34,8 @@ export interface EntryData {
   pools?: string[];
   /** 护符词条的分类：属性抗性类 / 增伤类 / 杂项类 / 其他 */
   category?: string;
+  /** 护符的额外掉落来源，如「魔法师塔」 */
+  dropSources?: string[];
 }
 
 // Boss数据接口

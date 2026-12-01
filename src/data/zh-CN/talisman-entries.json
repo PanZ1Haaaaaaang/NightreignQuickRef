@@ -11,7 +11,8 @@
         "entry_name":"提升专注值上限",
         "explanation":"专注值上限+12%",
         "talisman":"蓝琥珀链坠",
-        "category":"属性抗性类"
+        "category":"属性抗性类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"310200",
@@ -137,7 +138,8 @@
         "entry_name":"提升战技攻击力",
         "explanation":"战技造成的伤害+15%",
         "talisman":"战士壶碎片",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"312500",
@@ -158,56 +160,64 @@
         "entry_name":"提升魔力属性攻击力",
         "explanation":"造成的魔力属性伤害+15%",
         "talisman":"魔力对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320001",
         "entry_name":"降低物理减伤率",
         "explanation":"受到的物理属性伤害+3%",
         "talisman":"魔力对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320100",
         "entry_name":"提升雷属性攻击力",
         "explanation":"造成的雷属性伤害+15%",
         "talisman":"雷对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320101",
         "entry_name":"降低物理减伤率",
         "explanation":"受到的物理属性伤害+3%",
         "talisman":"雷对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320200",
         "entry_name":"提升火属性攻击力",
         "explanation":"造成的火属性伤害+15%",
         "talisman":"火对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320201",
         "entry_name":"降低物理减伤率",
         "explanation":"受到的物理属性伤害+3%",
         "talisman":"火对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320300",
         "entry_name":"提升圣属性攻击力",
         "explanation":"造成的圣属性伤害+15%",
         "talisman":"圣对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320301",
         "entry_name":"降低物理减伤率",
         "explanation":"受到的物理属性伤害+3%",
         "talisman":"圣对蝎",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"320400",
@@ -333,49 +343,56 @@
         "entry_name":"强化魔法",
         "explanation":"增加11%魔法造成的伤害 (只要用魔法杖打出的都算）",
         "talisman":"魔法师球护符",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"330400",
         "entry_name":"强化祷告",
         "explanation":"增加11%祷告造成的伤害",
         "talisman":"信徒的立誓布",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"330600",
         "entry_name":"延长魔法、祷告的有效时间",
         "explanation":"延长魔法、祷告的有效时间(延长佩戴时长的30%，向下取整)",
         "talisman":"古王护符",
-        "category":"杂项类"
+        "category":"杂项类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"330700",
         "entry_name":"缩短魔法、祷告的咏唱时间",
         "explanation":"增加相当于60点灵巧所带来的施法速度",
         "talisman":"拉达冈的肖像",
-        "category":"杂项类"
+        "category":"杂项类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"330800",
         "entry_name":"减少魔法、祷告专注值消耗",
         "explanation":"减少25%专注值消耗",
         "talisman":"源辉石刀",
-        "category":"杂项类"
+        "category":"杂项类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"330801",
         "entry_name":"降低血量上限",
         "explanation":"减少6%最大生命值",
         "talisman":"源辉石刀",
-        "category":"杂项类"
+        "category":"杂项类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"330900",
         "entry_name":"强化魔法、祷告、战技的蓄力使用",
         "explanation":"增加蓄力魔法/祷告/战技造成的伤害+18%",
         "talisman":"葛孚雷的肖像",
-        "category":"增伤类"
+        "category":"增伤类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"340000",
@@ -515,7 +532,8 @@
         "entry_name":"打倒敌人时，恢复专注值",
         "explanation":"击杀一名敌人后，回复5点专注值",
         "talisman":"祖灵角",
-        "category":"杂项类"
+        "category":"杂项类",
+        "dropSources":["魔法师塔"]
     },
     {
         "entry_id":"370000",

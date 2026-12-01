@@ -15,6 +15,7 @@ import type {
   InvaderWeaponAffixData,
 } from '@/types';
 import { POTENTIAL_POOL_LABEL } from '@/config/potentialPoolConfig';
+import { MAGE_TOWER_TALISMAN_SOURCE } from '@/config/talismanCategoryConfig';
 import type { TerrainKey } from '@/config/terrainConfig';
 import { TERRAIN_OPTIONS, terrainOf } from './terrainConfig';
 import {
@@ -27,6 +28,7 @@ import {
 import { BASE_POOL_KINDS, KIND_CLASS } from './poolKinds';
 import BasePoolDrawer from './BasePoolDrawer';
 import PotentialPoolDrawer from './PotentialPoolDrawer';
+import TalismanPoolDrawer from './TalismanPoolDrawer';
 import DiscoveryDrawer from './DiscoveryDrawer';
 import styles from './dropPoolView.module.css';
 
@@ -84,11 +86,12 @@ const SegmentChip: React.FC<{
   adjustedPercent?: number;
   onPoolClick?: (kind: string) => void;
   onBuffClick?: (pool: string) => void;
+  onTalismanPoolClick?: (percent: number) => void;
   /** 入侵者武器：该武器的词条概率（只在「选项 1」的武器槽位上带） */
   affixes?: InvaderWeaponAffix[];
   /** 词条池 ID（AttachEffectTableParam），显示在 tooltip 里便于核对 */
   affixPoolId?: string;
-}> = ({ segment, adjustedPercent, onPoolClick, onBuffClick, affixes, affixPoolId }) => {
+}> = ({ segment, adjustedPercent, onPoolClick, onBuffClick, onTalismanPoolClick, affixes, affixPoolId }) => {
   const [percent, kind, pool, note, detail, luck] = segment;
   let label = kindLabel(kind);
   let className = KIND_CLASS[kind] ?? '';
@@ -114,16 +117,19 @@ const SegmentChip: React.FC<{
   }
 
   const canOpenBasePool = BASE_POOL_KINDS.has(kind) && Boolean(onPoolClick);
-  const canOpenBuff = kind === 'buff' && Boolean(pool) && Boolean(onBuffClick);
-  const clickable = canOpenBasePool || canOpenBuff;
+  const canOpenBuff = kind === 'buff' && pool && onBuffClick;
+  const canOpenTalismanPool = kind === 'accessory' && note === MAGE_TOWER_TALISMAN_SOURCE && onTalismanPoolClick;
+  const openPool = canOpenBasePool
+    ? () => onPoolClick?.(kind)
+    : canOpenBuff
+      ? () => onBuffClick(pool)
+      : canOpenTalismanPool
+        ? () => onTalismanPoolClick(adjustedPercent ?? percent)
+        : undefined;
+  const chipClass = `${styles.segment} ${className}`;
 
-  const chip = (
-    <span
-      className={`${styles.segment} ${className} ${clickable ? styles.clickable : ''}`}
-      onClick={
-        canOpenBasePool ? () => onPoolClick?.(kind) : canOpenBuff ? () => onBuffClick?.(pool as string) : undefined
-      }
-    >
+  const chipContent = (
+    <>
       <b className={styles.percent}>{percent}%</b>
       {adjustedPercent !== undefined && adjustedPercent !== percent ? (
         <span className={adjustedPercent > percent ? styles.percentUp : styles.percentDown}>→{adjustedPercent}%</span>
@@ -131,12 +137,24 @@ const SegmentChip: React.FC<{
       <span>{label}</span>
       {affixes && affixes.length > 0 ? <InfoCircleOutlined className={styles.affixIcon} /> : null}
       {luck ? <EyeOutlined className={styles.luckIcon} /> : null}
-    </span>
+    </>
+  );
+  const chip = openPool ? (
+    <button type="button" className={`${chipClass} ${styles.clickable}`} aria-haspopup="dialog" onClick={openPool}>
+      {chipContent}
+    </button>
+  ) : (
+    <span className={chipClass}>{chipContent}</span>
   );
 
-  // 悬停说明：只放池内拆分；癫火武器额外列出 3 把可能武器；可点的槽位提示点了会打开什么
-  const detailText = kind === 'flameWeapon' && detail ? `可能的武器：${detail}` : (detail ?? null);
-  const clickHint = canOpenBasePool ? '点击查看基池对照表' : canOpenBuff ? '点击查看该池可能的词条' : null;
+  const detailText = kind === 'flameWeapon' && detail ? `可能的武器：${detail}` : detail;
+  const clickHint = canOpenBasePool
+    ? '点击查看基池对照表'
+    : canOpenBuff
+      ? '点击查看该池可能的词条'
+      : canOpenTalismanPool
+        ? '点击查看该池可能掉落的护符'
+        : null;
   const tooltip =
     detailText || clickHint || luck || (affixes && affixes.length > 0) ? (
       <div className={styles.tipBox}>
@@ -168,11 +186,12 @@ const SegmentChip: React.FC<{
       <Tooltip
         title={tooltip}
         placement="bottom"
+        trigger={openPool ? ['hover', 'focus'] : 'hover'}
         mouseEnterDelay={0.2}
         // 词条概率的列表用更宽的 tooltip，避免长词条名换行
         classNames={affixes && affixes.length > 0 ? { root: styles.affixTip } : undefined}
       >
-        <span className={styles.noteHover}>{chip}</span>
+        {openPool ? chip : <span className={styles.noteHover}>{chip}</span>}
       </Tooltip>
     );
   }
@@ -185,9 +204,10 @@ const DropCard: React.FC<{
   nightState: NightState;
   onPoolClick?: (kind: string) => void;
   onBuffClick?: (pool: string) => void;
+  onTalismanPoolClick: (percent: number) => void;
   /** 观察力模拟：换算后的槽位权重，100 时不做换算 */
   discovery: number;
-}> = ({ group, nightMode, nightState, onPoolClick, onBuffClick, discovery }) => {
+}> = ({ group, nightMode, nightState, onPoolClick, onBuffClick, onTalismanPoolClick, discovery }) => {
   const options = optionsOf(group, nightMode, nightState);
   const titleName = group.names[0] ?? '未命名';
   const otherNames = group.names.slice(1);
@@ -242,6 +262,7 @@ const DropCard: React.FC<{
                     adjustedPercent={adjusted[segmentIndex]}
                     onPoolClick={onPoolClick}
                     onBuffClick={onBuffClick}
+                    onTalismanPoolClick={onTalismanPoolClick}
                     // 只有第 1 个选项里、入侵者使用的那把武器才带词条概率
                     affixes={
                       index === 0 && (segment[1] === 'weaponItem' || segment[1] === 'redWeaponItem')
@@ -264,7 +285,7 @@ const DropCard: React.FC<{
   );
 };
 
-const DropPoolView: React.FC = () => {
+const DropPoolView = () => {
   const [mode, setMode] = useState<'normal' | 'night'>('normal');
   const [nightState, setNightState] = useState<NightState>('normal');
   const [keyword, setKeyword] = useState('');
@@ -276,6 +297,7 @@ const DropPoolView: React.FC = () => {
   /** 潜在能力池明细：当前池 key（normal / purple / …） */
   const [buffOpen, setBuffOpen] = useState(false);
   const [buffPool, setBuffPool] = useState<string | null>(null);
+  const [talismanPool, setTalismanPool] = useState({ open: false, percent: 0 });
   /** 观察力模拟：来源选择 + 换算后的观察力 */
   const [discoveryOpen, setDiscoveryOpen] = useState(false);
   const [discoverySetup, setDiscoverySetup] = useState<DiscoverySetup>(() => {
@@ -492,6 +514,7 @@ const DropPoolView: React.FC = () => {
                 nightState={nightState}
                 onPoolClick={openBasePool}
                 onBuffClick={openBuffPool}
+                onTalismanPoolClick={(percent) => setTalismanPool({ open: true, percent })}
                 discovery={discovery}
               />
             ))}
@@ -524,6 +547,8 @@ const DropPoolView: React.FC = () => {
       />
 
       <PotentialPoolDrawer open={buffOpen} onClose={() => setBuffOpen(false)} poolKey={buffPool} />
+
+      <TalismanPoolDrawer {...talismanPool} onClose={() => setTalismanPool((pool) => ({ ...pool, open: false }))} />
 
       <DiscoveryDrawer
         open={discoveryOpen}

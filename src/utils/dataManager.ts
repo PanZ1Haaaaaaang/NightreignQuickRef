@@ -3,6 +3,7 @@ import { message } from './feedback';
 import type { CharacterDetailData, DodgeFrameData, EntryData } from '@/types';
 import { loadNightfarerLevels } from '@/features/nightfarers/levels';
 import { loadPotentialEntries } from '@/features/entries/potentialEntries';
+import { loadTalismanEntries } from '@/features/entries/talismanEntries';
 
 // 词条数据类型统一由 src/types 定义（此处 re-export，避免两份定义漂移：
 // 曾因这里的副本缺 tags，导致深夜模式词条的「未实装」标签与筛选失效）
@@ -87,7 +88,7 @@ const GROUP_FILES: Record<DataGroup, GroupFile[]> = {
   // 词条详细数据页
   entries: [
     { key: 'outsiderEntries', load: () => import('@/data/zh-CN/out-of-run-entries.json') },
-    { key: 'talismanEntries', load: () => import('@/data/zh-CN/talisman-entries.json') },
+    { key: 'talismanEntries', load: async () => ({ default: await loadTalismanEntries() }) },
     { key: 'inGameEntries', load: () => import('@/data/zh-CN/in-game-entries.json') },
     {
       key: 'inGamePotentialEntries',

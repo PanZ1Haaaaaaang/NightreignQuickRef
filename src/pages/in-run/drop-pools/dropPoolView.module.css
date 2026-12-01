@@ -429,13 +429,21 @@ body[tomato-theme='dark'] .percentDown {
   display: inline-flex;
 }
 
-.noteHover > span {
+.noteHover > span,
+.clickable {
   border-bottom: 1px dashed currentColor;
 }
 
-/* 可点击的基池槽位：点开「基池对照表」并定位到对应行 */
+/* 可点击的掉落池槽位 */
 .clickable {
+  font-family: inherit;
+  text-align: start;
   cursor: pointer;
+}
+
+.clickable:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .clickable:hover {

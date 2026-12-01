@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
-import { Table, Tag } from 'antd';
+import { Space, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import type { SorterResult } from 'antd/es/table/interface';
 import CustomPagination from '@/components/CustomPagination';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { MIN_PAGINATED_ROWS } from '@/config/tablePagination';
-import { TALISMAN_CATEGORIES } from '@/config/talismanCategoryConfig';
+import { MAGE_TOWER_TALISMAN_SOURCE, TALISMAN_CATEGORIES } from '@/config/talismanCategoryConfig';
+import { groupTalismanEntries } from '@/features/entries/talismanEntries';
 import { usePagination } from '@/hooks/usePagination';
 import type { EntryData } from '@/types';
 import { compareEntryIds, compareEntryNames, entrySearchFields, entrySearchTerms } from './entryTableData';
@@ -39,21 +40,20 @@ const TalismanEntriesTable = ({
   loading,
   renderEntryName,
 }: TalismanEntriesTableProps) => {
-  const groups = useMemo(() => {
-    const byTalisman = new Map<string, EntryData[]>();
-    for (const entry of entries) {
-      const key = entry.talisman || entry.entry_id;
-      const effects = byTalisman.get(key);
-      if (effects) effects.push(entry);
-      else byTalisman.set(key, [entry]);
-    }
-    return [...byTalisman.values()];
-  }, [entries]);
+  const groups = useMemo(() => groupTalismanEntries(entries), [entries]);
 
   const visibleGroups = useMemo(() => {
     const terms = entrySearchTerms(keyword);
+    const mageTowerOnly = categories.includes(MAGE_TOWER_TALISMAN_SOURCE);
+    const selectedCategories = categories.filter((category) => category !== MAGE_TOWER_TALISMAN_SOURCE);
     const filtered = groups.filter((effects) => {
-      if (categories.length && !effects.some((effect) => categories.includes(effect.category ?? '其他'))) {
+      if (mageTowerOnly && !effects.some(({ dropSources }) => dropSources?.includes(MAGE_TOWER_TALISMAN_SOURCE))) {
+        return false;
+      }
+      if (
+        selectedCategories.length &&
+        !effects.some((effect) => selectedCategories.includes(effect.category ?? '其他'))
+      ) {
         return false;
       }
       if (terms.length === 0) return true;
@@ -113,9 +113,16 @@ const TalismanEntriesTable = ({
       width: '9%',
       align: 'center',
       onCell: (effect) => ({ rowSpan: effect.categorySpan }),
-      render: (text: string) => {
+      render: (text: string, effect) => {
         const meta = TALISMAN_CATEGORIES[text];
-        return meta ? <Tag color={meta.color}>{meta.label}</Tag> : '-';
+        const category = meta ? <Tag color={meta.color}>{meta.label}</Tag> : '-';
+        if (!effect.dropSources?.includes(MAGE_TOWER_TALISMAN_SOURCE)) return category;
+        return (
+          <Space orientation="vertical" size={4} align="center">
+            {category}
+            <Tag color={TALISMAN_CATEGORIES[MAGE_TOWER_TALISMAN_SOURCE].color}>{MAGE_TOWER_TALISMAN_SOURCE}</Tag>
+          </Space>
+        );
       },
     },
     {

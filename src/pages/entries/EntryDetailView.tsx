@@ -215,14 +215,17 @@ const NOT_IMPLEMENTED_TAG = '未实装';
 // 未实装标签配色（antd 预设色；放在「词条类型」列，需与普通类型标签明显区分）
 const NOT_IMPLEMENTED_COLOR = 'orange';
 
-const tagRender = (props: { label: React.ReactNode; value: string; closable?: boolean; onClose?: () => void }) => {
+const tagRender = (
+  props: { label: React.ReactNode; value: string; closable?: boolean; onClose?: () => void },
+  tagColor?: string,
+) => {
   const { label, value, closable, onClose } = props;
   const onPreventMouseDown = (event: React.MouseEvent<HTMLSpanElement>) => {
     event.preventDefault();
     event.stopPropagation();
   };
 
-  const color = typeColorMap[value] || 'default';
+  const color = tagColor ?? typeColorMap[value] ?? 'default';
 
   return (
     <Tag
@@ -1219,12 +1222,13 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
               />
               <Select
                 className="talisman-category-select"
+                aria-label="按护符分类筛选"
                 mode="multiple"
                 allowClear
                 popupMatchSelectWidth={false}
                 classNames={{ popup: { root: 'hint-option-popup' } }}
                 styles={{ popup: { root: { minWidth: 340 } } }}
-                tagRender={tagRender}
+                tagRender={(props) => tagRender(props, TALISMAN_CATEGORIES[props.value]?.color)}
                 placeholder="按分类筛选"
                 value={selectedTalismanCategories}
                 onChange={setSelectedTalismanCategories}
