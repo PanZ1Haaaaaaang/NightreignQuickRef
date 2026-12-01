@@ -1,120 +1,145 @@
-import { Table } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
+import { Grid, Table } from 'antd';
+import type { TableColumnsType, TableColumnType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import sinnerList from '@/data/zh-CN/sinner-presets.json';
+import styles from './sinnerSection.module.css';
 
-interface SinnerData {
+type SinnerPreset = (typeof sinnerList)[keyof typeof sinnerList][number];
+type SinnerEquipment = SinnerPreset['左手'][number];
+
+type SinnerRow = SinnerPreset & {
   key: string;
   characterName: string;
   buildIndex: number;
-  leftHand: string;
-  rightHand: string;
-  consumable: string;
-}
-
-const processSinnerData = (): SinnerData[] => {
-  const sinnerTableData: SinnerData[] = [];
-
-  Object.entries(sinnerList).forEach(([characterName, builds]) => {
-    builds.forEach((build: { 左手: string | string[]; 右手: string | string[]; 消耗品: string }, index: number) => {
-      sinnerTableData.push({
-        key: `${characterName}-${index}`,
-        characterName,
-        buildIndex: index + 1,
-        leftHand: Array.isArray(build.左手) ? build.左手.join(' + ') : build.左手,
-        rightHand: Array.isArray(build.右手) ? build.右手.join(' + ') : build.右手,
-        consumable: build.消耗品,
-      });
-    });
-  });
-
-  return sinnerTableData;
+  rowSpan: number;
+  shadedGroup: boolean;
 };
 
-const sinnerColumns: ColumnsType<SinnerData> = [
-  {
-    title: '角色名称',
-    dataIndex: 'characterName',
-    key: 'characterName',
-    width: 100,
-    align: 'center',
-    fixed: 'left',
-    render: (name: string) => (
-      <strong>
-        <CharacterAvatar name={name} size={18} />
-      </strong>
-    ),
-    onCell: (record) => {
-      const currentIndex = processSinnerData().findIndex(
-        (item) => item.characterName === record.characterName && item.buildIndex === record.buildIndex,
-      );
+const sinnerRows: SinnerRow[] = Object.entries(sinnerList).flatMap(([characterName, builds], groupIndex) =>
+  builds.map((build, index) => ({
+    ...build,
+    key: `${characterName}-${index + 1}`,
+    characterName,
+    buildIndex: index + 1,
+    rowSpan: index === 0 ? builds.length : 0,
+    shadedGroup: groupIndex % 2 === 1,
+  })),
+);
 
-      // 计算相同角色的行数
-      let rowSpan = 1;
-      const allData = processSinnerData();
-      for (let i = currentIndex + 1; i < allData.length; i++) {
-        if (allData[i].characterName === record.characterName) {
-          rowSpan++;
-        } else {
-          break;
-        }
-      }
+const EquipmentList = ({ items }: { items: SinnerEquipment[] }) => {
+  if (items.length === 0) return <span className={styles.empty}>无</span>;
 
-      // 如果是相同角色的第一行，设置rowSpan
-      if (currentIndex === 0 || allData[currentIndex - 1]?.characterName !== record.characterName) {
-        return { rowSpan };
-      }
+  return (
+    <ul className={styles.equipmentList}>
+      {items.map(({ 名称, 招式类型, 招式 }) => (
+        <li key={名称} className={styles.equipmentItem}>
+          <strong className={styles.equipmentName}>{名称}</strong>
+          {招式[0] === '无战技' ? (
+            <span className={styles.empty}>无战技</span>
+          ) : (
+            <div className={styles.moves}>
+              <span className={styles.moveKind}>{招式类型}</span>
+              <ul className={styles.moveNames}>
+                {招式.map((move) => (
+                  <li key={move}>{move}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+};
 
-      // 否则隐藏单元格
-      return { rowSpan: 0 };
-    },
-  },
+const characterColumn: TableColumnType<SinnerRow> = {
+  title: '罪人',
+  dataIndex: 'characterName',
+  width: 84,
+  align: 'center',
+  rowScope: 'row',
+  className: styles.characterCell,
+  onCell: (record) => ({ rowSpan: record.rowSpan }),
+  render: (name: string) => <CharacterAvatar name={name} size={28} stacked />,
+};
+
+const desktopColumns: TableColumnsType<SinnerRow> = [
+  characterColumn,
   {
     title: '配置',
     dataIndex: 'buildIndex',
-    key: 'buildIndex',
-    width: 60,
+    width: 72,
     align: 'center',
-    render: (text) => `配置${text}`,
+    render: (index: number) => `配置 ${index}`,
   },
   {
-    title: '左手装备',
-    dataIndex: 'leftHand',
-    key: 'leftHand',
-    width: 200,
-    align: 'center',
-  },
-  {
-    title: '右手装备',
-    dataIndex: 'rightHand',
-    key: 'rightHand',
-    width: 200,
-    align: 'center',
+    title: '装备',
+    key: 'equipment',
+    children: [
+      { title: '左手', dataIndex: '左手', render: (items: SinnerEquipment[]) => <EquipmentList items={items} /> },
+      { title: '右手', dataIndex: '右手', render: (items: SinnerEquipment[]) => <EquipmentList items={items} /> },
+    ],
   },
   {
     title: '消耗品',
-    dataIndex: 'consumable',
-    key: 'consumable',
-    width: 120,
-    align: 'center',
+    dataIndex: '消耗品',
+    width: 160,
+    render: (value: string) => (value === '无' ? <span className={styles.empty}>无</span> : value),
   },
 ];
 
+const compactColumns: TableColumnsType<SinnerRow> = [
+  characterColumn,
+  {
+    title: '配置与装备',
+    key: 'mobileLoadout',
+    render: (_, record) => (
+      <div className={styles.mobileLoadout}>
+        <strong>配置 {record.buildIndex}</strong>
+        <dl className={styles.mobileHands}>
+          <div>
+            <dt>左手</dt>
+            <dd>
+              <EquipmentList items={record.左手} />
+            </dd>
+          </div>
+          <div>
+            <dt>右手</dt>
+            <dd>
+              <EquipmentList items={record.右手} />
+            </dd>
+          </div>
+        </dl>
+        {record.消耗品 !== '无' && (
+          <div className={styles.mobileConsumable}>
+            <span>消耗品</span> {record.消耗品}
+          </div>
+        )}
+      </div>
+    ),
+  },
+];
+
+const sinnerFooter = () => (
+  <div className="footer-text">
+    <div>罪人均为满级，自带仇恨 −6。双人时生命值 ×1.1，三人时 ×1.2。</div>
+    <div>罪人金身第一层提高 20% 攻击，之后每层再提高 2%。</div>
+  </div>
+);
+
 const SinnerSection = () => {
-  const sinnerFooter = () => (
-    <div className="footer-text">
-      <div>*双人1.1倍血量/三人1.2倍血量 *每个NPC基础数据均为满级 *每个NPC自带仇恨-6的BUFF</div>
-      <div>◦ 罪人金身 buff：第一层加 20% 攻击，后续每层加 2% 攻击</div>
-    </div>
-  );
+  const { md } = Grid.useBreakpoint();
 
   return (
-    <div id="sinner-details">
+    <div id="sinner-details" className={md ? undefined : styles.compact}>
       <Table
-        columns={sinnerColumns}
-        dataSource={processSinnerData()}
-        rowKey="key"
-        scroll={{ x: 700 }}
+        className={styles.table}
+        columns={md ? desktopColumns : compactColumns}
+        dataSource={sinnerRows}
+        rowClassName={({ rowSpan, shadedGroup }, index) =>
+          [index > 0 && rowSpan > 0 && styles.groupStart, shadedGroup && styles.shadedGroup].filter(Boolean).join(' ')
+        }
+        tableLayout="fixed"
         pagination={false}
         size="small"
         bordered

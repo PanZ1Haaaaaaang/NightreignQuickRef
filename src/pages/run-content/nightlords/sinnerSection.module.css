@@ -1,0 +1,105 @@
+/* 夜王页的宽表在窄屏统一设有最小宽度，罪人表已重排以适应容器。 */
+.table:global(.ant-table-wrapper) :global(.ant-table) {
+  min-width: 0;
+  touch-action: auto;
+}
+
+:global(#sinner-details .ant-table-thead) > tr > th[rowspan],
+:global(#sinner-details .ant-table-thead) > tr:last-child > th {
+  border-bottom: 2px solid var(--color-text-2);
+}
+
+.characterCell {
+  font-weight: 600;
+}
+
+.table .shadedGroup > :is(th, td) {
+  background-color: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-bg-primary));
+}
+
+.table .groupStart > :is(th, td) {
+  border-top: 2px solid color-mix(in srgb, var(--theme-primary) 28%, var(--theme-border));
+}
+
+.equipmentList,
+.moveNames {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipmentItem + .equipmentItem {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--theme-border);
+}
+
+.equipmentName {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.moves {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.moveKind {
+  flex: none;
+  padding-inline: 5px;
+  border-radius: 4px;
+  background: var(--panel-bg);
+  color: var(--theme-text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.moveNames {
+  min-width: 0;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.empty,
+.mobileHands dt,
+.mobileConsumable > span {
+  color: var(--theme-text-secondary);
+  font-size: 12px;
+}
+
+.mobileLoadout {
+  display: grid;
+  gap: 7px;
+}
+
+.mobileHands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.mobileHands dt {
+  margin-bottom: 4px;
+}
+
+.mobileHands dd {
+  margin: 0;
+}
+
+.mobileHands .moves {
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+}
+
+.mobileConsumable {
+  border-top: 1px solid var(--theme-border);
+  padding-top: 5px;
+}
+
+.compact .characterCell {
+  vertical-align: top;
+}
