@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Radio, Segmented, Table } from 'antd';
+import { Radio, Segmented, Table } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import StatusIcon from '@/components/common/StatusIcon';
@@ -9,18 +9,10 @@ import bossData from '@/data/zh-CN/nightlords.json';
 import type { BossData } from '@/types';
 import NightlordPoiseTable from './NightlordPoiseTable';
 import styles from './nightlordStats.module.css';
-import nightOfTheBeast from '@/assets/BossRelics/night-of-the-beast.avif';
-import darkNightOfTheBaron from '@/assets/BossRelics/dark-night-of-the-baron.avif';
-import nightOfTheWise from '@/assets/BossRelics/night-of-the-wise.avif';
-import nightOfTheChampion from '@/assets/BossRelics/night-of-the-champion.avif';
-import nightOfTheDemon from '@/assets/BossRelics/night-of-the-demon.avif';
-import nightOfTheFathom from '@/assets/BossRelics/night-of-the-fathom.avif';
-import nightOfTheMiasma from '@/assets/BossRelics/night-of-the-miasma.avif';
-import nightOfTheLord from '@/assets/BossRelics/night-of-the-lord.avif';
-import nightOfTheBalancers from '@/assets/BossRelics/the-will-of-the-balancers.avif';
-import nightOfTheDreglords from '@/assets/BossRelics/the-night-of-dregs.avif';
+import { createNightlordImageColumn } from './nightlordTableColumns';
 
 const nightlordRows: BossData[] = bossData;
+const imageColumn = createNightlordImageColumn(nightlordRows);
 
 const NightlordStats = () => {
   const [playerCount, setPlayerCount] = useState<number>(1); // 添加人数选择状态
@@ -38,28 +30,6 @@ const NightlordStats = () => {
       3: 4, // 三人
     };
     return Math.round(baseResistance * resistanceMultipliers[playerCount as keyof typeof resistanceMultipliers]);
-  };
-
-  // Boss名称到图片的映射
-  const bossImageMap: { [key: string]: string } = {
-    '"黑夜野兽"格拉狄乌斯': nightOfTheBeast,
-    '"黑夜之爵"艾德雷': darkNightOfTheBaron,
-    '"黑夜之智"格诺斯塔': nightOfTheWise,
-    '"坚盾"弗堤士': nightOfTheWise,
-    '"超越之光"亚尼姆斯': nightOfTheWise,
-    '"深海黑夜"玛利斯': nightOfTheFathom,
-    征兆: nightOfTheFathom,
-    '"黑夜雾霾"卡莉果': nightOfTheMiasma,
-    '"黑夜王"布德奇冥': nightOfTheLord,
-    '"黑夜之魔"利普拉': nightOfTheDemon,
-    '"黑夜光骑士"弗格尔': nightOfTheChampion,
-    黑夜轮廓: nightOfTheLord,
-    '"继承英雄武器的众女孩"哈尔莫妮亚': nightOfTheBalancers,
-    个体: nightOfTheBalancers,
-    头领: nightOfTheBalancers,
-    合体: nightOfTheBalancers,
-    反叛的史柴格斯: nightOfTheDreglords,
-    冲动的史柴格斯: nightOfTheDreglords,
   };
 
   const getDeepNightHpMultiplier = (record: BossData) => {
@@ -98,43 +68,7 @@ const NightlordStats = () => {
 
   // 左侧表格列定义：血量 + 吸收
   const leftColumns: ColumnsType<BossData> = [
-    {
-      title: '图片',
-      key: 'image',
-      width: 42,
-      align: 'center',
-      render: (_, record) => {
-        const imageSrc = bossImageMap[record.name];
-        return imageSrc ? (
-          <Image src={imageSrc} alt={record.name} width={40} height={40} className={styles.bossImage} preview={false} />
-        ) : null;
-      },
-      onCell: (record) => {
-        // 找到相同图片的下一个boss的索引
-        const currentIndex = nightlordRows.findIndex((item) => item.name === record.name);
-        const currentImage = bossImageMap[record.name];
-
-        if (!currentImage) return {};
-
-        // 计算相同图片的行数
-        let rowSpan = 1;
-        for (let i = currentIndex + 1; i < nightlordRows.length; i++) {
-          if (bossImageMap[nightlordRows[i].name] === currentImage) {
-            rowSpan++;
-          } else {
-            break;
-          }
-        }
-
-        // 如果是相同图片组的第一行，设置rowSpan
-        if (currentIndex === 0 || bossImageMap[nightlordRows[currentIndex - 1].name] !== currentImage) {
-          return { rowSpan };
-        }
-
-        // 否则隐藏单元格
-        return { rowSpan: 0 };
-      },
-    },
+    imageColumn,
     {
       title: 'Boss名称',
       dataIndex: 'name',
@@ -358,43 +292,7 @@ const NightlordStats = () => {
 
   // 右侧表格列定义： + 韧性
   const rightColumns: ColumnsType<BossData> = [
-    {
-      title: '',
-      key: 'image',
-      width: 42,
-      align: 'center',
-      render: (_, record) => {
-        const imageSrc = bossImageMap[record.name];
-        return imageSrc ? (
-          <Image src={imageSrc} alt={record.name} width={40} height={40} className={styles.bossImage} preview={false} />
-        ) : null;
-      },
-      onCell: (record) => {
-        // 找到相同图片的下一个boss的索引
-        const currentIndex = nightlordRows.findIndex((item) => item.name === record.name);
-        const currentImage = bossImageMap[record.name];
-
-        if (!currentImage) return {};
-
-        // 计算相同图片的行数
-        let rowSpan = 1;
-        for (let i = currentIndex + 1; i < nightlordRows.length; i++) {
-          if (bossImageMap[nightlordRows[i].name] === currentImage) {
-            rowSpan++;
-          } else {
-            break;
-          }
-        }
-
-        // 如果是相同图片组的第一行，设置rowSpan
-        if (currentIndex === 0 || bossImageMap[nightlordRows[currentIndex - 1].name] !== currentImage) {
-          return { rowSpan };
-        }
-
-        // 否则隐藏单元格
-        return { rowSpan: 0 };
-      },
-    },
+    imageColumn,
     {
       title: 'Boss名称',
       dataIndex: 'name',

@@ -1,8 +1,15 @@
 import { Table } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import dragonHeart from './dragon-heart.webp';
+import { damageTypeOf } from '@/assets/icons/damage';
+import { statusTypeOf } from '@/assets/icons/status';
+import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import GameIcon from '@/components/common/GameIcon';
+import StatusIcon from '@/components/common/StatusIcon';
 import poiseData from '@/data/zh-CN/nightlord-poise.json';
 import type { BossData } from '@/types';
 import styles from './nightlordStats.module.css';
+import { createNightlordImageColumn, mergeAdjacentCells } from './nightlordTableColumns';
 
 type PoiseForm = (typeof poiseData.forms)[number];
 
@@ -11,27 +18,29 @@ type PoiseTableRow = PoiseForm & {
   effectivePoise: number;
   recoveryDelay: number | null;
   pointsPerSecond: number;
+  poiseBonuses: Record<string, number>;
 };
 
 interface NightlordPoiseTableProps {
-  bosses: BossData[];
+  bosses: readonly BossData[];
   playerCount: number;
   deepNightDepth: number;
 }
 
 const formatNumber = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 const multiplayerRates: Record<number, number[]> = poiseData.multiplayerDamageAndRecoveryRates;
+const poiseBonusesByBoss: Partial<Record<number, Record<string, number>>> = poiseData.poiseBonusesByBoss;
+const bossNameIds: Partial<Record<number, number>> = { 7: 6, 14: 13, 15: 13, 16: 13 };
 
 const columns: ColumnsType<PoiseTableRow> = [
+  { title: '形态', dataIndex: 'form', width: 160, align: 'center' },
+  { title: '基础韧性', dataIndex: 'basePoise', width: 82, align: 'center' },
   {
-    title: '夜王与形态',
-    width: 130,
-    render: (_, { name, form }) => (
-      <div>
-        <strong>{name}</strong>
-        <div className={styles.poiseForm}>{form}</div>
-      </div>
-    ),
+    title: '等效失衡阈值',
+    dataIndex: 'effectivePoise',
+    width: 106,
+    align: 'center',
+    render: (value: number) => formatNumber.format(value),
   },
   {
     title: '开始回韧',
@@ -47,23 +56,42 @@ const columns: ColumnsType<PoiseTableRow> = [
     dataIndex: 'pointsPerSecond',
     render: (value: number) => formatNumber.format(value),
   },
-  { title: '基础韧性', dataIndex: 'basePoise', width: 80, align: 'right' },
   {
-    title: '等效失衡阈值',
-    width: 112,
-    align: 'right',
-    dataIndex: 'effectivePoise',
-    render: (value: number) => formatNumber.format(value),
+    title: '备注',
+    width: 300,
+    render: (_, { notes, poiseBonuses }) => {
+      const bonuses = Object.entries(poiseBonuses);
+      return (
+        <>
+          {bonuses.length > 0 && (
+            <div className={styles.poiseBonuses}>
+              {bonuses.map(([label, multiplier]) => {
+                const damageType = damageTypeOf(label);
+                const status = statusTypeOf(label);
+                return (
+                  <span key={label}>
+                    {label === '对龙特攻' && <GameIcon src={dragonHeart} size={16} />}
+                    {damageType && <DamageTypeIcon type={damageType} size={16} />}
+                    {status && <StatusIcon status={status} size={16} />}
+                    {label} ×{multiplier}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+          {notes && <div>{notes}</div>}
+        </>
+      );
+    },
   },
-  { title: '备注', dataIndex: 'notes', width: 290 },
 ];
 
 const NightlordPoiseTable = ({ bosses, playerCount, deepNightDepth }: NightlordPoiseTableProps) => {
   const isDeepNight = deepNightDepth > 0;
   const depthRate = poiseData.depthDamageRates[deepNightDepth];
   const rows: PoiseTableRow[] = poiseData.forms.map((form) => {
-    const bossName = bosses.find(({ id }) => id === form.bossId)?.name ?? '';
-    const name = form.bossId >= 14 && form.bossId <= 16 ? '哈尔莫妮亚' : bossName.replace(/^"[^"]*"/, '');
+    const nameId = bossNameIds[form.bossId] ?? form.bossId;
+    const name = bosses.find(({ id }) => id === nameId)?.name ?? '';
     const multiplayerRate = multiplayerRates[form.multiplayerCorrectionId][playerCount - 1];
     const dlcRate = form.dlcCorrection ? poiseData.dlcDamageRates[isDeepNight ? 'deepNight' : 'standard'] : 1;
     const phaseRate =
@@ -75,34 +103,55 @@ const NightlordPoiseTable = ({ bosses, playerCount, deepNightDepth }: NightlordP
       effectivePoise: form.basePoise / (multiplayerRate * depthRate * dlcRate * phaseRate),
       recoveryDelay: form.recoveryRate === 0 ? null : 5 * (1 + form.recoveryTimeCorrection),
       pointsPerSecond: 45 * form.recoveryRate * (form.recoveryEffectRate ?? 0.2) * multiplayerRate,
+      poiseBonuses: poiseBonusesByBoss[form.bossId] ?? {},
     };
   });
+
+  const tableColumns: ColumnsType<PoiseTableRow> = [
+    createNightlordImageColumn(rows),
+    {
+      title: 'Boss名称',
+      dataIndex: 'name',
+      width: 150,
+      align: 'center',
+      fixed: 'left',
+      render: (name: string) => <strong>{name}</strong>,
+      onCell: mergeAdjacentCells(rows.map(({ name }) => name)),
+    },
+    ...columns,
+  ];
+
+  const footer = () => (
+    <div className="footer-text">
+      <div>◦ 回韧从最后一次受到削韧开始计时。速度以点/秒计，随人数变化。回韧等待时间与人数无关。</div>
+      <div>
+        ◦ 当前为 {playerCount} 人{isDeepNight && ` · 深夜深度 ${deepNightDepth}`}
+        。等效失衡阈值按所列形态计算，表示回韧前从满韧性打到失衡所需的削韧量。弱点加成、招式的打断韧性和临时削韧免疫另算。
+      </div>
+      <div>
+        ◦ 备注中的属性倍率作用于普通韧性，每次命中额外最多 +4 点削韧。招式自带的打断韧性使用备注所列的独立倍率和上限。
+      </div>
+      {poiseData.notes.map(({ title, description }) => (
+        <div key={title}>
+          ◦ <strong>{title}</strong> {description}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <section className={styles.poiseSection} aria-labelledby="nightlord-poise-heading">
       <h3 id="nightlord-poise-heading">夜王韧性与回韧</h3>
-      <p>回韧从最后一次受到削韧开始计时。速度以点/秒计，随人数变化。回韧等待时间与人数无关。</p>
-      <p>
-        当前为 {playerCount} 人{isDeepNight && ` · 深夜深度 ${deepNightDepth}`}
-        。等效失衡阈值按所列形态计算，表示回韧前从满韧性打到失衡所需的削韧量。弱点加成、招式的打断韧性和临时削韧免疫另算。
-      </p>
       <Table
-        columns={columns}
+        columns={tableColumns}
         dataSource={rows}
         rowKey={({ bossId, form }) => `${bossId}-${form}`}
-        scroll={{ x: 780 }}
+        scroll={{ x: 1020 }}
         pagination={false}
         size="small"
         bordered
+        footer={footer}
       />
-      <dl className={styles.poiseNotes}>
-        {poiseData.notes.map(({ title, description }) => (
-          <div key={title}>
-            <dt>{title}</dt>
-            <dd>{description}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 };

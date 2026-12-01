@@ -39,21 +39,14 @@ body[tomato-theme='dark'] .healthNightreign {
   min-width: 0;
 }
 
-.poiseForm {
-  color: var(--theme-text-secondary);
-  font-size: 12px;
+.poiseBonuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 
-.poiseNotes {
-  display: grid;
-  gap: 12px;
-  margin-block: 16px 0;
-}
-
-.poiseNotes dt {
-  font-weight: 600;
-}
-
-.poiseNotes dd {
-  margin-inline-start: 0;
+.poiseBonuses span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }

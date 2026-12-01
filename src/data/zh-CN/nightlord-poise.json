@@ -1,4 +1,59 @@
 {
+  "poiseBonusesByBoss": {
+    "1": {
+      "神圣": 1.4,
+      "睡眠": 1.25
+    },
+    "2": {
+      "中毒": 1.25,
+      "冻伤": 1.25,
+      "睡眠": 1.25,
+      "对龙特攻": 1.4
+    },
+    "3": {
+      "火焰": 1.4,
+      "冻伤": 1.4
+    },
+    "4": {
+      "火焰": 1.4,
+      "冻伤": 1.4,
+      "睡眠": 1.25
+    },
+    "6": {
+      "雷电": 1.4
+    },
+    "7": {
+      "雷电": 1.4
+    },
+    "8": {
+      "火焰": 1.25,
+      "神圣": 1.4,
+      "发狂": 1.4
+    },
+    "9": {
+      "雷电": 1.4
+    },
+    "10": {
+      "火焰": 1.4,
+      "对龙特攻": 1.4
+    },
+    "11": {
+      "火焰": 1.25,
+      "神圣": 1.4
+    },
+    "12": {
+      "雷电": 1.25,
+      "神圣": 1.25
+    },
+    "17": {
+      "火焰": 1.25,
+      "神圣": 1.25
+    },
+    "18": {
+      "火焰": 1.25,
+      "神圣": 1.25
+    }
+  },
   "multiplayerDamageAndRecoveryRates": {
     "7767": [
       1,
@@ -32,7 +87,8 @@
       "basePoise": 120,
       "recoveryTimeCorrection": 0.84615386,
       "recoveryRate": 0.29,
-      "multiplayerCorrectionId": 7767
+      "multiplayerCorrectionId": 7767,
+      "notes": "60 点打断韧性生效时，神圣削韧 ×2，额外最多 +15。"
     },
     {
       "bossId": 1,
@@ -46,7 +102,7 @@
       "multiplayerCorrectionId": 7767,
       "phaseDamageRate": 0.85,
       "deepNightPhaseDamageRate": 0.95,
-      "notes": "部分动作另有 60 点打断韧性。常规永夜分身也受到 ×0.85 的削韧。"
+      "notes": "60 点打断韧性生效时，神圣削韧 ×2，额外最多 +15。常规永夜分身受到的削韧 ×0.85。"
     },
     {
       "bossId": 2,
@@ -137,7 +193,8 @@
       "recoveryRate": 0.29,
       "multiplayerCorrectionId": 7767,
       "phaseDamageRate": 0.85,
-      "deepNightPhaseDamageRate": 0.95
+      "deepNightPhaseDamageRate": 0.95,
+      "notes": "普通韧性无弱点削韧加成。"
     },
     {
       "bossId": 6,
@@ -153,7 +210,7 @@
     },
     {
       "bossId": 7,
-      "form": "永夜一阶段",
+      "form": "永夜一阶段（征兆）",
       "npcParamIds": [
         75400100
       ],
@@ -183,7 +240,8 @@
       "basePoise": 120,
       "recoveryTimeCorrection": 0.8462,
       "recoveryRate": 0.29,
-      "multiplayerCorrectionId": 7767
+      "multiplayerCorrectionId": 7767,
+      "notes": "70 点打断韧性生效时，发狂削韧 ×3，额外最多 +20。"
     },
     {
       "bossId": 8,
@@ -195,7 +253,8 @@
       "recoveryTimeCorrection": 0.2308,
       "recoveryRate": 0.29,
       "multiplayerCorrectionId": 7767,
-      "recoveryEffectRate": 1
+      "recoveryEffectRate": 1,
+      "notes": "70 点打断韧性生效时，发狂削韧 ×3，额外最多 +20。"
     },
     {
       "bossId": 8,
@@ -209,7 +268,8 @@
       "multiplayerCorrectionId": 7767,
       "recoveryEffectRate": 1,
       "phaseDamageRate": 0.85,
-      "deepNightPhaseDamageRate": 0.95
+      "deepNightPhaseDamageRate": 0.95,
+      "notes": "70 点打断韧性生效时，发狂削韧 ×3，额外最多 +20。"
     },
     {
       "bossId": 9,
@@ -222,7 +282,7 @@
       "recoveryTimeCorrection": 1.3846154,
       "recoveryRate": 0.29,
       "multiplayerCorrectionId": 7767,
-      "notes": "部分动作另有打断韧性，雷电可提高部分动作的削韧。"
+      "notes": "圣枪插地的 38 点打断韧性对雷电削韧 ×2，额外最多 +18。"
     },
     {
       "bossId": 9,
@@ -234,7 +294,7 @@
       "recoveryTimeCorrection": 1.3846154,
       "recoveryRate": 0.29,
       "multiplayerCorrectionId": 7767,
-      "notes": "部分动作另有打断韧性，雷电可提高部分动作的削韧。",
+      "notes": "圣枪插地的 38 点打断韧性对雷电削韧 ×2，额外最多 +18。",
       "phaseDamageRate": 0.85,
       "deepNightPhaseDamageRate": 0.95
     },
@@ -405,7 +465,7 @@
     },
     {
       "title": "哈尔莫妮亚 · 共享血条",
-      "description": "每个个体分别计算韧性。界面上的共享血条是独立实体，没有可供削减的韧性。普通头领继承个体的回韧计时。永夜开场、疯癫个体、合体的韧性分别按上表计算。"
+      "description": "每个个体分别计算韧性。界面上的共享血条是独立实体，没有可供削减的韧性。普通头领继承个体的回韧计时。永夜开场、疯癫个体、合体的韧性分别按上表计算。个体的睡眠弱点体现在异常触发，普通韧性没有睡眠额外削韧。"
     }
   ],
   "depthDamageRates": [
