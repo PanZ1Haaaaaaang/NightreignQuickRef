@@ -1,0 +1,1 @@
+import{t as a}from"./react-vendor-Bjh50RZr.js";var n=a(),s=({data:{label:a,hint:s}})=>(0,n.jsxs)("div",{className:"hint-option",children:[(0,n.jsx)("span",{className:"hint-option-label",children:a}),s?(0,n.jsx)("span",{className:"hint-option-hint",children:s}):null]});export{s as t};
