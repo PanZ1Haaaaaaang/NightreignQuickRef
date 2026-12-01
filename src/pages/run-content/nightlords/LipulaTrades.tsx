@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Segmented, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
+import Panel from '@/components/common/Panel';
 import lipulaTradesJson from '@/data/zh-CN/lipula-trades.json';
 import { getLipulaOption } from '@/features/nightfarers/lipula';
 import type { NightfarerStats } from '@/types';
@@ -27,10 +28,10 @@ interface LipulaScenario {
   label: string;
   summary: string;
   tradeKeys: string[];
+  note?: string;
 }
 
 const lipulaTradesData = lipulaTradesJson.trades as LipulaTrade[];
-const lipulaNotes = lipulaTradesJson.notes;
 const lipulaScenarios = lipulaTradesJson.scenarios as LipulaScenario[];
 
 const lipulaColumns: ColumnsType<LipulaTrade> = [
@@ -117,14 +118,13 @@ const LipulaTrades: React.FC = () => {
       </div>
       <p className={styles.lipulaHint}>{scenario?.summary}</p>
       <Table columns={lipulaColumns} dataSource={trades} rowKey="key" pagination={false} size="small" bordered />
-      <div className={styles.lipulaNotes}>
-        <div className={styles.lipulaNotesTitle}>补充说明</div>
-        {lipulaNotes.map((note) => (
-          <div className={styles.lipulaNoteItem} key={note.title}>
-            <strong>{note.title}</strong>：{note.desc}
-          </div>
-        ))}
-      </div>
+      <Panel className={styles.lipulaNotes}>
+        <h4>额外说明</h4>
+        <ul>
+          <li>{lipulaTradesJson.weaponNote}</li>
+          {scenario?.note && <li>{scenario.note}</li>}
+        </ul>
+      </Panel>
     </div>
   );
 };

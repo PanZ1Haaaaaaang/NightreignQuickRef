@@ -33,28 +33,20 @@
 }
 
 .lipulaNotes {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--panel-border);
-  border-radius: 8px;
-  background: var(--panel-bg);
-}
-
-.lipulaNotesTitle {
-  margin-bottom: 6px;
+  margin-top: 12px;
+  padding: 10px 14px;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-1);
+  line-height: 1.7;
 }
 
-.lipulaNoteItem {
-  font-size: 12px;
-  line-height: 1.75;
-  color: var(--color-text-2);
+.lipulaNotes h4 {
+  margin: 0 0 4px;
 }
 
-.lipulaNoteItem + .lipulaNoteItem {
-  margin-top: 4px;
+.lipulaNotes ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+  color: var(--theme-text-secondary);
 }
 
 .lipulaBuff {
