@@ -75,7 +75,7 @@ export const NAV_PAGES: NavPage[] = [
       { key: '升级所需卢恩', label: '💰 升级所需卢恩统计', anchorId: 'runes-required', tabKey: '游戏时间机制' },
       {
         key: '游戏时间机制: 监牢/夜雨',
-        label: '🌧️ 游戏时间机制: 监牢/夜雨',
+        label: '🌧️ 对局时点与效果',
         anchorId: 'prison-rain-mechanism',
         tabKey: '游戏时间机制',
       },

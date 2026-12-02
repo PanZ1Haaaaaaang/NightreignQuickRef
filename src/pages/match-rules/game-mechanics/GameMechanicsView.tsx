@@ -1,16 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { PageTabProps } from '@/config/navigationConfig';
-import { Typography, Timeline, Table, Alert, Steps, Progress, Statistic, Tabs } from 'antd';
+import { Typography, Timeline, Table, Alert, Tabs } from 'antd';
 import {
   CheckCircleTwoTone,
   ClockCircleTwoTone,
   FireTwoTone,
   HeartTwoTone,
-  LockOutlined,
   MoneyCollectTwoTone,
   PauseCircleTwoTone,
   ThunderboltTwoTone,
-  CloudOutlined,
   PlayCircleTwoTone,
   MessageOutlined,
   TrophyTwoTone,
@@ -18,6 +16,7 @@ import {
 import RecoveryCalculator from './RecoveryCalculator';
 import ImpulseView from './ImpulseView';
 import AggroView from './AggroView';
+import MatchTimeEffects from './MatchTimeEffects';
 import DataSourceTooltip from '@/components/DataSourceTooltip';
 import GiscusComments from '@/components/GiscusComments';
 import PageShell from '@/components/common/PageShell';
@@ -30,139 +29,11 @@ interface GameMechanicsViewProps extends PageTabProps {
   functionName: string;
 }
 
-const CircleShrinkEffect: React.FC<{ currentStep: number }> = ({ currentStep }) => {
-  // 根据时间点计算圈的大小
-  const getCircleSize = (step: number) => {
-    switch (step) {
-      case 0:
-        return 100;
-      case 1:
-        return 60;
-      case 2:
-        return 60; // 第一次缩圈结束
-      case 3:
-        return 20; // 第二次缩圈开始
-      case 4:
-        return 20; // 第二次缩圈结束
-      case 5:
-        return 20;
-      default:
-        return 100;
-    }
-  };
-
-  const currentSize = getCircleSize(currentStep);
-
-  const isShrinkingStart = (step: number) => {
-    return step === 1 || step === 3;
-  };
-
-  const getShrinkPhase = (step: number) => {
-    if (step === 1) return 'first';
-    if (step === 3) return 'second';
-    return 'none';
-  };
-
-  const isFirstShrinkPhase = (step: number) => {
-    return step === 1 || step === 2;
-  };
-
-  const isFirstShrinkEnd = (step: number) => {
-    return step === 2;
-  };
-
-  const isFirstShrinkCompleted = (step: number) => {
-    return step >= 2;
-  };
-
-  const isSecondShrinkStart = (step: number) => {
-    return step === 3;
-  };
-
-  const isSecondShrinkEnd = (step: number) => {
-    return step === 4;
-  };
-
-  const getPreviousSize = (step: number) => {
-    switch (step) {
-      case 1:
-        return 100;
-      case 3:
-        return 60;
-      default:
-        return currentSize;
-    }
-  };
-
-  const shouldPulse = isShrinkingStart(currentStep);
-  const previousSize = getPreviousSize(currentStep);
-  const shrinkPhase = getShrinkPhase(currentStep);
-  const isFirstShrink = isFirstShrinkPhase(currentStep);
-  const isFirstShrinkEndPhase = isFirstShrinkEnd(currentStep);
-  const isFirstShrinkCompletedPhase = isFirstShrinkCompleted(currentStep);
-  const isSecondShrinkStartPhase = isSecondShrinkStart(currentStep);
-  const isSecondShrinkEndPhase = isSecondShrinkEnd(currentStep);
-
-  return (
-    <div className={styles.circleShrinkContainer}>
-      <div className={styles.circleShrinkWrapper}>
-        {/* 外圈 - 固定大小 */}
-        <div
-          className={`${styles.circleOuter} ${isFirstShrinkCompletedPhase ? styles.circleOuterFaded : ''} ${isSecondShrinkStartPhase ? styles.circleOuterSecondShrink : ''}`}
-        />
-
-        {/* 内圈 - 根据时间点动态变化 */}
-        <div
-          className={`${styles.circleInner} ${shouldPulse ? styles.circlePulse : ''} ${shrinkPhase === 'second' ? styles.shrinkSecond : ''} ${isFirstShrink ? styles.firstShrinkNoBg : ''} ${isFirstShrinkEndPhase ? styles.firstShrinkEndDark : ''} ${isSecondShrinkStartPhase ? styles.secondShrinkStartDark : ''} ${isSecondShrinkEndPhase ? styles.secondShrinkEndDark : ''}`}
-          style={{
-            width: `${currentSize}%`,
-            height: `${currentSize}%`,
-            transition: 'all 0.8s ease-in-out',
-          }}
-        />
-
-        {/* 脉冲效果圈 - 只在缩圈开始时显示 */}
-        {shouldPulse && (
-          <div
-            className={`${styles.circlePulseRing} ${isSecondShrinkStartPhase ? styles.secondShrinkPulse : ''}`}
-            style={{
-              width: `${previousSize}%`,
-              height: `${previousSize}%`,
-            }}
-          />
-        )}
-
-        {/* 中心点 */}
-        <div className={styles.circleCenter} />
-      </div>
-    </div>
-  );
-};
-
 const GameMechanicsView: React.FC<GameMechanicsViewProps> = ({
   functionName,
   activeSubTab: activeMechanicsTab,
   onSubTabChange,
 }) => {
-  // 时间轴状态
-  const [day1TimelineStep, setDay1TimelineStep] = useState(0);
-
-  // 获取当前时间点的时间和描述
-  const getCurrentTimeInfo = (step: number) => {
-    const timelineItems = [
-      { time: '0:00', description: 'Day 1/ Day 2 开始' },
-      { time: '4:30', description: '第一次缩圈开始' },
-      { time: '7:30', description: '第一次缩圈结束' },
-      { time: '11:00', description: '第二次缩圈开始' },
-      { time: '14:30', description: '第二次缩圈结束' },
-    ];
-
-    if (step >= 0 && step < timelineItems.length) {
-      return timelineItems[step];
-    }
-    return { time: '0:00', description: 'Day 1/ Day 2 开始' };
-  };
-
   if (functionName === '游戏机制') {
     return (
       <PageShell className={styles.gameMechanicsContainer}>
@@ -388,158 +259,17 @@ const GameMechanicsView: React.FC<GameMechanicsViewProps> = ({
                 </Panel>
               </div>
 
-              {/* 可点击时间轴 */}
               <div className={styles.mechanicsGrid}>
-                <Panel className={styles.mechanicPanel} id="prison-rain-mechanism">
+                <Panel className={`${styles.mechanicPanel} ${styles.matchTimePanel}`} id="prison-rain-mechanism">
                   <div className={styles.cardContent}>
                     <div className={styles.cardTitleSection}>
                       <Title level={5} className={styles.mechanicCardTitle}>
                         <PlayCircleTwoTone twoToneColor="#722ed1" />
-                        游戏时间机制: 监牢/夜雨
+                        对局时点与效果
                       </Title>
                     </div>
                     <div className={styles.cardBody}>
-                      <div className={styles.timelineLayoutContainer}>
-                        <div className={styles.timelineContentWrapper}>
-                          {/* 时间轴内容 */}
-                          <div className={styles.timelineContent}>
-                            {/* 时间轴 + 两栏布局 */}
-                            <div className={styles.timelineWithSteps}>
-                              {/* 左侧时间轴 */}
-                              <div className={styles.timelineStepsContainer}>
-                                <Steps
-                                  size="small"
-                                  orientation="vertical"
-                                  current={day1TimelineStep}
-                                  onChange={setDay1TimelineStep}
-                                  items={[
-                                    { title: '0:00', content: 'Day 1/ Day 2 开始' },
-                                    { title: '4:30', content: '第一次缩圈开始' },
-                                    { title: '7:30', content: '第一次缩圈结束' },
-                                    { title: '11:00', content: '第二次缩圈开始' },
-                                    { title: '14:30', content: '第二次缩圈结束' },
-                                  ]}
-                                />
-                              </div>
-
-                              {/* 右侧内容区域 */}
-                              {/* 两栏布局 */}
-                              <div className={styles.timelineTwoColumns}>
-                                {/* 第一栏：缩圈效果图 */}
-                                <div className={styles.timelineColumn}>
-                                  <div className={styles.timelineColumnContent}>
-                                    <CircleShrinkEffect currentStep={day1TimelineStep} />
-                                    <div
-                                      style={{
-                                        textAlign: 'center',
-                                        marginTop: '12px',
-                                        fontSize: '12px',
-                                        color: '#666',
-                                        fontWeight: 'normal',
-                                      }}
-                                    >
-                                      {getCurrentTimeInfo(day1TimelineStep).time} -{' '}
-                                      {getCurrentTimeInfo(day1TimelineStep + 1).time} <br />
-                                      {getCurrentTimeInfo(day1TimelineStep).description}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                {/* 第二栏：封印监牢Boss + 雨中冒险伤害 */}
-                                <div className={styles.timelineColumn}>
-                                  <div className={styles.timelineColumnContent}>
-                                    <div className={styles.bossInfo}>
-                                      <div className={styles.bossProgressContainer}>
-                                        <div className={styles.bossSectionTitle}>
-                                          <LockOutlined />
-                                          Day 1: 封印监牢Boss血量/攻击力
-                                        </div>
-                                        <div className={styles.bossProgressItem}>
-                                          <div className={styles.progressLabel}>Boss血量：</div>
-                                          <Progress
-                                            percent={day1TimelineStep <= 4 ? 55 : 100}
-                                            strokeColor="#cf1322"
-                                            format={(percent) => `${percent}%`}
-                                          />
-                                        </div>
-                                        <div className={styles.bossProgressItem}>
-                                          <div className={styles.progressLabel}>Boss攻击力：</div>
-                                          <Progress
-                                            percent={day1TimelineStep <= 4 ? 53 : 0}
-                                            strokeColor="#3f8600"
-                                            format={(percent) => `${percent}%`}
-                                          />
-                                        </div>
-                                      </div>
-
-                                      <div className={styles.bossProgressContainer}>
-                                        <div className={styles.bossSectionTitle}>
-                                          <LockOutlined />
-                                          Day 2: 封印监牢Boss血量/攻击力
-                                        </div>
-                                        <div className={styles.bossProgressItem}>
-                                          <div className={styles.progressLabel}>Boss血量：</div>
-                                          <Progress
-                                            percent={day1TimelineStep <= 1 ? 75 : day1TimelineStep <= 4 ? 100 : 0}
-                                            strokeColor="#cf1322"
-                                            format={(percent) => `${percent}%`}
-                                          />
-                                        </div>
-                                        <div className={styles.bossProgressItem}>
-                                          <div className={styles.progressLabel}>Boss攻击力：</div>
-                                          <Progress
-                                            percent={day1TimelineStep <= 1 ? 80 : day1TimelineStep <= 3 ? 100 : 100}
-                                            strokeColor="#3f8600"
-                                            format={(percent) => `${percent}%`}
-                                          />
-                                        </div>
-                                      </div>
-                                    </div>
-
-                                    <div className={styles.damageInfo}>
-                                      <div className={styles.bossProgressContainer}>
-                                        <div className={styles.bossSectionTitle}>
-                                          <CloudOutlined />
-                                          夜雨伤害（当前数据为9.10更新前版本，更新后夜雨伤害增加，具体数据待更新）
-                                        </div>
-                                        <div className={styles.damageStat}>
-                                          <Statistic
-                                            title="每秒受到的伤害"
-                                            value={
-                                              day1TimelineStep === 0
-                                                ? '夜雨尚未出现'
-                                                : day1TimelineStep === 1
-                                                  ? '当前角色血量 × 2% + 15'
-                                                  : day1TimelineStep === 2
-                                                    ? '当前角色血量 × 2% + 15'
-                                                    : day1TimelineStep === 3
-                                                      ? '当前角色血量 × 2% + 30'
-                                                      : day1TimelineStep === 4
-                                                        ? '当前角色血量 × 2% + 30'
-                                                        : '当前角色血量 × 2% + 30'
-                                            }
-                                            styles={{
-                                              content: {
-                                                color: day1TimelineStep === 0 ? '#666' : '#1890ff',
-                                                fontSize: '20px',
-                                              },
-                                            }}
-                                          />
-                                        </div>
-                                        <div className={styles.damageStat} style={{ marginTop: '8px' }}>
-                                          <Text type="secondary" style={{ fontSize: '14px', color: '#666' }}>
-                                            超时秒杀机制：110秒后，伤害变为10%+30/0.5s，120秒后直接秒杀
-                                          </Text>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      <MatchTimeEffects />
                     </div>
                   </div>
                 </Panel>
