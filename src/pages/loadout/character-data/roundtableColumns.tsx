@@ -1,23 +1,42 @@
-import { Tag } from 'antd';
+import { Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import executorUltimateArt from '@/assets/char/ExecutorUltimateArt.png';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import GameIcon from '@/components/common/GameIcon';
 import StatusIcon from '@/components/common/StatusIcon';
 import { getAbsorptionClass, getLocationColor, getResistanceClass } from '@/components/common/combatTablePresentation';
 import styles from '@/components/common/combatTable.module.css';
 import type { CharacterData } from '@/types';
+
+const resistanceColumns = [
+  { field: 'bleed', status: 'bleed', label: '出血' },
+  { field: 'poison', status: 'poison', label: '中毒' },
+  { field: 'scarletRot', status: 'scarletRot', label: '腐败' },
+  { field: 'frost', status: 'frostbite', label: '冻伤' },
+  { field: 'sleep', status: 'sleep', label: '睡眠' },
+  { field: 'madness', status: 'madness', label: '发狂' },
+  { field: 'deathBlight', status: 'deathBlight', label: '骤死' },
+] as const;
 
 export const characterColumns: ColumnsType<CharacterData> = [
   {
     title: '人物名称',
     dataIndex: 'name',
     key: 'name',
-    width: 120,
+    width: 132,
     align: 'center',
     fixed: 'left',
     render: (name: string) => (
       <strong>
-        <CharacterAvatar name={name} size={18} />
+        {name === '熔炉百相之兽' ? (
+          <Space size={4} align="center">
+            <GameIcon src={executorUltimateArt} alt="执行者绝招" />
+            <span>{name}</span>
+          </Space>
+        ) : (
+          <CharacterAvatar name={name} size={18} />
+        )}
       </strong>
     ),
   },
@@ -154,60 +173,19 @@ export const characterColumns: ColumnsType<CharacterData> = [
   },
   {
     title: '抗性',
-    children: [
-      {
-        title: (
-          <div className={styles.resistanceTypeContainer}>
-            <StatusIcon status="bleed" />
-            <span>出血</span>
-          </div>
-        ),
-        dataIndex: 'bleed',
-        key: 'bleed',
-        width: 60,
-        align: 'center',
-        render: (value) => <span className={`${styles.resistanceValue} ${getResistanceClass(value)}`}>{value}</span>,
-      },
-      {
-        title: (
-          <div className={styles.resistanceTypeContainer}>
-            <StatusIcon status="poison" />
-            <span>中毒</span>
-          </div>
-        ),
-        dataIndex: 'poison',
-        key: 'poison',
-        width: 60,
-        align: 'center',
-        render: (value) => <span className={`${styles.resistanceValue} ${getResistanceClass(value)}`}>{value}</span>,
-      },
-      {
-        title: (
-          <div className={styles.resistanceTypeContainer}>
-            <StatusIcon status="scarletRot" />
-            <span>腐败</span>
-          </div>
-        ),
-        dataIndex: 'scarletRot',
-        key: 'scarletRot',
-        width: 60,
-        align: 'center',
-        render: (value) => <span className={`${styles.resistanceValue} ${getResistanceClass(value)}`}>{value}</span>,
-      },
-      {
-        title: (
-          <div className={styles.resistanceTypeContainer}>
-            <StatusIcon status="frostbite" />
-            <span>冻伤</span>
-          </div>
-        ),
-        dataIndex: 'frost',
-        key: 'frost',
-        width: 60,
-        align: 'center',
-        render: (value) => <span className={`${styles.resistanceValue} ${getResistanceClass(value)}`}>{value}</span>,
-      },
-    ],
+    children: resistanceColumns.map(({ field, status, label }) => ({
+      title: (
+        <div className={styles.resistanceTypeContainer}>
+          <StatusIcon status={status} />
+          <span>{label}</span>
+        </div>
+      ),
+      dataIndex: field,
+      key: field,
+      width: 60,
+      align: 'center',
+      render: (value) => <span className={`${styles.resistanceValue} ${getResistanceClass(value)}`}>{value}</span>,
+    })),
   },
   {
     title: '韧性',

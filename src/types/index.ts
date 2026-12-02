@@ -117,6 +117,9 @@ export interface CharacterData {
   poison: number | string;
   scarletRot: number | string;
   frost: number | string;
+  sleep: number | string;
+  madness: number | string;
+  deathBlight: number | string;
   location: string;
 }
 

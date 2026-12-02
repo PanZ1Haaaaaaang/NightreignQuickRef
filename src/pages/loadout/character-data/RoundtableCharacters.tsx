@@ -99,10 +99,11 @@ const RoundtableCharacters: React.FC = () => {
         bordered
         footer={() => (
           <div className="footer-text">
-            圆桌厅堂人物数据：渡夜者与友方 NPC 的吸收值和抗性（异常耐受上限）。吸收值越低，受到的对应伤害越少
+            渡夜者使用默认装备下的基础值。吸收值为 1
+            时，该项伤害倍率不变。抗性数值表示异常耐受上限，「免疫」表示具有对应的免疫效果。
           </div>
         )}
-        scroll={{ x: 1000 }}
+        scroll={{ x: 1182 }}
       />
     </div>
   );
