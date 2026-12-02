@@ -445,6 +445,70 @@ body[tomato-theme='dark'] .mechanicPanel .cardTitleSection {
   margin: var(--spacing-xs) 0 0;
 }
 
+.jailStats {
+  display: grid;
+  gap: var(--spacing-xs);
+}
+
+.matchEffectList .jailStats {
+  max-width: 28rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.jailStat {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--theme-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.jailStat .jailPercent {
+  min-width: 4ch;
+  text-align: end;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.jailComparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--spacing-sm);
+  padding: 0;
+  margin: 0 0 var(--spacing-sm);
+  list-style: none;
+}
+
+.jailComparison > li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-bg-secondary);
+}
+
+.jailComparison > li[aria-current='time'] {
+  border-color: var(--color-primary-400);
+  background: color-mix(in srgb, var(--color-primary-400) 7%, var(--theme-bg-primary));
+}
+
+.jailPeriod {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-sm);
+}
+
+.jailPeriod > span {
+  color: var(--color-title-primary);
+  font-size: var(--font-size-xs);
+}
+
 @media (max-width: 999px) {
   .matchTimeStageLayout {
     flex-direction: column;
@@ -477,16 +541,16 @@ body[tomato-theme='dark'] .mechanicPanel .cardTitleSection {
   }
 }
 
-.rainHint {
+.effectHint {
   color: var(--theme-text-secondary);
   margin: 0 0 var(--spacing-sm);
 }
 
-.nightRain :global(.ant-table) {
+.matchTimeEffects :global(.ant-table) {
   min-width: 0;
 }
 
-.nightRain .rainCurrentStage > :is(th, td) {
+.matchTimeEffects .currentEffectRow > :is(th, td) {
   background: color-mix(in srgb, var(--color-primary-400) 15%, var(--theme-bg-primary));
 }
 
@@ -502,7 +566,7 @@ body[tomato-theme='dark'] .mechanicPanel .cardTitleSection {
   padding-inline-start: 1.25em;
 }
 
-.rainDuration .rainHint {
+.rainDuration .effectHint {
   margin: var(--spacing-sm) 0 0;
 }
 

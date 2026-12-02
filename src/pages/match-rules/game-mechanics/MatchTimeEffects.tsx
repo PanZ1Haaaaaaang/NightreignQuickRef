@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CloudOutlined, LockOutlined, WarningOutlined } from '@ant-design/icons';
-import { Collapse, Segmented, Steps, Table } from 'antd';
+import { Collapse, Progress, Segmented, Steps, Table } from 'antd';
 import styles from './gameMechanicsView.module.css';
 
 type MatchDay = 1 | 2 | 3;
@@ -48,6 +48,37 @@ const rainRows = [
   { day: 2, label: '第二天 · 第二次缩圈开始', damage: secondShrinkRainDamage },
   { day: 2, label: '第二夜最后一个守夜 Boss 击败约 4 秒后', damage: afterBossRainDamage },
 ];
+
+// common_func 90045004 selects 99150, 99152 or 99153 when the Evergaol is opened.
+const jailRows = {
+  firstDay: { label: '第一天', hp: 55, attack: 53 },
+  secondDayEarly: { label: '第二天 · 第一次缩圈结束前', hp: 75, attack: 80 },
+  secondDayLate: { label: '第二天 · 第一次缩圈结束后', hp: 100, attack: 100 },
+};
+
+type JailScaling = (typeof jailRows)[keyof typeof jailRows];
+
+function JailBossStats({ scaling }: { scaling: JailScaling }) {
+  return (
+    <div className={styles.jailStats}>
+      {[
+        { label: '血量', percent: scaling.hp, color: 'var(--ant-red-7, #cf1322)' },
+        { label: '攻击力', percent: scaling.attack, color: 'var(--ant-green-7, #3f8600)' },
+      ].map(({ label, percent, color }) => (
+        <div key={label} className={styles.jailStat}>
+          <span>{label}</span>
+          <Progress
+            aria-label={`Boss ${label}倍率`}
+            status="normal"
+            percent={percent}
+            strokeColor={color}
+            classNames={{ indicator: styles.jailPercent }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 const formatStage = ({ label, time }: MatchStage) => (time ? `${time} · ${label}` : label);
 
@@ -165,16 +196,13 @@ const MatchTimeEffects = () => {
   const stage = stages[step];
   const dayLabel = dayOptions[day - 1].label;
   const isAfterSecondNightBoss = stage.key === afterSecondNightBoss.key;
-  const isShrinkingDay = day < 3 && !isAfterSecondNightBoss;
 
-  let jailReference: string | undefined;
-  if (isShrinkingDay) {
-    if (day === 1) {
-      jailReference = '血量 55%，攻击力 53%';
-    } else {
-      const beforeFirstShrinkEnds = stage.key === 'start' || stage.key === 'first-start';
-      jailReference = beforeFirstShrinkEnds ? '血量 75%，攻击力 80%' : '血量 100%，攻击力 100%';
-    }
+  let jailScaling: JailScaling | undefined;
+  if (day === 1) {
+    jailScaling = jailRows.firstDay;
+  } else if (day === 2 && !isAfterSecondNightBoss) {
+    const beforeFirstShrinkEnds = stage.key === 'start' || stage.key === 'first-start';
+    jailScaling = beforeFirstShrinkEnds ? jailRows.secondDayEarly : jailRows.secondDayLate;
   }
 
   return (
@@ -233,7 +261,16 @@ const MatchTimeEffects = () => {
                   <LockOutlined /> 封印监牢
                 </dt>
                 <dd>
-                  {isShrinkingDay ? '强敌血量与攻击力受对局时间影响，当前倍率待核实。' : '此阶段暂无强敌倍率记录。'}
+                  {jailScaling ? (
+                    <>
+                      <JailBossStats scaling={jailScaling} />
+                      <span>普通监牢开启时锁定 Boss 倍率。</span>
+                    </>
+                  ) : day === 2 ? (
+                    '第二夜结束后无法新开普通封印监牢。'
+                  ) : (
+                    '夜王战阶段不适用监牢倍率。'
+                  )}
                 </dd>
               </div>
               <div>
@@ -241,7 +278,8 @@ const MatchTimeEffects = () => {
                   <WarningOutlined /> 深夜词条
                 </dt>
                 <dd>
-                  时间越接近夜晚，受到的损伤加剧<span>当前时点的效果待核实</span>
+                  时间越接近夜晚，受到的损伤加剧
+                  <span>两档单次受伤倍率 ×1.01／×1.025，当前时点的叠加层数待核实</span>
                 </dd>
               </div>
             </dl>
@@ -257,9 +295,9 @@ const MatchTimeEffects = () => {
             key: 'rain',
             label: '夜雨伤害对照与持续淋雨',
             children: (
-              <div className={styles.nightRain}>
-                <p className={styles.rainHint}>
-                  基础伤害在每次缩圈开始时切换，缩圈结束后沿用当前档。第二天第一次缩圈开始时回到第一档。
+              <div>
+                <p className={styles.effectHint}>
+                  时间从当天开始计算。前两天均在第一次缩圈开始时进入第一档，在第二次缩圈开始时进入第二档。缩圈结束后沿用当前档。
                 </p>
                 <Table
                   size="small"
@@ -268,7 +306,7 @@ const MatchTimeEffects = () => {
                   rowKey="label"
                   dataSource={rainRows}
                   rowClassName={(row) =>
-                    row.day === day && row.damage === stage.rainDamage ? styles.rainCurrentStage : ''
+                    row.day === day && row.damage === stage.rainDamage ? styles.currentEffectRow : ''
                   }
                   columns={[
                     { title: '生效时点', dataIndex: 'label', rowScope: 'row' },
@@ -281,26 +319,45 @@ const MatchTimeEffects = () => {
                     <li>约 110 秒后，每秒扣除最大生命值 × 3% + 45，持续约 20 秒。</li>
                     <li>约 130 秒后，每 0.1 秒扣除最大生命值 × 0.5% + 30。</li>
                   </ul>
-                  <p className={styles.rainHint}>第二夜守夜 Boss 击败后的 2.5 倍伤害也适用于持续淋雨阶段。</p>
+                  <p className={styles.effectHint}>第二夜守夜 Boss 击败后的 2.5 倍伤害也适用于持续淋雨阶段。</p>
                 </div>
               </div>
             ),
           },
           {
             key: 'jail',
-            label: '封印监牢倍率（旧数据，待核实）',
-            children: jailReference
-              ? `${dayLabel}当前时点的旧参考值为${jailReference}。`
-              : '旧数据仅覆盖前两天的缩圈流程。',
+            label: '封印监牢倍率',
+            children: (
+              <>
+                <p className={styles.effectHint}>
+                  100% 为强敌原有的血量或攻击力。普通封印监牢开启后，两项倍率随即锁定。
+                </p>
+                <ul className={styles.jailComparison} aria-label="普通封印监牢各时段的 Boss 倍率">
+                  {Object.values(jailRows).map((row) => (
+                    <li key={row.label} aria-current={row === jailScaling ? 'time' : undefined}>
+                      <div className={styles.jailPeriod}>
+                        <strong>{row.label}</strong>
+                        {row === jailScaling && <span>当前时点</span>}
+                      </div>
+                      <JailBossStats scaling={row} />
+                    </li>
+                  ))}
+                </ul>
+                <p className={styles.effectDetail}>
+                  第二天各强敌另有独立的格挡精力伤害修正，普通监牢解包条目为 ×1.10 或 ×1.20。
+                </p>
+              </>
+            ),
           },
           {
             key: 'deep-night',
-            label: '深夜词条 8771000',
+            label: '深夜词条 时间越接近夜晚，受到的损伤加剧',
             children: (
               <>
-                <strong>时间越接近夜晚，受到的损伤加剧</strong>
+                <strong>8771000 时间越接近夜晚，受到的损伤加剧</strong>
                 <p className={styles.effectDetail}>
-                  词条说明为越接近当天结束，受到的损伤分阶段增加。具体触发时点、增伤幅度与跨天规则待核实。
+                  随当天结束临近，受到的损伤分阶段增加。两档词条（8771000／8771050）对物理、魔力、火焰、雷电和神圣的单次受伤倍率均为
+                  ×1.01／×1.025。具体触发时点、叠加方式与跨天规则待核实。
                 </p>
               </>
             ),
