@@ -24,13 +24,13 @@ export const convertNightfarerStats = (
   affixes: readonly TeardropAffix[],
   lipula?: TeardropLipulaOption,
 ): NightfarerStats => {
-  if (lipula) return lipula.stats;
-
-  const stats = { ...base };
-  for (const key of Object.keys(base) as NightfarerStat[]) {
+  const stats = { ...(lipula?.stats ?? base) };
+  for (const key of Object.keys(stats) as NightfarerStat[]) {
     for (const affix of affixes) {
       stats[key] += (affix.boost[key] ?? 0) - (affix.reduce[key] ?? 0);
     }
+    // 游戏在结算所有转职词条后，将低于 0 的能力点按 0 计。
+    stats[key] = Math.max(0, stats[key]);
   }
   return stats;
 };

@@ -298,7 +298,7 @@ export interface TeardropCharacter {
   affixes: TeardropAffix[];
 }
 
-/** 利普拉的交易（平衡律法）：强制替换的属性分配 */
+/** 利普拉的交易（平衡律法）提供的基础属性预设 */
 export interface TeardropLipulaOption {
   key: string;
   /** 如「力气变强」 */

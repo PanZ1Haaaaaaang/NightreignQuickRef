@@ -566,7 +566,6 @@ const WeaponScalingView: React.FC = () => {
             allowClear
             value={conversion.affixA}
             placeholder="不装备"
-            disabled={Boolean(conversion.lipula)}
             options={getTeardropAffixes(record.name)
               .filter((affix) => affix.entryId !== conversion.affixB)
               .map((affix) => ({ value: affix.entryId, label: shortAffixName(affix.name) }))}
@@ -587,7 +586,6 @@ const WeaponScalingView: React.FC = () => {
             allowClear
             value={conversion.affixB}
             placeholder="不装备"
-            disabled={Boolean(conversion.lipula)}
             options={getTeardropAffixes(record.name)
               .filter((affix) => affix.entryId !== conversion.affixA)
               .map((affix) => ({ value: affix.entryId, label: shortAffixName(affix.name) }))}
@@ -612,13 +610,7 @@ const WeaponScalingView: React.FC = () => {
               value: item.key,
               label: item.name,
             }))}
-            onChange={(value) =>
-              updateConversion(record.name, {
-                lipula: value,
-                affixA: undefined,
-                affixB: undefined,
-              })
-            }
+            onChange={(value) => updateConversion(record.name, { lipula: value })}
             style={{ width: '100%' }}
           />
         );
@@ -886,7 +878,7 @@ const WeaponScalingView: React.FC = () => {
         extra={<Button onClick={() => setConversions({})}>全部重置</Button>}
       >
         <p className={styles.hint}>
-          给角色选择泪滴转职词条后，上表的属性与适配度会实时变化；同一角色最多装备两条词条，利普拉交易会覆盖词条。
+          选择泪滴转职词条或利普拉的交易后，上表的属性与适配度会实时更新。同一角色可装备两条不同词条。
         </p>
         <Table
           columns={conversionColumns}
@@ -897,7 +889,7 @@ const WeaponScalingView: React.FC = () => {
           pagination={false}
         />
         <p className={styles.note}>
-          基础属性取站内角色数据 15 级；词条数值为 Lv12 满值。利普拉的交易（平衡律法）会强制替换属性分配。
+          基础属性取角色 Lv15 数据，词条使用 Lv12 满值。启用利普拉的交易后，先套用交易预设，再结算词条的增减。
         </p>
       </Drawer>
 

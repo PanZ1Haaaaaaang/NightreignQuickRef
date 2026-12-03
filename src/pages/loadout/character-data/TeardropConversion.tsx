@@ -27,6 +27,7 @@ interface StatRow {
   key: string;
   attr: NightfarerStat | '合计';
   base: number;
+  tradeBase?: number;
   value: number;
   diff: number;
   isTotal?: boolean;
@@ -52,7 +53,7 @@ const affixSummary = (affix: TeardropAffix): string => {
  *
  * 遗物带「【角色】提升…但降低…」的局外词条 = 该角色泪滴转职。
  * 同一角色的两条词条可叠加、同一条不可重复；数值为 Lv12+ 满值，基础属性取 Lv15。
- * 利普拉的交易（平衡律法）会强制覆盖属性，无视词条。
+ * 利普拉的交易（平衡律法）切换基础属性，再叠加所选词条。
  */
 const TeardropConversion: React.FC = () => {
   const data = TEARDROP_DATA;
@@ -77,6 +78,7 @@ const TeardropConversion: React.FC = () => {
     key: attr,
     attr,
     base: character.base[attr] ?? 0,
+    tradeBase: lipula?.stats[attr],
     value: result[attr] ?? 0,
     diff: (result[attr] ?? 0) - (character.base[attr] ?? 0),
   }));
@@ -86,6 +88,7 @@ const TeardropConversion: React.FC = () => {
     key: 'total',
     attr: '合计',
     base: baseTotal,
+    tradeBase: lipula && attrs.reduce((sum, attr) => sum + lipula.stats[attr], 0),
     value: valueTotal,
     diff: valueTotal - baseTotal,
     isTotal: true,
@@ -115,7 +118,15 @@ const TeardropConversion: React.FC = () => {
       ),
     },
     {
-      title: lipula ? '交易后' : '修正后',
+      title: '交易预设',
+      dataIndex: 'tradeBase',
+      key: 'tradeBase',
+      width: 100,
+      align: 'center',
+      hidden: !lipula,
+    },
+    {
+      title: '修正后',
       dataIndex: 'value',
       key: 'value',
       width: 110,
@@ -127,7 +138,7 @@ const TeardropConversion: React.FC = () => {
       ),
     },
     {
-      title: '变化',
+      title: '较原基础',
       dataIndex: 'diff',
       key: 'diff',
       width: 90,
@@ -246,8 +257,8 @@ const TeardropConversion: React.FC = () => {
           title="遗物携带「【角色】提升…但降低…」的局外词条，等于该渡夜者「泪滴转职」"
           description={
             <span style={{ fontSize: 12 }}>
-              同一角色的两条词条可叠加、同一条不能重复装备；数值为 Lv12+ 满值，基础属性取 Lv{data.meta.baseLevel}。
-              利普拉的交易（平衡律法）会强制覆盖属性，无视词条。
+              同一角色的两条不同词条可叠加。词条使用 Lv12 满值，基础属性取 Lv{data.meta.baseLevel}。
+              启用利普拉的交易后，先套用交易预设，再结算所选词条的增减。能力点最低为 0。
             </span>
           }
         />
@@ -273,7 +284,6 @@ const TeardropConversion: React.FC = () => {
                 value={affixA}
                 onChange={setAffixA}
                 allowClear
-                disabled={Boolean(lipula)}
                 placeholder="词条①（不装备）"
                 style={{ width: 320, maxWidth: '100%' }}
                 options={character.affixes.map((affix) => ({
@@ -286,7 +296,6 @@ const TeardropConversion: React.FC = () => {
                 value={affixB}
                 onChange={setAffixB}
                 allowClear
-                disabled={Boolean(lipula)}
                 placeholder="词条②（不装备）"
                 style={{ width: 320, maxWidth: '100%' }}
                 options={character.affixes.map((affix) => ({
@@ -318,28 +327,29 @@ const TeardropConversion: React.FC = () => {
               {lipula && (
                 <div>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    交易已启用：属性强制替换为「{lipula.name}」，与词条无关
+                    当前使用「{lipula.name}」的交易预设作为基础属性。
                   </Text>
                 </div>
               )}
-              {!lipula &&
-                selectedAffixes.map((affix) => (
-                  <div key={affix.entryId}>
-                    <Text type="secondary" style={{ fontSize: 12 }}>
-                      {shortAffixName(affix.name)} —— {affixSummary(affix)}
-                    </Text>
-                  </div>
-                ))}
+              {selectedAffixes.map((affix) => (
+                <div key={affix.entryId}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {shortAffixName(affix.name)} —— {affixSummary(affix)}
+                  </Text>
+                </div>
+              ))}
             </div>
           )}
         </div>
 
         <Table<StatRow>
+          className={styles.teardropResult}
           dataSource={rows}
           columns={columns}
           pagination={false}
           size="small"
           bordered
+          scroll={{ x: lipula ? 510 : 410 }}
           style={{ maxWidth: 520 }}
           rowClassName={(row) => (row.isTotal ? 'table-row-even' : '')}
         />

@@ -440,6 +440,10 @@ body[tomato-theme='dark']
   .teardropDetail {
     padding-left: 0;
   }
+
+  .teardropResult :global(.ant-table) {
+    min-width: 0;
+  }
 }
 
 .tabLabel {
