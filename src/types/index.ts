@@ -780,6 +780,41 @@ export interface DropPoolsData {
   groups: DropGroup[];
 }
 
+export type ChestKind = 'iron' | 'wood' | 'wagon';
+
+export interface ChestDropOutcome {
+  itemId: number;
+  name: string;
+  weight: number;
+  quantity: number;
+  kind: 'item' | 'pool' | 'gold' | 'empty';
+  luck?: boolean;
+}
+
+export interface ChestDropVariant {
+  label: string;
+  layout?: string;
+  map: string;
+  rollIds: number[];
+}
+
+export interface ChestDropEntry {
+  id: string;
+  name: string;
+  kind: ChestKind;
+  count?: number;
+  summary: string;
+  note?: string;
+  variants: ChestDropVariant[];
+}
+
+export interface ChestDropPoolsData {
+  entries: ChestDropEntry[];
+  rolls: Record<string, ChestDropOutcome[]>;
+  /** ItemTableParam 中的石剑钥匙权重及该池总权重 */
+  keyPools: Partial<Record<number, { keyWeight: number; totalWeight: number }>>;
+}
+
 // ===== 潜在能力池（src/data/zh-CN/potential_pools.json） =====
 
 export interface PotentialPoolEntry {

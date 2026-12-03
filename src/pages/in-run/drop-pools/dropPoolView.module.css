@@ -2,6 +2,158 @@
   margin-bottom: 12px !important;
 }
 
+.chestIntro {
+  color: var(--color-text-2);
+  margin: 0 0 12px;
+}
+
+.chestGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 304px), 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chestCard {
+  --chest-accent: var(--color-primary-400);
+  --chest-tint: color-mix(in srgb, var(--chest-accent) 12%, var(--theme-bg-primary));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-bg-primary);
+  box-shadow: var(--shadow-sm);
+  color: var(--theme-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.chestCard[data-chest-kind='wood'] {
+  --chest-accent: #cb873d;
+}
+
+.chestCard[data-chest-kind='wagon'] {
+  --chest-accent: #269b8d;
+}
+
+.chestCard:hover,
+.chestCard:focus-visible {
+  border-color: var(--chest-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.chestCard:focus-visible {
+  outline: 2px solid var(--chest-accent);
+  outline-offset: 2px;
+}
+
+.chestCardHead {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.chestCardIcon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--chest-tint);
+}
+
+.chestCardIcon::before {
+  width: 20px;
+  height: 20px;
+  background: color-mix(in srgb, var(--chest-accent) 78%, var(--theme-text-primary));
+  content: '';
+  mask: url('../../../assets/icons/treasure-chest.svg') center / contain no-repeat;
+}
+
+.chestCardName,
+.chestCardCount {
+  display: block;
+}
+
+.chestCardName {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.chestCardCount,
+.chestCardArrow {
+  color: var(--theme-text-secondary);
+  font-size: 12px;
+}
+
+.chestCardCount {
+  margin-top: 3px;
+}
+
+.chestCardSummary {
+  align-self: stretch;
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--chest-tint);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.chestVariant,
+.chestRoll {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.chestVariantOption {
+  display: block;
+  white-space: normal;
+}
+
+.chestLuck {
+  margin-left: 5px;
+  color: var(--color-text-2);
+}
+
+.chestItemId {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chestPoolNote {
+  display: block;
+  font-size: 12px;
+}
+
+.chestKey {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--theme-bg-secondary);
+}
+
+@media (max-width: 767px) {
+  .chestRoll :global(.ant-table) {
+    min-width: 0;
+  }
+}
+
 .intro {
   margin-bottom: 16px;
 }

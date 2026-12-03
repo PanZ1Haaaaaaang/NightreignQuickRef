@@ -268,10 +268,13 @@ export const NAV_PAGES: NavPage[] = [
     slug: 'drop-pools',
     label: '掉落池',
     icon: '🎁',
-    desc: '135 组掉球的选项分布、概率与观察力模拟',
+    desc: '潜在能力球和宝箱的掉落分布、概率与观察力模拟',
     badges: ['局内'],
     group: '局内实战',
-    sections: [{ key: '掉球总览', label: '🎁 掉落池总览', anchorId: 'drop-pool-top' }],
+    sections: [
+      { key: '掉球总览', label: '🎁 潜在能力球', anchorId: 'drop-pool-top', tabKey: 'potential-drops' },
+      { key: '宝箱与拾取', label: '宝箱与拾取', anchorId: 'drop-pool-chests', tabKey: 'chest-drops' },
+    ],
   },
   {
     key: '商人数据',

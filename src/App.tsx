@@ -212,7 +212,7 @@ function App() {
       case '商人数据':
         return <MerchantView {...pageTabs} />;
       case '掉落池':
-        return <DropPoolView />;
+        return <DropPoolView {...pageTabs} />;
       default:
         return null;
     }

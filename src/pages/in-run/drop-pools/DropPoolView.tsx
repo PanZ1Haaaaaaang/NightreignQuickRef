@@ -1,5 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Button, Empty, Grid, Input, Segmented, Select, Space, Switch, Tag, Tooltip, Typography } from 'antd';
+import {
+  Alert,
+  Button,
+  Empty,
+  Grid,
+  Input,
+  Segmented,
+  Select,
+  Space,
+  Switch,
+  Tabs,
+  Tag,
+  Tooltip,
+  Typography,
+} from 'antd';
 import { EyeOutlined, InfoCircleOutlined, TableOutlined } from '@ant-design/icons';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CustomPagination from '@/components/CustomPagination';
@@ -16,6 +30,7 @@ import type {
 } from '@/types';
 import { POTENTIAL_POOL_LABEL } from '@/config/potentialPoolConfig';
 import { TALISMAN_DROP_POOLS } from '@/config/talismanCategoryConfig';
+import type { PageTabProps } from '@/config/navigationConfig';
 import type { TerrainKey } from '@/config/terrainConfig';
 import { TERRAIN_OPTIONS, terrainOf } from './terrainConfig';
 import {
@@ -30,6 +45,7 @@ import BasePoolDrawer from './BasePoolDrawer';
 import PotentialPoolDrawer from './PotentialPoolDrawer';
 import TalismanPoolDrawer, { type TalismanPoolSelection } from './TalismanPoolDrawer';
 import DiscoveryDrawer from './DiscoveryDrawer';
+import ChestDropPools from './ChestDropPools';
 import styles from './dropPoolView.module.css';
 
 const { Title, Text } = Typography;
@@ -295,7 +311,7 @@ const DropCard: React.FC<{
   );
 };
 
-const DropPoolView = () => {
+const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
   const [mode, setMode] = useState<'normal' | 'night'>('normal');
   const [nightState, setNightState] = useState<NightState>('normal');
   const [keyword, setKeyword] = useState('');
@@ -403,12 +419,8 @@ const DropPoolView = () => {
     </div>
   );
 
-  return (
-    <div className="content-wrapper" id="drop-pool-top">
-      <Title level={3} className={styles.title}>
-        🎁 掉落池
-      </Title>
-
+  const potentialPools = (
+    <>
       <Alert
         type="info"
         showIcon
@@ -561,7 +573,27 @@ const DropPoolView = () => {
       <PotentialPoolDrawer open={buffOpen} onClose={() => setBuffOpen(false)} poolKey={buffPool} />
 
       <TalismanPoolDrawer {...talismanPool} onClose={() => setTalismanPool((pool) => ({ ...pool, open: false }))} />
+    </>
+  );
 
+  return (
+    <div className="content-wrapper" id="drop-pool-top">
+      <Title level={3} className={styles.title}>
+        🎁 掉落池
+      </Title>
+      <Tabs
+        type="card"
+        activeKey={activeSubTab || 'potential-drops'}
+        onChange={onSubTabChange}
+        items={[
+          { key: 'potential-drops', label: '潜在能力球', children: potentialPools },
+          {
+            key: 'chest-drops',
+            label: '宝箱与拾取',
+            children: <ChestDropPools discovery={discovery} discoveryAction={discoveryButton} />,
+          },
+        ]}
+      />
       <DiscoveryDrawer
         open={discoveryOpen}
         onClose={() => setDiscoveryOpen(false)}
