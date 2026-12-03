@@ -10,11 +10,15 @@ import { CHARACTER_STATS } from '@/assets/icons/attributes';
 import {
   convertNightfarerStats,
   findTeardropAffixes,
+  getTeardropAffixChange,
+  getTeardropAffixLevels,
+  getTeardropAffixes,
   shortAffixName,
   TEARDROP_DATA,
 } from '@/features/nightfarers/conversion';
-import { getLipulaOption, LIPULA_OPTIONS } from '@/features/nightfarers/lipula';
-import { useNightfarerLevel15 } from '@/features/nightfarers/useNightfarerLevel15';
+import { getLipulaOption, getLipulaTradeLevels, LIPULA_OPTIONS } from '@/features/nightfarers/lipula';
+import { findCharacterLevel, readNightfarerStats } from '@/features/nightfarers/levels';
+import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
 import type { NightfarerStat, NightfarerStats, TeardropAffix } from '@/types';
 
 const { Title, Text } = Typography;
@@ -36,63 +40,71 @@ interface StatRow {
 const diffColor = (diff: number) => (diff > 0 ? POSITIVE_COLOR : diff < 0 ? NEGATIVE_COLOR : 'var(--color-text-3)');
 const formatDiff = (diff: number) => (diff > 0 ? `+${diff}` : `${diff}`);
 
-/** 词条满值文字，如「Lv12 满值：智力+15、信仰+15，力气-7、灵巧-5」 */
-const affixSummary = (affix: TeardropAffix): string => {
-  const plus = Object.entries(affix.boost)
-    .map(([attr, value]) => `${CHARACTER_STATS[attr as NightfarerStat].label}+${value}`)
+const affixSummary = (affix: TeardropAffix, level: number): string =>
+  ([...Object.keys(affix.boost), ...Object.keys(affix.reduce)] as NightfarerStat[])
+    .map((stat) => `${CHARACTER_STATS[stat].label}${formatDiff(getTeardropAffixChange(affix, stat, level))}`)
     .join('、');
-  const minus = Object.entries(affix.reduce)
-    .map(([attr, value]) => `${CHARACTER_STATS[attr as NightfarerStat].label}-${value}`)
-    .join('、');
-  const body = [plus, minus].filter(Boolean).join('，');
-  return `Lv12 满值：${body}`;
-};
 
-/**
- * 泪滴转职（属性修正）
- *
- * 遗物带「【角色】提升…但降低…」的局外词条 = 该角色泪滴转职。
- * 同一角色的两条词条可叠加、同一条不可重复；数值为 Lv12+ 满值，基础属性取 Lv15。
- * 利普拉的交易（平衡律法）切换基础属性，再叠加所选词条。
- */
 const TeardropConversion: React.FC = () => {
   const data = TEARDROP_DATA;
   const attrs = data.attributes;
-  const snapshots = useNightfarerLevel15();
+  const levelData = useNightfarerLevels();
+  const [level, setLevel] = useState(data.meta.baseLevel);
+  const isBaseLevel = level === data.meta.baseLevel;
+  const levelsLoading = !isBaseLevel && !levelData;
   const characters = useMemo(
-    () => data.characters.map((item) => ({ ...item, base: snapshots?.get(item.name)?.stats ?? item.base })),
-    [data.characters, snapshots],
+    () =>
+      data.characters.map((item) => ({
+        ...item,
+        base: isBaseLevel
+          ? (levelData?.level15.get(item.name)?.stats ?? item.base)
+          : readNightfarerStats(findCharacterLevel(levelData?.levels[item.name], level)),
+      })),
+    [data.characters, isBaseLevel, level, levelData],
   );
 
   const [charName, setCharName] = useState(data.characters[0].name);
   const [affixA, setAffixA] = useState<string | undefined>(undefined);
   const [affixB, setAffixB] = useState<string | undefined>(undefined);
   const [lipulaKey, setLipulaKey] = useState<string | undefined>(undefined);
+  const [growthTradeKey, setGrowthTradeKey] = useState(LIPULA_OPTIONS[0].key);
+  const [affixGrowthName, setAffixGrowthName] = useState(data.characters[0].name);
+  const [affixGrowthIndex, setAffixGrowthIndex] = useState(0);
 
   const character = characters.find((item) => item.name === charName) ?? characters[0];
-  const lipula = getLipulaOption(lipulaKey);
+  const lipula = getLipulaOption(lipulaKey, level);
+  const growthTrade = getLipulaOption(growthTradeKey) ?? LIPULA_OPTIONS[0];
+  const growthRows = useMemo(() => getLipulaTradeLevels(growthTrade), [growthTrade]);
+  const growthAffixes = getTeardropAffixes(affixGrowthName);
+  const growthAffix = growthAffixes[affixGrowthIndex];
+  const affixGrowthRows = getTeardropAffixLevels(growthAffix);
   const selectedAffixes = findTeardropAffixes(character.affixes, [affixA, affixB]);
-  const result = convertNightfarerStats(character.base, selectedAffixes, lipula);
-
-  const rows: StatRow[] = attrs.map((attr) => ({
-    key: attr,
-    attr,
-    base: character.base[attr] ?? 0,
-    tradeBase: lipula?.stats[attr],
-    value: result[attr] ?? 0,
-    diff: (result[attr] ?? 0) - (character.base[attr] ?? 0),
-  }));
-  const baseTotal = attrs.reduce((sum, attr) => sum + (character.base[attr] ?? 0), 0);
-  const valueTotal = attrs.reduce((sum, attr) => sum + (result[attr] ?? 0), 0);
-  rows.push({
-    key: 'total',
-    attr: '合计',
-    base: baseTotal,
-    tradeBase: lipula && attrs.reduce((sum, attr) => sum + lipula.stats[attr], 0),
-    value: valueTotal,
-    diff: valueTotal - baseTotal,
-    isTotal: true,
-  });
+  const rows: StatRow[] = [];
+  const { base } = character;
+  if (base) {
+    const result = convertNightfarerStats(base, selectedAffixes, lipula, level);
+    for (const attr of attrs) {
+      rows.push({
+        key: attr,
+        attr,
+        base: base[attr],
+        tradeBase: lipula?.stats[attr],
+        value: result[attr],
+        diff: result[attr] - base[attr],
+      });
+    }
+    const baseTotal = attrs.reduce((sum, attr) => sum + base[attr], 0);
+    const valueTotal = attrs.reduce((sum, attr) => sum + result[attr], 0);
+    rows.push({
+      key: 'total',
+      attr: '合计',
+      base: baseTotal,
+      tradeBase: lipula && attrs.reduce((sum, attr) => sum + lipula.stats[attr], 0),
+      value: valueTotal,
+      diff: valueTotal - baseTotal,
+      isTotal: true,
+    });
+  }
 
   const columns: ColumnsType<StatRow> = [
     {
@@ -108,7 +120,7 @@ const TeardropConversion: React.FC = () => {
       ),
     },
     {
-      title: `基础（Lv${data.meta.baseLevel}）`,
+      title: `基础（Lv${level}）`,
       dataIndex: 'base',
       key: 'base',
       width: 110,
@@ -164,13 +176,15 @@ const TeardropConversion: React.FC = () => {
       { key: string; character: string; scene: string; total: number } & Record<string, string | number>
     > = [];
     characters.forEach((item) => {
+      const { base } = item;
+      if (!base) return;
       const scenes: Array<[string, NightfarerStats]> = [
-        ['基础', item.base],
+        ['基础', base],
         ...item.affixes.map((affix): [string, NightfarerStats] => [
           shortAffixName(affix.name),
-          convertNightfarerStats(item.base, [affix]),
+          convertNightfarerStats(base, [affix], undefined, level),
         ]),
-        ['双词条叠加', convertNightfarerStats(item.base, item.affixes)],
+        ['双词条叠加', convertNightfarerStats(base, item.affixes, undefined, level)],
       ];
       scenes.forEach(([scene, stats], index) => {
         const row: { key: string; character: string; scene: string; total: number } & Record<string, string | number> =
@@ -187,7 +201,27 @@ const TeardropConversion: React.FC = () => {
       });
     });
     return list;
-  }, [characters, attrs]);
+  }, [characters, attrs, level]);
+
+  const characterOptions = data.characters.map((item) => ({
+    value: item.name,
+    label: <CharacterAvatar name={item.name} size={16} />,
+  }));
+
+  const levelColumn = {
+    title: '等级',
+    dataIndex: 'level',
+    width: 70,
+    align: 'center' as const,
+    fixed: 'left' as const,
+  };
+  const abilityColumns = attrs.map((attr) => ({
+    title: <CharacterStatLabel stat={attr} />,
+    dataIndex: attr,
+    key: attr,
+    width: 86,
+    align: 'center' as const,
+  }));
 
   const referenceColumns: ColumnsType<Record<string, string | number>> = [
     {
@@ -212,13 +246,7 @@ const TeardropConversion: React.FC = () => {
       width: 230,
       render: (value: string) => <span style={{ fontWeight: value === '双词条叠加' ? 600 : 400 }}>{value}</span>,
     },
-    ...attrs.map((attr) => ({
-      title: <CharacterStatLabel stat={attr} />,
-      dataIndex: attr,
-      key: attr,
-      width: 86,
-      align: 'center' as const,
-    })),
+    ...abilityColumns,
     {
       title: '合计',
       dataIndex: 'total',
@@ -257,8 +285,8 @@ const TeardropConversion: React.FC = () => {
           title="遗物携带「【角色】提升…但降低…」的局外词条，等于该渡夜者「泪滴转职」"
           description={
             <span style={{ fontSize: 12 }}>
-              同一角色的两条不同词条可叠加。词条使用 Lv12 满值，基础属性取 Lv{data.meta.baseLevel}。
-              启用利普拉的交易后，先套用交易预设，再结算所选词条的增减。能力点最低为 0。
+              同一角色的两条不同词条可叠加，词条增减值从 Lv{data.meta.affixMaxLevel} 起固定。
+              启用利普拉的交易后，先套用当前等级的交易预设，再结算所选词条。能力点最低为 0。
             </span>
           }
         />
@@ -270,9 +298,20 @@ const TeardropConversion: React.FC = () => {
               value={charName}
               onChange={handleCharacterChange}
               style={{ width: 180 }}
-              options={data.characters.map((item) => ({
-                value: item.name,
-                label: <CharacterAvatar name={item.name} size={16} />,
+              options={characterOptions}
+            />
+          </div>
+
+          <div className={styles.teardropRow}>
+            <span className={styles.teardropLabel}>等级</span>
+            <Select
+              aria-label="转职等级"
+              value={level}
+              onChange={setLevel}
+              style={{ width: 100 }}
+              options={Array.from({ length: data.meta.baseLevel }, (_, index) => ({
+                value: index + 1,
+                label: `Lv${index + 1}`,
               }))}
             />
           </div>
@@ -334,7 +373,7 @@ const TeardropConversion: React.FC = () => {
               {selectedAffixes.map((affix) => (
                 <div key={affix.entryId}>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    {shortAffixName(affix.name)} —— {affixSummary(affix)}
+                    {shortAffixName(affix.name)} —— Lv{level} {affixSummary(affix, level)}
                   </Text>
                 </div>
               ))}
@@ -349,14 +388,16 @@ const TeardropConversion: React.FC = () => {
           pagination={false}
           size="small"
           bordered
+          loading={levelsLoading}
+          locale={{ emptyText: '该渡夜者的等级数据暂不可用' }}
           scroll={{ x: lipula ? 510 : 410 }}
           style={{ maxWidth: 520 }}
           rowClassName={(row) => (row.isTotal ? 'table-row-even' : '')}
         />
 
         <div style={{ marginTop: 8, fontSize: 12, color: 'var(--color-text-3)' }}>
-          说明：泪滴转职数据取自局外词条解包（Lv12 满值），基础属性与角色页 Lv{data.meta.baseLevel} 属性表一致；
-          资料图：模组工艺《泪滴转职》（复仇者 Lv{data.meta.baseLevel} 生命力按解包取 35，资料图为 34）。
+          词条增减值取自局外词条解包，基础属性与「基础属性与等级成长」一致。 复仇者 Lv{data.meta.baseLevel}{' '}
+          生命力按解包取 35，模组工艺资料图为 34。
         </div>
 
         <Collapse
@@ -367,14 +408,103 @@ const TeardropConversion: React.FC = () => {
               label: '全部角色对照表（基础 / 单条词条 / 双词条叠加）',
               children: (
                 <Table
+                  title={() => `Lv${level} 能力点`}
                   dataSource={referenceRows}
                   columns={referenceColumns}
                   pagination={false}
                   size="small"
                   bordered
+                  loading={levelsLoading}
+                  locale={{ emptyText: '该等级的角色数据暂不可用' }}
                   scroll={{ x: 'max-content' }}
                   style={{ wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}
                 />
+              ),
+            },
+            {
+              key: 'lipula-growth',
+              label: '利普拉的交易（Lv1–15 点数明细）',
+              children: (
+                <>
+                  <div className={styles.teardropRow} style={{ marginBottom: 12 }}>
+                    <span className={styles.teardropLabel}>交易选项</span>
+                    <Select
+                      aria-label="查看交易逐级点数"
+                      value={growthTradeKey}
+                      onChange={setGrowthTradeKey}
+                      style={{ width: 160 }}
+                      options={LIPULA_OPTIONS.map(({ key, name }) => ({ value: key, label: name }))}
+                    />
+                  </div>
+                  <Table
+                    rowKey="level"
+                    dataSource={growthRows}
+                    columns={[levelColumn, ...abilityColumns]}
+                    pagination={false}
+                    size="small"
+                    bordered
+                    scroll={{ x: 'max-content' }}
+                  />
+                  <Text type="secondary" style={{ display: 'block', marginTop: 8, fontSize: 12 }}>
+                    表中为叠加遗物词条前的交易预设。Lv1、Lv2、Lv12、Lv15 来自 Smithbox 导出的
+                    HeroStatusParam，其余等级按游戏规则插值。
+                  </Text>
+                </>
+              ),
+            },
+            {
+              key: 'affix-growth',
+              label: '渡夜者泪滴转职词条（Lv1–15 点数明细）',
+              children: (
+                <>
+                  <div className={styles.teardropRow} style={{ marginBottom: 12 }}>
+                    <Select
+                      aria-label="选择渡夜者"
+                      value={affixGrowthName}
+                      onChange={(name) => {
+                        setAffixGrowthName(name);
+                        setAffixGrowthIndex(0);
+                      }}
+                      style={{ width: 160 }}
+                      options={characterOptions}
+                    />
+                    <Select
+                      aria-label="查看词条逐级点数"
+                      value={affixGrowthIndex}
+                      onChange={setAffixGrowthIndex}
+                      style={{ width: 320, maxWidth: '100%' }}
+                      options={growthAffixes.map((affix, index) => ({
+                        value: index,
+                        label: shortAffixName(affix.name),
+                      }))}
+                    />
+                  </div>
+                  <Table
+                    className={styles.teardropResult}
+                    rowKey="level"
+                    dataSource={affixGrowthRows}
+                    columns={[
+                      levelColumn,
+                      ...abilityColumns
+                        .filter(({ dataIndex }) => growthAffix.boost[dataIndex] || growthAffix.reduce[dataIndex])
+                        .map((column) => ({
+                          ...column,
+                          render: (value: number) => (
+                            <span style={{ color: diffColor(value) }}>{formatDiff(value)}</span>
+                          ),
+                        })),
+                    ]}
+                    pagination={false}
+                    size="small"
+                    bordered
+                    scroll={{ x: 'max-content' }}
+                    style={{ maxWidth: 520 }}
+                  />
+                  <Text type="secondary" style={{ display: 'block', marginTop: 8, fontSize: 12 }}>
+                    表中为单条遗物词条带来的能力点增减。Lv1 和 Lv12 取自 HeroStatusParam，中间等级按游戏规则插值，Lv12
+                    起增减值固定。
+                  </Text>
+                </>
               ),
             },
           ]}

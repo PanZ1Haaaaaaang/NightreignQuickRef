@@ -39,16 +39,20 @@ const growthOrder: NightfarerName[] = [
 export const findCharacterLevel = (rows: CharacterLevelData[] | undefined, level: number) =>
   rows?.find((row) => (row.等级 ?? row.level) === level);
 
-const readStats = (row: CharacterLevelData): NightfarerStats => ({
-  生命: Number(row.生命力),
-  集中: Number(row.集中力),
-  耐力: Number(row.耐力),
-  力气: Number(row.力气),
-  灵巧: Number(row.敏捷 ?? row.灵巧),
-  智力: Number(row.智力),
-  信仰: Number(row.信仰),
-  感应: Number(row.感应),
-});
+export const readNightfarerStats = (row: CharacterLevelData | undefined): NightfarerStats | undefined => {
+  if (!row) return undefined;
+  const stats = {
+    生命: Number(row.生命力),
+    集中: Number(row.集中力),
+    耐力: Number(row.耐力),
+    力气: Number(row.力气),
+    灵巧: Number(row.敏捷 ?? row.灵巧),
+    智力: Number(row.智力),
+    信仰: Number(row.信仰),
+    感应: Number(row.感应),
+  };
+  return Object.values(stats).every(Number.isFinite) ? stats : undefined;
+};
 
 interface NightfarerLevels {
   levels: CharacterDetailData;
@@ -77,9 +81,8 @@ export const loadNightfarerLevels = (): Promise<NightfarerLevels> => {
       if (!rows) return;
       loaded.set(name, rows);
       const row = findCharacterLevel(rows, 15);
-      if (!row) return;
-      const stats = readStats(row);
-      if (Object.values(stats).every(Number.isFinite)) level15.set(name, { row, stats });
+      const stats = readNightfarerStats(row);
+      if (row && stats) level15.set(name, { row, stats });
     });
     const levels: CharacterDetailData = {};
     for (const name of growthOrder) {

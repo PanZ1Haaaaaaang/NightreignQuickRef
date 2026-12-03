@@ -285,6 +285,8 @@ export interface TeardropAffix {
   boost: Partial<NightfarerStats>;
   /** 降低的属性 → 数值（正数） */
   reduce: Partial<NightfarerStats>;
+  /** Lv1 的属性增减（带符号） */
+  level1: Partial<NightfarerStats>;
   /** 词条原文说明（等级 1 → 12 的变化） */
   explanation: string;
 }
