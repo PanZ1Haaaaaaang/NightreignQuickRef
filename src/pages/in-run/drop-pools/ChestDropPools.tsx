@@ -19,13 +19,19 @@ const CATEGORIES = [
   ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label })),
 ];
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 3 }).format;
+const cardPercent = new Intl.NumberFormat('zh-CN', {
+  style: 'percent',
+  maximumFractionDigits: 2,
+}).format;
 const KEY_ID = 8000;
 const KEY_NAME = '石剑钥匙';
+const ITEM_NAMES: Record<string, string> = { [KEY_ID]: KEY_NAME, 1290: '星光碎片' };
 
-const keyChance = ({ itemId, kind }: ChestDropOutcome) => {
-  if (kind === 'item' && itemId === KEY_ID) return 1;
-  const weights = DATA.keyPools[itemId];
-  return weights ? weights.keyWeight / weights.totalWeight : 0;
+const outcomeChance = ({ itemId, name }: ChestDropOutcome, outcome: number | string) => {
+  if (typeof outcome === 'string') return name === outcome ? 1 : 0;
+  if (itemId === outcome) return 1;
+  const pool = DATA.itemPools[itemId];
+  return pool ? (pool.itemWeights[outcome] ?? 0) / pool.totalWeight : 0;
 };
 
 const outcomesOf = (entry: ChestDropEntry) =>
@@ -41,10 +47,11 @@ const SEARCH_INDEX = DATA.entries.map((entry) => {
     hasGold: outcomes.some(({ kind }) => kind === 'gold'),
     searchText: [
       entry.name,
-      entry.summary,
       ...entry.variants.map(variantSearchText),
       ...outcomes.flatMap((outcome) => [outcome.name, outcome.itemId]),
-      ...(outcomes.some(keyChance) ? [KEY_NAME, KEY_ID] : []),
+      ...outcomes.flatMap(({ itemId }) =>
+        Object.keys(DATA.itemPools[itemId]?.itemWeights ?? {}).flatMap((id) => [ITEM_NAMES[id], id]),
+      ),
     ]
       .join(' ')
       .toLowerCase(),
@@ -70,12 +77,31 @@ const chestRollRows = (id: number, discovery: number): ChestRollRow[] => {
   }));
 };
 
-const chestKeyProbability = (rolls: ChestRollRow[][], field: 'probability' | 'baseProbability') =>
+const chestProbability = (
+  rolls: ChestRollRow[][],
+  outcome: number | string,
+  field: 'probability' | 'baseProbability' = 'probability',
+) =>
   1 -
-  rolls.reduce((noKey, rows) => {
-    const rollKeyChance = rows.reduce((sum, row) => sum + row[field] * keyChance(row), 0);
-    return noKey * (1 - rollKeyChance);
+  rolls.reduce((noDrop, rows) => {
+    const rollChance = rows.reduce((sum, row) => sum + row[field] * outcomeChance(row, outcome), 0);
+    return noDrop * (1 - rollChance);
   }, 1);
+
+const chestCardSummary = ({ summary, variants }: ChestDropEntry, discovery: number) => {
+  const rollsByVariant = variants.map(({ rollIds }) => rollIds.map((id) => chestRollRows(id, discovery)));
+  return summary
+    .map(({ label, outcome, highLow, variantsWithRewardOnly }) => {
+      const probabilities = rollsByVariant.map((rolls) => chestProbability(rolls, outcome));
+      const highest = Math.max(0, ...probabilities);
+      const lowest = Math.min(highest, ...probabilities.filter((rate) => !variantsWithRewardOnly || rate > 0));
+      const high = cardPercent(highest);
+      const low = cardPercent(lowest);
+      if (highLow) return `${label} · 高概率箱 ${high}／低概率箱 ${low}`;
+      return `${label} ${low === high ? high : `${low}～${high}`}`;
+    })
+    .join('，');
+};
 
 const rollColumns: TableColumnsType<ChestRollRow> = [
   {
@@ -83,6 +109,7 @@ const rollColumns: TableColumnsType<ChestRollRow> = [
     dataIndex: 'name',
     render: (value: string, row) => {
       const { itemId, luck, kind } = row;
+      const pool = DATA.itemPools[itemId];
       return (
         <>
           {kind === 'gold' ? <Tag color="gold">{value}</Tag> : value}
@@ -93,11 +120,12 @@ const rollColumns: TableColumnsType<ChestRollRow> = [
               {itemId}
             </Text>
           )}
-          {DATA.keyPools[itemId] && (
-            <Text type="secondary" className={styles.chestPoolNote}>
-              抽中此池后有 {percent(keyChance(row))} 概率获得{KEY_NAME}
-            </Text>
-          )}
+          {pool &&
+            Object.entries(pool.itemWeights).map(([id, weight]) => (
+              <Text key={id} type="secondary" className={styles.chestPoolNote}>
+                抽中此池后有 {percent(weight / pool.totalWeight)} 概率获得{ITEM_NAMES[id]}
+              </Text>
+            ))}
         </>
       );
     },
@@ -132,9 +160,10 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
   const [variantIndex, setVariantIndex] = useState(0);
   const search = keyword.trim().toLowerCase();
   const entries = SEARCH_INDEX.filter(
-    ({ entry, hasGold, searchText }) =>
-      (category === 'all' || entry.kind === category) && (!goldOnly || hasGold) && searchText.includes(search),
-  );
+    ({ entry, hasGold }) => (category === 'all' || entry.kind === category) && (!goldOnly || hasGold),
+  )
+    .map(({ entry, searchText }) => ({ entry, searchText, summary: chestCardSummary(entry, discovery) }))
+    .filter(({ searchText, summary }) => searchText.includes(search) || summary.toLowerCase().includes(search));
   const { currentPage, showPagination, onPageChange } = usePagination(
     entries.length,
     pageSize,
@@ -145,8 +174,8 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
   const visibleEntries = showPagination ? entries.slice(offset, offset + pageSize) : entries;
   const variant = selected?.variants[variantIndex];
   const rolls = variant?.rollIds.map((id) => chestRollRows(id, discovery)) ?? [];
-  const baseKeyProbability = chestKeyProbability(rolls, 'baseProbability');
-  const simulatedKeyProbability = chestKeyProbability(rolls, 'probability');
+  const baseKeyProbability = chestProbability(rolls, KEY_ID, 'baseProbability');
+  const simulatedKeyProbability = chestProbability(rolls, KEY_ID);
 
   const openChest = (entry: ChestDropEntry) => {
     const match = entry.variants.findIndex((item) => variantSearchText(item).includes(search));
@@ -156,7 +185,7 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
 
   return (
     <section id="drop-pool-chests">
-      <p className={styles.chestIntro}>卡片显示观察力 100 时的单箱掉落概率。点击卡片查看主奖池。</p>
+      <p className={styles.chestIntro}>卡片按当前观察力显示单箱至少获得一次所列掉落的概率。</p>
       <FilterBar
         options={CATEGORIES}
         value={category}
@@ -181,7 +210,7 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
       />
       {visibleEntries.length > 0 ? (
         <ul className={styles.chestGrid} aria-label="宝箱列表">
-          {visibleEntries.map(({ entry }) => (
+          {visibleEntries.map(({ entry, summary }) => (
             <li key={entry.id}>
               <button
                 type="button"
@@ -198,7 +227,7 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
                   </span>
                   <RightOutlined className={styles.chestCardArrow} aria-hidden />
                 </span>
-                <span className={styles.chestCardSummary}>{entry.summary}</span>
+                <span className={styles.chestCardSummary}>{summary}</span>
               </button>
             </li>
           ))}
@@ -238,6 +267,7 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
               />
             )}
             {variant.layout && <p className={styles.chestIntro}>据点规格 · {variant.layout}</p>}
+            {variant.count !== undefined && <p className={styles.chestIntro}>此奖池对应 {variant.count} 个宝箱</p>}
             {selected.note && <p className={styles.chestIntro}>{selected.note}</p>}
             <p className={styles.chestIntro}>
               观察力 {discovery} · <EyeOutlined aria-hidden /> 表示该结果的权重随观察力变化

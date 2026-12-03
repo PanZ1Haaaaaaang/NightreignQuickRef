@@ -794,6 +794,7 @@ export interface ChestDropOutcome {
 export interface ChestDropVariant {
   label: string;
   layout?: string;
+  count?: number;
   map: string;
   rollIds: number[];
 }
@@ -803,7 +804,13 @@ export interface ChestDropEntry {
   name: string;
   kind: ChestKind;
   count?: number;
-  summary: string;
+  summary: {
+    label: string;
+    /** 物品或池 ID，也可按同名奖池合并不同变体。 */
+    outcome: number | string;
+    highLow?: boolean;
+    variantsWithRewardOnly?: boolean;
+  }[];
   note?: string;
   variants: ChestDropVariant[];
 }
@@ -811,8 +818,8 @@ export interface ChestDropEntry {
 export interface ChestDropPoolsData {
   entries: ChestDropEntry[];
   rolls: Record<string, ChestDropOutcome[]>;
-  /** ItemTableParam 中的石剑钥匙权重及该池总权重 */
-  keyPools: Partial<Record<number, { keyWeight: number; totalWeight: number }>>;
+  /** ItemTableParam 中已核对的子池物品权重及该池总权重。 */
+  itemPools: Partial<Record<number, { totalWeight: number; itemWeights: Record<string, number> }>>;
 }
 
 // ===== 潜在能力池（src/data/zh-CN/potential_pools.json） =====
