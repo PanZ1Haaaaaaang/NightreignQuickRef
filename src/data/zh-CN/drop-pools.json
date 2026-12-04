@@ -144,6 +144,420 @@
   },
   "groups": [
     {
+      "id": "13000000",
+      "names": [
+        "黑夜刺客",
+        "追踪者的大剑+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13000000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "追踪者的大剑+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "追踪者的大剑+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13000001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13010000",
+      "names": [
+        "黑夜堕落者",
+        "守护者的戟+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13010000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "守护者的戟+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "守护者的戟+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13010001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13020000",
+      "names": [
+        "黑夜猎人",
+        "铁之眼的弓+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13020000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "铁之眼的弓+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "铁之眼的弓+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13020001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13030000",
+      "names": [
+        "黑夜盗贼",
+        "女爵的短剑+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13030000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "女爵的短剑+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "女爵的短剑+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13030001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13040000",
+      "names": [
+        "黑夜破坏者",
+        "无赖的大斧+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13040000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "无赖的大斧+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "无赖的大斧+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13040001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13060000",
+      "names": [
+        "黑夜魔女",
+        "隐士的手杖+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13060000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "隐士的手杖+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "隐士的手杖+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13060001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13070000",
+      "names": [
+        "黑夜执行人",
+        "执行者的刀+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13070000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "执行者的刀+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "执行者的刀+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13070001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13080000",
+      "names": [
+        "黑夜蒙骗者",
+        "学者的刺剑+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13080000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "学者的刺剑+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "学者的刺剑+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13080001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13090000",
+      "names": [
+        "黑夜亵渎者",
+        "送葬者的铁锤+2"
+      ],
+      "invader": true,
+      "options": [
+        {
+          "id": 13090000,
+          "segments": [
+            [
+              75,
+              "weaponItem",
+              null,
+              "送葬者的铁锤+2"
+            ],
+            [
+              25,
+              "redWeaponItem",
+              null,
+              "送葬者的铁锤+2",
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "id": 13090001,
+          "segments": [
+            [
+              75,
+              "blueWeapon"
+            ],
+            [
+              25,
+              "purpleWeapon",
+              null,
+              null,
+              null,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "6000000",
       "names": [
         "小型要塞",
@@ -3215,6 +3629,30 @@
       ]
     },
     {
+      "id": "1106000000",
+      "names": ["主城地下护符箱", "击败主城地下强敌后", "护符三选一"],
+      "options": [
+        {
+          "id": 1106000000,
+          "segments": [
+            [100, "accessory", null, "属性抗性类", "此选项从护符池 4000201 抽取 1 件。"]
+          ]
+        },
+        {
+          "id": 1106000001,
+          "segments": [
+            [100, "accessory", null, "增伤类", "此选项从护符池 4000202 抽取 1 件。"]
+          ]
+        },
+        {
+          "id": 1106000002,
+          "segments": [
+            [100, "accessory", null, "杂项类", "此选项从护符池 4000203 抽取 1 件。"]
+          ]
+        }
+      ]
+    },
+    {
       "id": "6120000",
       "names": [
         "主城",
@@ -5323,6 +5761,26 @@
       ]
     },
     {
+      "id": "1046000000",
+      "names": ["隐城 · 武器宝箱", "右侧路线", "武器二选一"],
+      "options": [
+        {
+          "id": 1046000000,
+          "segments": [
+            [35, "purpleChar"],
+            [65, "purpleMagicWeapon", null, "", "池 7040053：混合无属性和魔力系紫武。"]
+          ]
+        },
+        {
+          "id": 1046000001,
+          "segments": [
+            [80, "purpleMagicWeapon", null, "", "池 7040053：混合无属性和魔力系紫武。"],
+            [20, "goldWeapon", null, null, null, 1]
+          ]
+        }
+      ]
+    },
+    {
       "id": "6124000",
       "names": [
         "隐城",
@@ -6540,102 +6998,6 @@
               "杂项类",
               "哈尔莫妮亚对局中，净血掉落条件成立时，选项 3 固定替换为净血结晶露滴。"
             ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "1106000000",
-      "names": ["主城地下护符箱", "击败主城地下强敌后", "护符三选一"],
-      "options": [
-        {
-          "id": 1106000000,
-          "segments": [
-            [100, "accessory", null, "属性抗性类", "此选项从护符池 4000201 抽取 1 件。"]
-          ]
-        },
-        {
-          "id": 1106000001,
-          "segments": [
-            [100, "accessory", null, "增伤类", "此选项从护符池 4000202 抽取 1 件。"]
-          ]
-        },
-        {
-          "id": 1106000002,
-          "segments": [
-            [100, "accessory", null, "杂项类", "此选项从护符池 4000203 抽取 1 件。"]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "great-hollow-castle-talisman",
-      "names": ["大空洞 · 主城护符箱", "左上主城", "右下主城", "护符三选一"],
-      "options": [
-        {
-          "id": 1106000000,
-          "segments": [
-            [100, "accessory", null, "属性抗性类", "此选项从护符池 4000201 抽取 1 件。"]
-          ]
-        },
-        {
-          "id": 1106000001,
-          "segments": [
-            [100, "accessory", null, "增伤类", "此选项从护符池 4000202 抽取 1 件。"]
-          ]
-        },
-        {
-          "id": 1106000002,
-          "segments": [
-            [100, "accessory", null, "杂项类", "此选项从护符池 4000203 抽取 1 件。"]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "1076020000",
-      "names": ["大空洞 · 左下遗迹潜在能力球宝箱", "出血遗迹", "毒遗迹", "8 个候选点中每局出现 2 只"],
-      "options": [
-        {
-          "id": 1076020000,
-          "segments": [
-            [25, "blueChar"],
-            [45, "blueMixedWeapon", null, null, "池 7075052。无质变 55%、元素质变 15%、异常质变 30%。"],
-            [20, "purpleMixedWeapon", null, null, "池 7075053。无质变 55%、元素质变 15%、异常质变 30%。", 1],
-            [10, "goldWeapon", null, null, null, 1]
-          ]
-        },
-        {
-          "id": 1076020001,
-          "segments": [
-            [95, "blueMixedWeapon", null, null, "池 7075052。无质变 55%、元素质变 15%、异常质变 30%。"],
-            [5, "purpleMixedWeapon", null, null, "池 7075053。无质变 55%、元素质变 15%、异常质变 30%。", 1]
-          ]
-        },
-        {
-          "id": 1076020002,
-          "segments": [
-            [100, "accessory", null, "通用", "从护符池 4000000 抽取 1 件，池内 60 件护符等权，除牺牲细枝、贪欲者的烙印外都能获取。"]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "1046000000",
-      "names": ["隐城 · 武器宝箱", "右侧路线", "武器二选一"],
-      "options": [
-        {
-          "id": 1046000000,
-          "segments": [
-            [35, "purpleChar"],
-            [65, "purpleMagicWeapon", null, "", "池 7040053：混合无属性和魔力系紫武。"]
-          ]
-        },
-        {
-          "id": 1046000001,
-          "segments": [
-            [80, "purpleMagicWeapon", null, "", "池 7040053：混合无属性和魔力系紫武。"],
-            [20, "goldWeapon", null, null, null, 1]
           ]
         }
       ]
@@ -10392,6 +10754,34 @@
       ]
     },
     {
+      "id": "1076020000",
+      "names": ["大空洞 · 左下遗迹潜在能力球宝箱", "出血遗迹", "毒遗迹", "8 个候选点中每局出现 2 只"],
+      "options": [
+        {
+          "id": 1076020000,
+          "segments": [
+            [25, "blueChar"],
+            [45, "blueMixedWeapon", null, null, "池 7075052。无质变 55%、元素质变 15%、异常质变 30%。"],
+            [20, "purpleMixedWeapon", null, null, "池 7075053。无质变 55%、元素质变 15%、异常质变 30%。", 1],
+            [10, "goldWeapon", null, null, null, 1]
+          ]
+        },
+        {
+          "id": 1076020001,
+          "segments": [
+            [95, "blueMixedWeapon", null, null, "池 7075052。无质变 55%、元素质变 15%、异常质变 30%。"],
+            [5, "purpleMixedWeapon", null, null, "池 7075053。无质变 55%、元素质变 15%、异常质变 30%。", 1]
+          ]
+        },
+        {
+          "id": 1076020002,
+          "segments": [
+            [100, "accessory", null, "通用", "从护符池 4000000 抽取 1 件，池内 60 件护符等权，除牺牲细枝、贪欲者的烙印外都能获取。"]
+          ]
+        }
+      ]
+    },
+    {
       "id": "6820000",
       "names": [
         "大空洞-（出血）遗迹",
@@ -12271,6 +12661,30 @@
               "buff",
               "normal"
             ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-castle-talisman",
+      "names": ["大空洞 · 主城护符箱", "左上主城", "右下主城", "护符三选一"],
+      "options": [
+        {
+          "id": 1106000000,
+          "segments": [
+            [100, "accessory", null, "属性抗性类", "此选项从护符池 4000201 抽取 1 件。"]
+          ]
+        },
+        {
+          "id": 1106000001,
+          "segments": [
+            [100, "accessory", null, "增伤类", "此选项从护符池 4000202 抽取 1 件。"]
+          ]
+        },
+        {
+          "id": 1106000002,
+          "segments": [
+            [100, "accessory", null, "杂项类", "此选项从护符池 4000203 抽取 1 件。"]
           ]
         }
       ]
@@ -14699,420 +15113,6 @@
             [
               5,
               "wending"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13000000",
-      "names": [
-        "黑夜刺客",
-        "追踪者的大剑+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13000000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "追踪者的大剑+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "追踪者的大剑+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13000001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13010000",
-      "names": [
-        "黑夜堕落者",
-        "守护者的戟+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13010000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "守护者的戟+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "守护者的戟+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13010001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13020000",
-      "names": [
-        "黑夜猎人",
-        "铁之眼的弓+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13020000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "铁之眼的弓+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "铁之眼的弓+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13020001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13030000",
-      "names": [
-        "黑夜盗贼",
-        "女爵的短剑+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13030000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "女爵的短剑+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "女爵的短剑+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13030001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13040000",
-      "names": [
-        "黑夜破坏者",
-        "无赖的大斧+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13040000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "无赖的大斧+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "无赖的大斧+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13040001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13060000",
-      "names": [
-        "黑夜魔女",
-        "隐士的手杖+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13060000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "隐士的手杖+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "隐士的手杖+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13060001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13070000",
-      "names": [
-        "黑夜执行人",
-        "执行者的刀+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13070000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "执行者的刀+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "执行者的刀+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13070001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13080000",
-      "names": [
-        "黑夜蒙骗者",
-        "学者的刺剑+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13080000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "学者的刺剑+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "学者的刺剑+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13080001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "13090000",
-      "names": [
-        "黑夜亵渎者",
-        "送葬者的铁锤+2"
-      ],
-      "invader": true,
-      "options": [
-        {
-          "id": 13090000,
-          "segments": [
-            [
-              75,
-              "weaponItem",
-              null,
-              "送葬者的铁锤+2"
-            ],
-            [
-              25,
-              "redWeaponItem",
-              null,
-              "送葬者的铁锤+2",
-              null,
-              1
-            ]
-          ]
-        },
-        {
-          "id": 13090001,
-          "segments": [
-            [
-              75,
-              "blueWeapon"
-            ],
-            [
-              25,
-              "purpleWeapon",
-              null,
-              null,
-              null,
-              1
             ]
           ]
         }
