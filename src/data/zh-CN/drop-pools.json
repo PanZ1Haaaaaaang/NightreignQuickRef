@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sourceNote": "数据来自 Smithbox 2.2.6 解包（ItemLotParam_enemy / ItemLotParam_map → ItemTableParam → 武器 / 潜在能力 / 遗物）",
+    "sourceNote": "数据来自 Smithbox 2.2.6 解包（ItemLotParam_enemy / ItemLotParam_map → ItemTableParam → 武器 / 潜在能力 / 遗物）。大空洞左下遗迹的球箱点位对应 m52_50 / m52_52 的事件 90015140 和旗标 9112～9119。common 的事件 90015100 把 LotResultMapPatternFlag 的 8000～8011 各映射到一对点位。",
     "states": {
       "normal": "普通",
       "mutation": "变异",
@@ -25,6 +25,8 @@
       "blueMagicWeapon": "蓝色魔力系武器池",
       "purpleMagicWeapon": "紫色魔力系武器池",
       "redMagicWeapon": "红色魔力系诅咒武器池",
+      "blueMixedWeapon": "蓝色混合武器池",
+      "purpleMixedWeapon": "紫色混合武器池",
       "goldWeaponItem": "金色武器",
       "tear": "露滴池",
       "goods": "道具",
@@ -6586,6 +6588,34 @@
           "id": 1106000002,
           "segments": [
             [100, "accessory", null, "杂项类", "此选项从护符池 4000203 抽取 1 件。"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1076020000",
+      "names": ["大空洞 · 左下遗迹潜在能力球宝箱", "出血遗迹", "毒遗迹", "8 个候选点中每局出现 2 只"],
+      "options": [
+        {
+          "id": 1076020000,
+          "segments": [
+            [25, "blueChar"],
+            [45, "blueMixedWeapon", null, null, "池 7075052。无质变 55%、元素质变 15%、异常质变 30%。"],
+            [20, "purpleMixedWeapon", null, null, "池 7075053。无质变 55%、元素质变 15%、异常质变 30%。", 1],
+            [10, "goldWeapon", null, null, null, 1]
+          ]
+        },
+        {
+          "id": 1076020001,
+          "segments": [
+            [95, "blueMixedWeapon", null, null, "池 7075052。无质变 55%、元素质变 15%、异常质变 30%。"],
+            [5, "purpleMixedWeapon", null, null, "池 7075053。无质变 55%、元素质变 15%、异常质变 30%。", 1]
+          ]
+        },
+        {
+          "id": 1076020002,
+          "segments": [
+            [100, "accessory", null, "通用", "从护符池 4000000 抽取 1 件，池内 60 件护符等权，除牺牲细枝、贪欲者的烙印外都能获取。"]
           ]
         }
       ]

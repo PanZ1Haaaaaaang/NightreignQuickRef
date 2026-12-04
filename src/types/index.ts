@@ -347,6 +347,8 @@ export type DropKind =
   | 'blueMagicWeapon'
   | 'purpleMagicWeapon'
   | 'redMagicWeapon'
+  | 'blueMixedWeapon'
+  | 'purpleMixedWeapon'
   | 'goldWeaponItem'
   | 'tear'
   | 'goods'

@@ -42,6 +42,8 @@ export const KIND_CLASS: Record<string, string> = {
   blueMagicWeapon: styles.kindWeapon,
   purpleMagicWeapon: styles.kindWeaponPurple,
   redMagicWeapon: styles.kindCursed,
+  blueMixedWeapon: styles.kindWeapon,
+  purpleMixedWeapon: styles.kindWeaponPurple,
   goldWeaponItem: styles.kindWending,
   tear: styles.kindBuffPurple,
   goods: styles.kindBuffPurple,
