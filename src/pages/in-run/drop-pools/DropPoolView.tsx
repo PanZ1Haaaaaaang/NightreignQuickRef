@@ -419,6 +419,21 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
     </div>
   );
 
+  const modeSwitch = (
+    <Segmented<'normal' | 'night'>
+      aria-label="游戏模式"
+      value={mode}
+      onChange={(value) => {
+        setMode(value);
+        setNightState('normal');
+      }}
+      options={[
+        { label: '普通', value: 'normal' },
+        { label: '深夜', value: 'night' },
+      ]}
+    />
+  );
+
   const potentialPools = (
     <>
       <Alert
@@ -463,17 +478,7 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
         <Space size={[16, 10]} wrap>
           <Space size={[8, 8]} wrap>
             <span className={styles.filterLabel}>模式</span>
-            <Segmented
-              value={mode}
-              onChange={(value) => {
-                setMode(value as 'normal' | 'night');
-                setNightState('normal');
-              }}
-              options={[
-                { label: '普通', value: 'normal' },
-                { label: '深夜', value: 'night' },
-              ]}
-            />
+            {modeSwitch}
           </Space>
 
           {mode === 'night' && (
@@ -590,7 +595,14 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
           {
             key: 'chest-drops',
             label: '宝箱与拾取',
-            children: <ChestDropPools discovery={discovery} discoveryAction={discoveryButton} />,
+            children: (
+              <ChestDropPools
+                deepNight={mode === 'night'}
+                modeAction={modeSwitch}
+                discovery={discovery}
+                discoveryAction={discoveryButton}
+              />
+            ),
           },
         ]}
       />

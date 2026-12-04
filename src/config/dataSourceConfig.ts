@@ -29,6 +29,12 @@ export const GUARD_BOOST_REFERENCE: DataSourceItem = {
   icon: 'link',
 };
 
+export const EXTRA_POWER_MAP: DataSourceItem = {
+  title: 'ExtraPower 点位地图',
+  url: 'https://extrapower.smillick.org/',
+  icon: 'link',
+};
+
 /**
  * 数据来源链接配置
  * 按分组组织，支持自动添加分隔线
@@ -220,6 +226,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=32ff72786e0c&new_post_share_style_v2=1',
         icon: 'link',
       },
+      EXTRA_POWER_MAP,
     ],
   },
 ];

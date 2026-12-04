@@ -791,18 +791,22 @@ export interface ChestDropOutcome {
   name: string;
   weight: number;
   quantity: number;
-  kind: 'item' | 'pool' | 'gold' | 'empty';
+  kind: 'item' | 'pool' | 'gold' | 'cursed' | 'empty';
   luck?: boolean;
 }
 
-export interface ChestDropVariant {
+interface ChestDropSource {
   label: string;
+  map: string;
+  rollIds: number[];
+  deepNightRollIds?: number[];
+}
+
+export interface ChestDropVariant extends ChestDropSource {
   terrain?: TerrainKey;
   layout?: string;
   count?: number;
-  map: string;
-  rollIds: number[];
-  equivalentSources?: { label: string; map: string; rollIds: number[] }[];
+  equivalentSources?: ChestDropSource[];
 }
 
 export interface ChestDropEntry {
@@ -825,7 +829,9 @@ export interface ChestDropPoolsData {
   entries: ChestDropEntry[];
   rolls: Record<string, ChestDropOutcome[]>;
   /** ItemTableParam 中已核对的子池物品权重及该池总权重。 */
-  itemPools: Partial<Record<number, { totalWeight: number; itemWeights: Record<string, number> }>>;
+  itemPools: Partial<
+    Record<number, { totalWeight: number; itemWeights: Record<string, number>; cursedWeight?: number }>
+  >;
 }
 
 // ===== 潜在能力池（src/data/zh-CN/potential_pools.json） =====

@@ -7,6 +7,15 @@
   margin: 0 0 12px;
 }
 
+.chestModeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: 12px;
+  color: var(--color-text-2);
+}
+
 .chestGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 304px), 1fr));
