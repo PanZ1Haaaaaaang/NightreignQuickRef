@@ -800,6 +800,7 @@ export interface ChestDropVariant {
   count?: number;
   map: string;
   rollIds: number[];
+  equivalentSources?: { label: string; map: string; rollIds: number[] }[];
 }
 
 export interface ChestDropEntry {

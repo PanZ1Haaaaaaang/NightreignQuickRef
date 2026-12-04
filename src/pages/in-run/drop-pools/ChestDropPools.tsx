@@ -43,8 +43,10 @@ const outcomeChance = ({ itemId, name }: ChestDropOutcome, outcome: number | str
 const outcomesOf = (entry: ChestDropEntry) =>
   entry.variants.flatMap(({ rollIds }) => rollIds.flatMap((id) => DATA.rolls[id]));
 
-const variantSearchText = ({ label, layout, rollIds }: ChestDropVariant) =>
-  [label, layout, ...rollIds].join(' ').toLowerCase();
+const variantSearchText = ({ label, layout, rollIds, equivalentSources = [] }: ChestDropVariant) =>
+  [label, layout, ...rollIds, ...equivalentSources.flatMap((source) => [source.label, ...source.rollIds])]
+    .join(' ')
+    .toLowerCase();
 
 const indexChestEntry = (entry: ChestDropEntry) => {
   const outcomes = outcomesOf(entry);
@@ -323,6 +325,13 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
               />
             ))}
             <Text type="secondary">Smithbox 导出 · {variant.map} · ItemLotParam_map / ItemTableParam</Text>
+            {variant.equivalentSources?.map(({ label, map, rollIds }) => (
+              <div key={map}>
+                <Text type="secondary">
+                  {label} · {map} · {rollIds.join(' / ')}
+                </Text>
+              </div>
+            ))}
           </>
         )}
       </Drawer>

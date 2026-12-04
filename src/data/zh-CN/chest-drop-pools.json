@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出，源表位于 docs/smithbox-export/。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重。"
+    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出，源表位于 docs/smithbox-export/。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重。"
   },
   "entries": [
     {
@@ -814,6 +814,254 @@
       "note": "此小型要塞没有强敌。"
     },
     {
+      "id": "great-hollow-northwest-castle-iron",
+      "name": "大空洞 · 左上主城铁制宝箱",
+      "kind": "iron",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        },
+        {
+          "label": "金色武器",
+          "outcome": 2000004
+        }
+      ],
+      "variants": [
+        {
+          "label": "火焰奖池 · 火焰／魔力中庭",
+          "map": "m53_50_00_00 / m53_51_00_00",
+          "rollIds": [
+            1052000000,
+            1052000001,
+            1052000002,
+            1052000003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "魔力中庭／法师礼拜堂",
+          "map": "m53_51_00_00 / m53_55_00_00",
+          "rollIds": [
+            1052010000,
+            1052010001,
+            1052010002,
+            1052010003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "卡利亚礼拜堂",
+          "map": "m53_56_00_00",
+          "rollIds": [
+            1052011000,
+            1052011001,
+            1052011002,
+            1052011003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道 · 恶兆猎人区",
+          "map": "m53_64_00_00",
+          "rollIds": [
+            1052020000,
+            1052020001,
+            1052020002,
+            1052020003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道 · 猎犬骑士区",
+          "map": "m53_49_00_00",
+          "rollIds": [
+            1052021000,
+            1052021001,
+            1052021002,
+            1052021003
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-southeast-castle-iron",
+      "name": "大空洞 · 右下主城铁制宝箱",
+      "kind": "iron",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        },
+        {
+          "label": "金色武器",
+          "outcome": 2000004
+        }
+      ],
+      "variants": [
+        {
+          "label": "腐败主城上层",
+          "map": "m53_67_00_00 / m53_80_00_00 / m53_81_00_00",
+          "rollIds": [
+            1062002000,
+            1062002001,
+            1062002002,
+            1062002003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "神圣主城上层",
+          "map": "m53_68_00_00 / m53_82_00_00 / m53_83_00_00",
+          "rollIds": [
+            1062003000,
+            1062003001,
+            1062003002,
+            1062003003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道中段 · 失乡骑士区",
+          "map": "m53_70_00_00",
+          "rollIds": [
+            1061010000,
+            1061010001,
+            1061010002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道中段 · 咒剑士区",
+          "map": "m53_71_00_00",
+          "rollIds": [
+            1062011000,
+            1062011001,
+            1062011002,
+            1062011003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道中段 · 恶兆之子区",
+          "map": "m53_72_00_00",
+          "rollIds": [
+            1062012000,
+            1062012001,
+            1062012002,
+            1062012003
+          ],
+          "terrain": "greatHollow"
+        }
+      ],
+      "note": "下水道中段的铁箱在咒剑士、恶兆之子布局中可出金武。失乡骑士布局的高阶奖池在同处的两只木箱里。"
+    },
+    {
+      "id": "great-hollow-church-iron",
+      "name": "大空洞 · 大教堂铁制宝箱",
+      "kind": "iron",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        },
+        {
+          "label": "金色武器",
+          "outcome": 2000004
+        }
+      ],
+      "variants": [
+        {
+          "label": "神圣大教堂",
+          "layout": "教堂 A",
+          "map": "m52_40_00_00",
+          "rollIds": [
+            1072000000,
+            1072000001,
+            1072000002,
+            1072000003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "冻伤大教堂",
+          "layout": "教堂 A",
+          "map": "m52_42_00_00",
+          "rollIds": [
+            1072002000,
+            1072002001,
+            1072002002,
+            1072002003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "睡眠大教堂",
+          "layout": "教堂 B",
+          "map": "m52_45_00_00",
+          "rollIds": [
+            1072010000,
+            1072010001,
+            1072010002,
+            1072010003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "雷电大教堂",
+          "layout": "教堂 B",
+          "map": "m52_46_00_00",
+          "rollIds": [
+            1072011000,
+            1072011001,
+            1072011002,
+            1072011003
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-ruins-iron",
+      "name": "大空洞 · 大遗迹铁制宝箱",
+      "kind": "iron",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        },
+        {
+          "label": "金色武器",
+          "outcome": 2000004
+        }
+      ],
+      "variants": [
+        {
+          "label": "魔力大遗迹",
+          "map": "m52_55_00_00",
+          "rollIds": [
+            1072030000,
+            1072030001,
+            1072030002,
+            1072030003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "睡眠大遗迹",
+          "map": "m52_57_00_00",
+          "rollIds": [
+            1072032000,
+            1072032001,
+            1072032002,
+            1072032003
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
       "id": "buried-treasure",
       "name": "隐藏宝藏",
       "kind": "iron",
@@ -1340,6 +1588,302 @@
       ]
     },
     {
+      "id": "great-hollow-caravan",
+      "name": "大空洞 · 马车宝箱",
+      "kind": "wagon",
+      "count": 1,
+      "summary": [
+        {
+          "label": "锻造石【２】",
+          "outcome": 10101
+        },
+        {
+          "label": "护符",
+          "outcome": 4000100
+        }
+      ],
+      "variants": [
+        {
+          "label": "野外马车",
+          "map": "m51_15_00_00",
+          "rollIds": [
+            12460010,
+            12460011,
+            12460012
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-northwest-castle-wood",
+      "name": "大空洞 · 左上主城木制宝箱",
+      "kind": "wood",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        }
+      ],
+      "variants": [
+        {
+          "label": "火焰中庭",
+          "map": "m53_50_00_00",
+          "rollIds": [
+            1051000000,
+            1051000001,
+            1051000002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "魔力中庭／法师礼拜堂",
+          "map": "m53_51_00_00 / m53_55_00_00",
+          "rollIds": [
+            1051010000,
+            1051010001,
+            1051010002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "卡利亚礼拜堂",
+          "map": "m53_56_00_00",
+          "rollIds": [
+            1051011000,
+            1051011001,
+            1051011002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道 · 恶兆猎人区",
+          "map": "m53_52_00_00 / m53_64_00_00",
+          "rollIds": [
+            1051020000,
+            1051020001,
+            1051020002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道 · 猎犬骑士区",
+          "map": "m53_49_00_00 / m53_53_00_00",
+          "rollIds": [
+            1051021000,
+            1051021001,
+            1051021002
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-southeast-castle-wood",
+      "name": "大空洞 · 右下主城木制宝箱",
+      "kind": "wood",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        },
+        {
+          "label": "金色武器",
+          "outcome": 2000004
+        }
+      ],
+      "variants": [
+        {
+          "label": "腐败主城上层",
+          "map": "m53_67_00_00 / m53_80_00_00 / m53_81_00_00",
+          "rollIds": [
+            1061002000,
+            1061002001,
+            1061002002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "神圣主城上层",
+          "map": "m53_68_00_00 / m53_82_00_00 / m53_83_00_00",
+          "rollIds": [
+            1061003000,
+            1061003001,
+            1061003002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "下水道 · 木箱",
+          "map": "m53_70_00_00 / m53_86_00_00 / m53_87_00_00",
+          "rollIds": [
+            1061010000,
+            1061010001,
+            1061010002
+          ],
+          "terrain": "greatHollow",
+          "equivalentSources": [
+            {
+              "label": "咒剑士区",
+              "map": "m53_71_00_00 / m53_88_00_00 / m53_89_00_00",
+              "rollIds": [
+                1061011000,
+                1061011001,
+                1061011002
+              ]
+            },
+            {
+              "label": "恶兆之子区",
+              "map": "m53_72_00_00 / m53_90_00_00 / m53_91_00_00",
+              "rollIds": [
+                1061012000,
+                1061012001,
+                1061012002
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下水道中段 · 失乡骑士区（高阶）",
+          "map": "m53_70_00_00",
+          "rollIds": [
+            1062010000,
+            1062010001,
+            1062010002,
+            1062010003
+          ],
+          "terrain": "greatHollow",
+          "count": 2
+        }
+      ],
+      "note": "三种下水道布局的普通木箱使用同一套掉落配置。失乡骑士布局中，中段并排的两只木箱使用高阶奖池。咒剑士和恶兆之子布局的高阶奖池在中段铁箱。"
+    },
+    {
+      "id": "great-hollow-church-wood",
+      "name": "大空洞 · 大教堂木制宝箱",
+      "kind": "wood",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        }
+      ],
+      "variants": [
+        {
+          "label": "神圣大教堂",
+          "layout": "教堂 A",
+          "map": "m52_40_00_00",
+          "rollIds": [
+            1071000000,
+            1071000001,
+            1071000002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "冻伤大教堂",
+          "layout": "教堂 A",
+          "map": "m52_42_00_00",
+          "rollIds": [
+            1071002000,
+            1071002001,
+            1071002002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "睡眠大教堂",
+          "layout": "教堂 B",
+          "map": "m52_45_00_00",
+          "rollIds": [
+            1071010000,
+            1071010001,
+            1071010002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "雷电大教堂",
+          "layout": "教堂 B",
+          "map": "m52_46_00_00",
+          "rollIds": [
+            1071011000,
+            1071011001,
+            1071011002
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-ruins-wood",
+      "name": "大空洞 · 大遗迹木制宝箱",
+      "kind": "wood",
+      "summary": [
+        {
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        }
+      ],
+      "variants": [
+        {
+          "label": "魔力大遗迹",
+          "map": "m52_55_00_00",
+          "rollIds": [
+            1071030000,
+            1071030001,
+            1071030002
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "睡眠大遗迹",
+          "map": "m52_57_00_00",
+          "rollIds": [
+            1071032000,
+            1071032001,
+            1071032002
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
+      "id": "great-hollow-tunnel-wood",
+      "name": "大空洞 · 矿洞木制宝箱",
+      "kind": "wood",
+      "summary": [
+        {
+          "label": "锻造石【２】",
+          "outcome": 10101
+        }
+      ],
+      "variants": [
+        {
+          "label": "西北矿洞",
+          "map": "m60_42_39_40",
+          "rollIds": [
+            1371000000,
+            1371000001,
+            1371000002,
+            1371000003
+          ],
+          "terrain": "greatHollow"
+        },
+        {
+          "label": "东侧矿洞",
+          "map": "m60_45_37_40 / m60_45_38_40",
+          "rollIds": [
+            1371000000,
+            1371000001,
+            1371000002,
+            1371000003
+          ],
+          "terrain": "greatHollow"
+        }
+      ]
+    },
+    {
       "id": "fort-wood",
       "name": "小型要塞木制宝箱",
       "kind": "wood",
@@ -1393,6 +1937,18 @@
       {"itemId": 4150000, "name": "调香道具池", "weight": 500, "quantity": 1, "kind": "pool"}
     ],
     "12460002": [
+      {"itemId": 1000200, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "12460010": [
+      {"itemId": 1000200, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool"},
+      {"itemId": 10101, "name": "锻造石【２】", "weight": 200, "quantity": 1, "kind": "item"},
+      {"itemId": 4000100, "name": "护符池", "weight": 600, "quantity": 1, "kind": "pool"}
+    ],
+    "12460011": [
+      {"itemId": 1000200, "name": "消耗品池", "weight": 500, "quantity": 1, "kind": "pool"},
+      {"itemId": 4150000, "name": "调香道具池", "weight": 500, "quantity": 1, "kind": "pool"}
+    ],
+    "12460012": [
       {"itemId": 1000200, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
     ],
     "1011050000": [
@@ -1478,6 +2034,568 @@
     ],
     "1032050002": [
       {"itemId": 1031300, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1051000000": [
+      {"itemId": 1050205, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050501, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050502, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050503, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1051000001": [
+      {"itemId": 1050205, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1051000002": [
+      {"itemId": 1050205, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1051010000": [
+      {"itemId": 1050208, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050801, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050802, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050803, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1051010001": [
+      {"itemId": 1050208, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1051010002": [
+      {"itemId": 1050208, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1051011000": [
+      {"itemId": 1050208, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050801, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050802, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050803, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1051011001": [
+      {"itemId": 1050208, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1051011002": [
+      {"itemId": 1050208, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1051020000": [
+      {"itemId": 1050200, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050001, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050003, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1051020001": [
+      {"itemId": 1050200, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1051020002": [
+      {"itemId": 1050200, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1051021000": [
+      {"itemId": 1050200, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050001, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050003, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1051021001": [
+      {"itemId": 1050200, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1051021002": [
+      {"itemId": 1050200, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1052000000": [
+      {"itemId": 7050501, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050502, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050503, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1052000001": [
+      {"itemId": 1050305, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1052000002": [
+      {"itemId": 1050305, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1052000003": [
+      {"itemId": 1050305, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1052010000": [
+      {"itemId": 7050801, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050802, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050803, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1052010001": [
+      {"itemId": 1050308, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1052010002": [
+      {"itemId": 1050308, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1052010003": [
+      {"itemId": 1050308, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1052011000": [
+      {"itemId": 7050801, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050802, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050803, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1052011001": [
+      {"itemId": 1050308, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1052011002": [
+      {"itemId": 1050308, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1052011003": [
+      {"itemId": 1050308, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1052020000": [
+      {"itemId": 7050001, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050003, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1052020001": [
+      {"itemId": 1050300, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1052020002": [
+      {"itemId": 1050300, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1052020003": [
+      {"itemId": 1050300, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1052021000": [
+      {"itemId": 7050001, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7050003, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1052021001": [
+      {"itemId": 1050300, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1052021002": [
+      {"itemId": 1050300, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1052021003": [
+      {"itemId": 1050300, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1061002000": [
+      {"itemId": 1060213, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7061301, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7061302, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7061303, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1061002001": [
+      {"itemId": 1060213, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1061002002": [
+      {"itemId": 1060213, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1061003000": [
+      {"itemId": 1060207, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060701, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060702, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060703, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1061003001": [
+      {"itemId": 1060207, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1061003002": [
+      {"itemId": 1060207, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1061010000": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060001, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060003, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1061010001": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1061010002": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1061011000": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060001, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060003, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1061011001": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1061011002": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1061012000": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060001, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060003, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1061012001": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1061012002": [
+      {"itemId": 1060200, "name": "消耗品池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item", "luck": true}
+    ],
+    "1062002000": [
+      {"itemId": 7061301, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7061302, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7061303, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1062002001": [
+      {"itemId": 1060313, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1062002002": [
+      {"itemId": 1060313, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1062002003": [
+      {"itemId": 1060313, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1062003000": [
+      {"itemId": 7060701, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060702, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060703, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1062003001": [
+      {"itemId": 1060307, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1062003002": [
+      {"itemId": 1060307, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1062003003": [
+      {"itemId": 1060307, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1062010000": [
+      {"itemId": 7060001, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060003, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1062010001": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1062010002": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1062010003": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1062011000": [
+      {"itemId": 7060001, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060003, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1062011001": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1062011002": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1062011003": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1062012000": [
+      {"itemId": 7060001, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060002, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7060003, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1062012001": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 700, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004101, "name": "小盾池", "weight": 50, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004102, "name": "中盾池", "weight": 100, "quantity": 1, "kind": "pool"},
+      {"itemId": 2004103, "name": "大盾池", "weight": 150, "quantity": 1, "kind": "pool"}
+    ],
+    "1062012002": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 950, "quantity": 1, "kind": "pool"},
+      {"itemId": 10100, "name": "锻造石【１】", "weight": 50, "quantity": 1, "kind": "item"}
+    ],
+    "1062012003": [
+      {"itemId": 1060300, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1071000000": [
+      {"itemId": 1070207, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070701, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070702, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070703, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1071000001": [
+      {"itemId": 1070207, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1071000002": [
+      {"itemId": 1070207, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1071002000": [
+      {"itemId": 1070209, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070901, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070902, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070903, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1071002001": [
+      {"itemId": 1070209, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1071002002": [
+      {"itemId": 1070209, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1071010000": [
+      {"itemId": 1070214, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7071401, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7071402, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7071403, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1071010001": [
+      {"itemId": 1070214, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1071010002": [
+      {"itemId": 1070214, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1071011000": [
+      {"itemId": 1070206, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070601, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070602, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070603, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1071011001": [
+      {"itemId": 1070206, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1071011002": [
+      {"itemId": 1070206, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1071030000": [
+      {"itemId": 1075208, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7075801, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7075802, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7075803, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1071030001": [
+      {"itemId": 1075208, "name": "消耗品池", "weight": 900, "quantity": 1, "kind": "pool"},
+      {"itemId": 1290, "name": "星光碎片", "weight": 100, "quantity": 1, "kind": "item"}
+    ],
+    "1071030002": [
+      {"itemId": 1075208, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1071032000": [
+      {"itemId": 1075214, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7076401, "name": "白色武器池", "weight": 400, "quantity": 1, "kind": "pool"},
+      {"itemId": 7076402, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7076403, "name": "紫色武器池", "weight": 50, "quantity": 1, "kind": "pool", "luck": true}
+    ],
+    "1071032001": [
+      {"itemId": 1075214, "name": "消耗品池", "weight": 900, "quantity": 1, "kind": "pool"},
+      {"itemId": 1290, "name": "星光碎片", "weight": 100, "quantity": 1, "kind": "item"}
+    ],
+    "1071032002": [
+      {"itemId": 1075214, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1072000000": [
+      {"itemId": 1070307, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070701, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070702, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070703, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1072000001": [
+      {"itemId": 1070307, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1072000002": [
+      {"itemId": 1070307, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1072000003": [
+      {"itemId": 1070307, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1072002000": [
+      {"itemId": 1070309, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070901, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070902, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070903, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1072002001": [
+      {"itemId": 1070309, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1072002002": [
+      {"itemId": 1070309, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1072002003": [
+      {"itemId": 1070309, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1072010000": [
+      {"itemId": 1070314, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7071401, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7071402, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7071403, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1072010001": [
+      {"itemId": 1070314, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1072010002": [
+      {"itemId": 1070314, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1072010003": [
+      {"itemId": 1070314, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1072011000": [
+      {"itemId": 1070306, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070601, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070602, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7070603, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1072011001": [
+      {"itemId": 1070306, "name": "消耗品池", "weight": 925, "quantity": 1, "kind": "pool"},
+      {"itemId": 3310, "name": "温热石", "weight": 75, "quantity": 1, "kind": "item"}
+    ],
+    "1072011002": [
+      {"itemId": 1070306, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1072011003": [
+      {"itemId": 1070306, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1072030000": [
+      {"itemId": 1075308, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7075801, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7075802, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7075803, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1072030001": [
+      {"itemId": 1075308, "name": "消耗品池", "weight": 850, "quantity": 1, "kind": "pool"},
+      {"itemId": 1290, "name": "星光碎片", "weight": 150, "quantity": 1, "kind": "item"}
+    ],
+    "1072030002": [
+      {"itemId": 1075308, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1072030003": [
+      {"itemId": 1075308, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
+    ],
+    "1072032000": [
+      {"itemId": 1075314, "name": "消耗品池", "weight": 428, "quantity": 1, "kind": "pool"},
+      {"itemId": 7076401, "name": "白色武器池", "weight": 250, "quantity": 1, "kind": "pool"},
+      {"itemId": 7076402, "name": "蓝色武器池", "weight": 550, "quantity": 1, "kind": "pool"},
+      {"itemId": 7076403, "name": "紫色武器池", "weight": 150, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 2000004, "name": "金色武器池", "weight": 50, "quantity": 1, "kind": "gold", "luck": true}
+    ],
+    "1072032001": [
+      {"itemId": 1075314, "name": "消耗品池", "weight": 850, "quantity": 1, "kind": "pool"},
+      {"itemId": 1290, "name": "星光碎片", "weight": 150, "quantity": 1, "kind": "item"}
+    ],
+    "1072032002": [
+      {"itemId": 1075314, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1072032003": [
+      {"itemId": 1075314, "name": "消耗品池", "weight": 200, "quantity": 1, "kind": "pool", "luck": true},
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1101000000": [
