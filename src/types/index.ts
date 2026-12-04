@@ -1,3 +1,5 @@
+import type { TerrainKey } from '@/config/terrainConfig';
+
 // 定义数据接口
 export interface DodgeAnimation {
   id: string;
@@ -793,6 +795,7 @@ export interface ChestDropOutcome {
 
 export interface ChestDropVariant {
   label: string;
+  terrain?: TerrainKey;
   layout?: string;
   count?: number;
   map: string;

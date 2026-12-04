@@ -1,14 +1,16 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Drawer, Empty, Select, Switch, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { EyeOutlined, RightOutlined } from '@ant-design/icons';
 import CustomPagination from '@/components/CustomPagination';
 import FilterBar from '@/components/common/FilterBar';
 import { DEFAULT_TABLE_PAGE_SIZE, MIN_PAGINATED_ROWS } from '@/config/tablePagination';
+import type { TerrainKey } from '@/config/terrainConfig';
 import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import { usePagination } from '@/hooks/usePagination';
 import type { ChestDropEntry, ChestDropOutcome, ChestDropPoolsData, ChestDropVariant, ChestKind } from '@/types';
 import { DISCOVERY_BASE } from './discoveryConfig';
+import { TERRAIN_OPTIONS } from './terrainConfig';
 import styles from './dropPoolView.module.css';
 
 const { Text } = Typography;
@@ -18,6 +20,10 @@ const CATEGORIES = [
   { label: '全部', value: 'all' },
   ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label })),
 ];
+const CHEST_TERRAIN_OPTIONS: { label: string; value: TerrainKey | 'all' }[] = [
+  { label: '全部地形', value: 'all' },
+  ...TERRAIN_OPTIONS,
+];
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 3 }).format;
 const cardPercent = new Intl.NumberFormat('zh-CN', {
   style: 'percent',
@@ -25,7 +31,7 @@ const cardPercent = new Intl.NumberFormat('zh-CN', {
 }).format;
 const KEY_ID = 8000;
 const KEY_NAME = '石剑钥匙';
-const ITEM_NAMES: Record<string, string> = { [KEY_ID]: KEY_NAME, 1290: '星光碎片' };
+const ITEM_NAMES: Record<string, string> = { [KEY_ID]: KEY_NAME, 1290: '星光碎片', 10101: '锻造石【２】' };
 
 const outcomeChance = ({ itemId, name }: ChestDropOutcome, outcome: number | string) => {
   if (typeof outcome === 'string') return name === outcome ? 1 : 0;
@@ -40,7 +46,7 @@ const outcomesOf = (entry: ChestDropEntry) =>
 const variantSearchText = ({ label, layout, rollIds }: ChestDropVariant) =>
   [label, layout, ...rollIds].join(' ').toLowerCase();
 
-const SEARCH_INDEX = DATA.entries.map((entry) => {
+const indexChestEntry = (entry: ChestDropEntry) => {
   const outcomes = outcomesOf(entry);
   return {
     entry,
@@ -56,7 +62,7 @@ const SEARCH_INDEX = DATA.entries.map((entry) => {
       .join(' ')
       .toLowerCase(),
   };
-});
+};
 
 interface ChestRollRow extends ChestDropOutcome {
   key: number;
@@ -91,10 +97,12 @@ const chestProbability = (
 const chestCardSummary = ({ summary, variants }: ChestDropEntry, discovery: number) => {
   const rollsByVariant = variants.map(({ rollIds }) => rollIds.map((id) => chestRollRows(id, discovery)));
   return summary
-    .map(({ label, outcome, highLow, variantsWithRewardOnly }) => {
+    .flatMap(({ label, outcome, highLow, variantsWithRewardOnly }) => {
       const probabilities = rollsByVariant.map((rolls) => chestProbability(rolls, outcome));
-      const highest = Math.max(0, ...probabilities);
-      const lowest = Math.min(highest, ...probabilities.filter((rate) => !variantsWithRewardOnly || rate > 0));
+      const rates = variantsWithRewardOnly ? probabilities.filter((rate) => rate > 0) : probabilities;
+      if (!rates.length) return [];
+      const highest = Math.max(...rates);
+      const lowest = Math.min(...rates);
       const high = cardPercent(highest);
       const low = cardPercent(lowest);
       if (highLow) return `${label} · 高概率箱 ${high}／低概率箱 ${low}`;
@@ -153,21 +161,30 @@ const rollColumns: TableColumnsType<ChestRollRow> = [
 
 const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; discoveryAction: ReactNode }) => {
   const [category, setCategory] = useState('all');
+  const [terrain, setTerrain] = useState<TerrainKey | 'all'>('all');
   const [keyword, setKeyword] = useState('');
   const [goldOnly, setGoldOnly] = useState(false);
   const [pageSize, setPageSize] = useState(DEFAULT_TABLE_PAGE_SIZE);
   const [selected, setSelected] = useState<ChestDropEntry>();
   const [variantIndex, setVariantIndex] = useState(0);
   const search = keyword.trim().toLowerCase();
-  const entries = SEARCH_INDEX.filter(
-    ({ entry, hasGold }) => (category === 'all' || entry.kind === category) && (!goldOnly || hasGold),
-  )
+  const searchIndex = useMemo(
+    () =>
+      DATA.entries.flatMap((entry) => {
+        if (terrain === 'all') return [indexChestEntry(entry)];
+        const variants = entry.variants.filter((item) => item.terrain === terrain);
+        return variants.length ? [indexChestEntry({ ...entry, variants })] : [];
+      }),
+    [terrain],
+  );
+  const entries = searchIndex
+    .filter(({ entry, hasGold }) => (category === 'all' || entry.kind === category) && (!goldOnly || hasGold))
     .map(({ entry, searchText }) => ({ entry, searchText, summary: chestCardSummary(entry, discovery) }))
     .filter(({ searchText, summary }) => searchText.includes(search) || summary.toLowerCase().includes(search));
   const { currentPage, showPagination, onPageChange } = usePagination(
     entries.length,
     pageSize,
-    JSON.stringify([category, search, goldOnly]),
+    JSON.stringify([category, terrain, search, goldOnly]),
     MIN_PAGINATED_ROWS,
   );
   const offset = (currentPage - 1) * pageSize;
@@ -196,6 +213,13 @@ const ChestDropPools = ({ discovery, discoveryAction }: { discovery: number; dis
         onSearchChange={setKeyword}
         actions={
           <>
+            <Select<TerrainKey | 'all'>
+              aria-label="按特殊地形筛选"
+              value={terrain}
+              options={CHEST_TERRAIN_OPTIONS}
+              onChange={setTerrain}
+              style={{ width: 120 }}
+            />
             <Switch
               aria-label="只看能出金"
               checked={goldOnly}

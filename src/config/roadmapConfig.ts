@@ -29,7 +29,11 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
   },
   {
     page: '掉落池',
-    items: ['补充宝箱点位及替换奖池，核对主城铁箱刷新规则与特殊地形白点出金概率，遗迹铁制宝箱区分'],
+    items: [
+      '补充宝箱替换奖池，核对主城铁箱刷新规则与特殊地形白点出金概率，区分遗迹铁制宝箱',
+      // 点位地图来源 https://extrapower.smillick.org/
+      '补充深度 3 起隐藏夜王、地图信息缺失对局中的额外潜在能力球机制，并链接 ExtraPower 点位地图',
+    ],
   },
   {
     page: '武器',
