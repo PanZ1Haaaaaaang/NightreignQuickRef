@@ -1,23 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  Alert,
-  Button,
-  Empty,
-  Grid,
-  Input,
-  Segmented,
-  Select,
-  Space,
-  Switch,
-  Tabs,
-  Tag,
-  Tooltip,
-  Typography,
-} from 'antd';
+import { Button, Collapse, Empty, Flex, Input, Segmented, Select, Switch, Tabs, Tag, Tooltip, Typography } from 'antd';
 import { EyeOutlined, InfoCircleOutlined, TableOutlined } from '@ant-design/icons';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CustomPagination from '@/components/CustomPagination';
 import { usePagination } from '@/hooks/usePagination';
+import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import dropPoolsJson from '@/data/zh-CN/drop-pools.json';
 import invaderAffixJson from '@/data/zh-CN/invader-affixes.json';
 import type {
@@ -29,6 +16,7 @@ import type {
   InvaderWeaponAffixData,
 } from '@/types';
 import { POTENTIAL_POOL_LABEL } from '@/config/potentialPoolConfig';
+import { EXTRA_POWER_MAP } from '@/config/dataSourceConfig';
 import { TALISMAN_DROP_POOLS } from '@/config/talismanCategoryConfig';
 import type { PageTabProps } from '@/config/navigationConfig';
 import type { TerrainKey } from '@/config/terrainConfig';
@@ -48,11 +36,43 @@ import DiscoveryDrawer from './DiscoveryDrawer';
 import ChestDropPools from './ChestDropPools';
 import styles from './dropPoolView.module.css';
 
-const { Title, Text } = Typography;
+const { Link, Title, Text } = Typography;
 
 const DATA = dropPoolsJson as unknown as DropPoolsData;
 const INVADER_AFFIXES = invaderAffixJson as InvaderWeaponAffixData;
 const PAGE_SIZE = 12;
+const TERRAIN_FILTER_OPTIONS = [{ label: '全部地形', value: 'all' }, ...TERRAIN_OPTIONS];
+
+const potentialNotes = (
+  <ul className={styles.notesList}>
+    <li>普通模式下，据点和精英掉落的潜在能力球有 2～3 个选项，玩家只能选一个。百分比是各槽位在该选项内的权重占比。</li>
+    <li>
+      深夜模式下，普通据点通常沿用普通掉落，远古魔法师塔有专用深夜掉落。变异据点的红皮怪选项数相同，奖池升级。入侵使要塞和教堂的球变为
+      3 个选项，首领使用入侵奖池。
+    </li>
+    <li>
+      深夜入侵据点还会出现黑夜入侵者。大教堂和小型要塞固定出现一名，其余据点出现两名。选项 1 是入侵者使用的武器（75%
+      原版、25% 诅咒版），选项 2 是通用掉落（75% 蓝武器池、25% 紫武器池）。
+    </li>
+    <li>
+      槽位类型按解包物品表划分为武器、诅咒武器、潜在能力、遗物、护符和道具。悬停在选项上可查看掉落
+      ID。普通潜在能力池为蓝色，高级池为紫色。5% 的道具槽对应金色的徘徊赐福，锻造石【２】为紫色。 12
+      个武器基池的名称、ID 和条目数可在「基池对照表」查看。「窄」表示战灰可换池，悬停可查看池内 75% 变体和 25%
+      原版的构成。
+    </li>
+    <li>
+      <EyeOutlined aria-hidden /> 表示该槽位权重随观察力提高。观察力 100 对应原始权重。
+    </li>
+  </ul>
+);
+
+const chestNotes = (
+  <ul className={styles.notesList}>
+    <li>卡片显示按当前观察力计算的单箱掉落概率，结果为开一只宝箱至少获得一次该物品的概率。</li>
+    <li>深夜的红色武器概率包含诅咒盾牌。详情按所选模式列出每一抽及对应的奖池 ID。</li>
+    <li>深度 3 起，隐藏夜王或地图信息缺失的对局中，部分宝箱可能改为掉落潜在能力球。点位见下方地图。</li>
+  </ul>
+);
 
 /** 深夜模式下据点的三种状态（变异 / 入侵可分别对应 +10 / +50 两套掉落） */
 type NightState = 'normal' | 'mutation' | 'invasion';
@@ -312,6 +332,8 @@ const DropCard: React.FC<{
 };
 
 const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
+  const activeTab = activeSubTab || 'potential-drops';
+  const isChestTab = activeTab === 'chest-drops';
   const [mode, setMode] = useState<'normal' | 'night'>('normal');
   const [nightState, setNightState] = useState<NightState>('normal');
   const [keyword, setKeyword] = useState('');
@@ -349,10 +371,6 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
       // 无痕模式写不进去也不影响使用
     }
   }, [discoverySetup]);
-  const screens = Grid.useBreakpoint();
-  // 窄屏时把「基池对照表」放到说明末尾：Alert 右上角放按钮会把标题挤成多行
-  const narrow = screens.md === false;
-
   const openBasePool = (kind?: string) => {
     setBasePoolKind(kind ?? null);
     setBasePoolOpen(true);
@@ -400,134 +418,70 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
 
   const stateLabel = DATA.meta.states[nightState] ?? '';
 
-  const basePoolButton = (
-    <Button size="small" icon={<TableOutlined />} onClick={() => openBasePool()}>
-      基池对照表
-    </Button>
-  );
-
-  const discoveryButton = (
-    <Button size="small" icon={<EyeOutlined />} onClick={() => setDiscoveryOpen(true)}>
-      观察力 {discovery}
-    </Button>
-  );
-
-  const alertActions = (
-    <div className={styles.alertActions}>
-      {basePoolButton}
-      {discoveryButton}
-    </div>
-  );
-
-  const modeSwitch = (
-    <Segmented<'normal' | 'night'>
-      aria-label="游戏模式"
-      value={mode}
-      onChange={(value) => {
-        setMode(value);
-        setNightState('normal');
-      }}
-      options={[
-        { label: '普通', value: 'normal' },
-        { label: '深夜', value: 'night' },
-      ]}
-    />
+  const sharedFilters = (
+    <Flex wrap align="center" gap="middle" role="group" aria-label="掉落池筛选" className={styles.filterBar}>
+      <Segmented<'normal' | 'night'>
+        aria-label="游戏模式"
+        value={mode}
+        onChange={(value) => {
+          setMode(value);
+          setNightState('normal');
+        }}
+        options={[
+          { label: '普通', value: 'normal' },
+          { label: '深夜', value: 'night' },
+        ]}
+      />
+      <Select<TerrainKey | 'all'>
+        aria-label="按特殊地形筛选"
+        value={terrain ?? 'all'}
+        allowClear={terrain !== null}
+        onChange={(value) => setTerrain(value === 'all' ? null : (value ?? null))}
+        options={TERRAIN_FILTER_OPTIONS}
+        style={{ width: 124 }}
+      />
+      <Flex align="center" gap="small">
+        <Switch id="drop-pool-gold-only" aria-label="只看出金" size="small" checked={goldOnly} onChange={setGoldOnly} />
+        <label htmlFor="drop-pool-gold-only">只看出金</label>
+      </Flex>
+      <Button icon={<EyeOutlined />} onClick={() => setDiscoveryOpen(true)}>
+        观察力 {discovery}
+      </Button>
+    </Flex>
   );
 
   const potentialPools = (
     <>
-      <Alert
-        type="info"
-        showIcon
-        className={styles.intro}
-        title="一颗「潜在能力球」（掉球）里有 2~3 个选项，玩家只能选一个；每个选项下是各槽位的权重占比"
-        action={narrow ? undefined : alertActions}
-        description={
-          <div className={styles.introDesc}>
-            <div>∘ 普通模式：据点 / 精英的普通掉落，选项数量 2~3 个。</div>
-            <div>
-              ∘
-              深夜模式：普通据点通常沿用普通掉落，远古魔法师塔有专用深夜掉落。「变异」指红皮怪，选项数量不变、池子升级。
-              「入侵」（灾域）会让要塞和教堂的球变成 3 个选项，首领使用入侵池。
-            </div>
-            <div>
-              ∘ 深夜 · 入侵据点还会出现「黑夜入侵者」：大教堂、小型要塞固定单入侵者，其他据点均为双入侵者； 固定 2
-              个选项 —— 选项 1 是它使用的武器（75% 原版 / 25% 诅咒版），选项 2 是通用掉落（75% 蓝武器池 / 25%
-              紫武器池）。
-            </div>
-            <div>
-              ∘ 槽位类型按解包物品表判定（武器 / 诅咒武器 / 潜在能力 / 遗物 / 护符 / 道具），鼠标移到选项上可看掉落 ID。
-              潜在能力池：普通 buff 为蓝色、高级 buff 为紫色；5% 的道具槽是徘徊赐福（金色）；锻造石【2】为紫色。
-              武器槽会标到具体池（12 个基池的名称、池 ID、条目数见「基池对照表」）；「窄」池 = 战灰可换的武器，
-              悬停可看池内 75% 变体 / 25% 原版的构成。
-            </div>
-            <div>
-              ∘ <EyeOutlined /> 标记 = 该槽位受「观察力」影响：观察力越高，该槽位权重越高（100 为原始权重）。
-            </div>
-            {narrow && (
-              <div className={styles.introAction}>
-                {basePoolButton}
-                {discoveryButton}
-              </div>
-            )}
-          </div>
-        }
-      />
-
-      <div className={styles.filterBar}>
-        <Space size={[16, 10]} wrap>
-          <Space size={[8, 8]} wrap>
-            <span className={styles.filterLabel}>模式</span>
-            {modeSwitch}
-          </Space>
-
-          {mode === 'night' && (
-            <Space size={[8, 8]} wrap>
-              <span className={styles.filterLabel}>据点状态</span>
-              <Segmented
-                value={nightState}
-                onChange={(value) => setNightState(value as NightState)}
-                options={[
-                  { label: '普通据点', value: 'normal' },
-                  { label: '变异据点', value: 'mutation' },
-                  { label: '入侵据点', value: 'invasion' },
-                ]}
-              />
-            </Space>
-          )}
-
-          <Space size={[8, 8]} wrap>
-            <span className={styles.filterLabel}>特殊地形</span>
-            <Select
-              allowClear
-              placeholder="全部地形"
-              style={{ width: 120 }}
-              value={terrain}
-              onChange={(value) => setTerrain((value as TerrainKey | undefined) ?? null)}
-              options={TERRAIN_OPTIONS}
-            />
-          </Space>
-
-          <Space size={[8, 8]} wrap>
-            <span className={styles.filterLabel}>只看能出金</span>
-            <Switch checked={goldOnly} onChange={setGoldOnly} />
-          </Space>
-
-          <Input.Search
-            allowClear
-            placeholder="搜索地形 / 敌人 / 掉落ID"
-            style={{ width: 240, maxWidth: '100%' }}
-            onChange={(event) => setKeyword(event.target.value)}
+      <Flex wrap align="center" gap="small" className={styles.potentialFilters}>
+        {mode === 'night' && (
+          <Segmented<NightState>
+            aria-label="据点状态"
+            value={nightState}
+            onChange={setNightState}
+            options={[
+              { label: '普通据点', value: 'normal' },
+              { label: '变异据点', value: 'mutation' },
+              { label: '入侵据点', value: 'invasion' },
+            ]}
           />
-        </Space>
-      </div>
+        )}
+        <Input.Search
+          allowClear
+          placeholder="搜索地形 / 敌人 / 掉落ID"
+          style={{ width: 240, maxWidth: '100%' }}
+          onChange={(event) => setKeyword(event.target.value)}
+        />
+        <Button icon={<TableOutlined />} onClick={() => openBasePool()}>
+          基池对照表
+        </Button>
+      </Flex>
 
       <div className={styles.resultInfo} id="drop-pool-result">
         共 {filtered.length} 颗球
         {keyword && ` · 搜索「${keyword}」`}
         {mode === 'night' && ` · 深夜 · ${stateLabel}据点`}
         {terrain && ` · ${TERRAIN_OPTIONS.find((option) => option.value === terrain)?.label ?? ''}`}
-        {goldOnly && ' · 只看能出金'}
+        {goldOnly && ' · 只看出金'}
       </div>
 
       {filtered.length === 0 ? (
@@ -561,12 +515,6 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
         </>
       )}
 
-      <div className={styles.footnote}>
-        <Text type="secondary" style={{ fontSize: 12 }}>
-          {DATA.meta.sourceNote} & 黑夜君临 掉落数据 by：Supuritto
-        </Text>
-      </div>
-
       <BasePoolDrawer
         open={basePoolOpen}
         onClose={() => setBasePoolOpen(false)}
@@ -588,8 +536,14 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
       </Title>
       <Tabs
         type="card"
-        activeKey={activeSubTab || 'potential-drops'}
+        activeKey={activeTab}
         onChange={onSubTabChange}
+        renderTabBar={(props, DefaultTabBar) => (
+          <>
+            <DefaultTabBar {...props} />
+            {sharedFilters}
+          </>
+        )}
         items={[
           { key: 'potential-drops', label: '潜在能力球', children: potentialPools },
           {
@@ -598,14 +552,44 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
             children: (
               <ChestDropPools
                 deepNight={mode === 'night'}
-                modeAction={modeSwitch}
                 discovery={discovery}
-                discoveryAction={discoveryButton}
+                terrain={terrain}
+                goldOnly={goldOnly}
               />
             ),
           },
         ]}
       />
+      <Flex vertical gap="small" className={styles.footnote}>
+        <Collapse
+          key={activeTab}
+          size="small"
+          items={[
+            {
+              key: 'help',
+              label: isChestTab ? '宝箱掉落说明' : '潜在能力球说明',
+              children: (
+                <>
+                  {isChestTab ? chestNotes : potentialNotes}
+                  <Text type="secondary" className={styles.sourceDetails}>
+                    {isChestTab ? chestDropPoolsJson.meta.sourceNote : DATA.meta.sourceNote}
+                  </Text>
+                </>
+              ),
+            },
+          ]}
+        />
+        <Flex wrap gap="small" className={styles.sourceDetails}>
+          <Text type="secondary">
+            数据来源 · Smithbox 2.2.6（{isChestTab ? 'ItemLotParam_map' : 'ItemLotParam_enemy / ItemLotParam_map'}
+            、ItemTableParam）
+          </Text>
+          {!isChestTab && <Text type="secondary">黑夜君临掉落数据 · Supuritto</Text>}
+          <Link href={EXTRA_POWER_MAP.url} target="_blank" rel="noreferrer">
+            {EXTRA_POWER_MAP.title}
+          </Link>
+        </Flex>
+      </Flex>
       <DiscoveryDrawer
         open={discoveryOpen}
         onClose={() => setDiscoveryOpen(false)}

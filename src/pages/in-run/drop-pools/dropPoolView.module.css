@@ -7,15 +7,6 @@
   margin: 0 0 12px;
 }
 
-.chestModeBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-sm);
-  margin-bottom: 12px;
-  color: var(--color-text-2);
-}
-
 .chestGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 304px), 1fr));
@@ -163,44 +154,16 @@
   }
 }
 
-.intro {
-  margin-bottom: 16px;
-}
-
-.introDesc {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 12px;
-}
-
-.introAction {
-  display: flex;
-  flex-wrap: wrap;
-  align-self: flex-start;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-/* Alert 右上角：基池对照表 / 观察力 两个按钮竖排 */
-.alertActions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
 .filterBar {
   padding: 12px;
   border: 1px solid var(--theme-border);
   border-radius: var(--radius-lg);
   background: var(--theme-bg-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
-.filterLabel {
-  color: var(--color-text-2);
-  font-size: 13px;
+.potentialFilters {
+  margin-bottom: 8px;
 }
 
 .kindDot {
@@ -699,6 +662,15 @@ body[tomato-theme='dark'] .percentDown {
 
 .footnote {
   margin-top: 16px;
+}
+
+.notesList {
+  margin: 0 0 var(--spacing-sm);
+  padding-inline-start: 1.25em;
+}
+
+.sourceDetails {
+  font-size: 12px;
 }
 
 /* ===== 基池对照表（抽屉） ===== */

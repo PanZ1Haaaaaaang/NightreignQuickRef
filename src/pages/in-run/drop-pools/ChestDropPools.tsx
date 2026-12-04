@@ -1,17 +1,15 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { Drawer, Empty, Select, Switch, Table, Tag, Typography } from 'antd';
+import { useMemo, useState } from 'react';
+import { Drawer, Empty, Select, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { EyeOutlined, RightOutlined } from '@ant-design/icons';
 import CustomPagination from '@/components/CustomPagination';
 import FilterBar from '@/components/common/FilterBar';
-import { EXTRA_POWER_MAP } from '@/config/dataSourceConfig';
 import { DEFAULT_TABLE_PAGE_SIZE, MIN_PAGINATED_ROWS } from '@/config/tablePagination';
 import type { TerrainKey } from '@/config/terrainConfig';
 import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import { usePagination } from '@/hooks/usePagination';
 import type { ChestDropEntry, ChestDropOutcome, ChestDropPoolsData, ChestDropVariant, ChestKind } from '@/types';
 import { DISCOVERY_BASE } from './discoveryConfig';
-import { TERRAIN_OPTIONS } from './terrainConfig';
 import styles from './dropPoolView.module.css';
 
 const { Text } = Typography;
@@ -20,10 +18,6 @@ const CATEGORY_LABELS: Record<ChestKind, string> = { iron: '铁制宝箱', wood:
 const CATEGORIES = [
   { label: '全部', value: 'all' },
   ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label })),
-];
-const CHEST_TERRAIN_OPTIONS: { label: string; value: TerrainKey | 'all' }[] = [
-  { label: '全部地形', value: 'all' },
-  ...TERRAIN_OPTIONS,
 ];
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 3 }).format;
 const cardPercent = new Intl.NumberFormat('zh-CN', {
@@ -186,16 +180,14 @@ const rollColumns: TableColumnsType<ChestRollRow> = [
 
 interface ChestDropPoolsProps {
   deepNight: boolean;
-  modeAction: ReactNode;
   discovery: number;
-  discoveryAction: ReactNode;
+  terrain: TerrainKey | null;
+  goldOnly: boolean;
 }
 
-const ChestDropPools = ({ deepNight, modeAction, discovery, discoveryAction }: ChestDropPoolsProps) => {
+const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPoolsProps) => {
   const [category, setCategory] = useState('all');
-  const [terrain, setTerrain] = useState<TerrainKey | 'all'>('all');
   const [keyword, setKeyword] = useState('');
-  const [goldOnly, setGoldOnly] = useState(false);
   const [pageSize, setPageSize] = useState(DEFAULT_TABLE_PAGE_SIZE);
   const [selected, setSelected] = useState<ChestDropEntry>();
   const [variantIndex, setVariantIndex] = useState(0);
@@ -203,7 +195,7 @@ const ChestDropPools = ({ deepNight, modeAction, discovery, discoveryAction }: C
   const searchIndex = useMemo(
     () =>
       DATA.entries.flatMap((entry) => {
-        const variants = terrain === 'all' ? entry.variants : entry.variants.filter((item) => item.terrain === terrain);
+        const variants = terrain ? entry.variants.filter((item) => item.terrain === terrain) : entry.variants;
         return variants.length ? [indexChestEntry({ ...entry, variants }, deepNight)] : [];
       }),
     [terrain, deepNight],
@@ -234,18 +226,6 @@ const ChestDropPools = ({ deepNight, modeAction, discovery, discoveryAction }: C
 
   return (
     <section id="drop-pool-chests">
-      <div className={styles.chestModeBar}>
-        {modeAction}
-        <span>卡片按当前观察力显示单箱至少获得一次所列掉落的概率。</span>
-      </div>
-      {deepNight && (
-        <p className={styles.chestIntro}>
-          深夜的红色武器概率包含诅咒盾牌。深度 3 起，隐藏夜王或地图信息缺失的对局中，部分宝箱可能改为掉落潜在能力球。{' '}
-          <a href={EXTRA_POWER_MAP.url} target="_blank" rel="noreferrer">
-            {EXTRA_POWER_MAP.title}
-          </a>
-        </p>
-      )}
       <FilterBar
         options={CATEGORIES}
         value={category}
@@ -254,25 +234,6 @@ const ChestDropPools = ({ deepNight, modeAction, discovery, discoveryAction }: C
         searchPlaceholder="搜索据点、强敌、物品或 ID"
         searchValue={keyword}
         onSearchChange={setKeyword}
-        actions={
-          <>
-            <Select<TerrainKey | 'all'>
-              aria-label="按特殊地形筛选"
-              value={terrain}
-              options={CHEST_TERRAIN_OPTIONS}
-              onChange={setTerrain}
-              style={{ width: 120 }}
-            />
-            <Switch
-              aria-label="只看能出金"
-              checked={goldOnly}
-              onChange={setGoldOnly}
-              checkedChildren="只看能出金"
-              unCheckedChildren="全部品质"
-            />
-            {discoveryAction}
-          </>
-        }
         meta={`共 ${entries.length} 条宝箱记录`}
       />
       {visibleEntries.length > 0 ? (
