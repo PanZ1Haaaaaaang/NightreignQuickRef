@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出，源表位于 docs/smithbox-export/。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。 深夜激活事件旗标 7800，deepNightRollIds 按顺序用 lotActionButtonTypeA_NN 为 7800 的抽取替换 lotActionButtonTypeB_NN 为 7800 的抽取。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重，cursedWeight 为同池诅咒盾牌的权重。"
+    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出，源表位于 docs/smithbox-export/。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。深夜激活事件旗标 7800，deepNightRollIds 按顺序用 lotActionButtonTypeA_NN 为 7800 的抽取替换 lotActionButtonTypeB_NN 为 7800 的抽取。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重，cursedWeight 为同池诅咒盾牌的权重。宁姆韦德遗迹按 LotResultSmallBaseAndSpot 的实际变体列出。遗迹 C（3420 / m34_20）的雷电变体 1 在地图资源及 ManualMapPattern 902109、905422 有记录，与遗迹 D 共用奖池。随机种子表中的遗迹 C 均为变体 0（蚯蚓脸）。"
   },
   "entries": [
     {
@@ -153,13 +153,18 @@
       "count": 2,
       "summary": [
         {
-          "label": "护符池",
+          "label": "紫色武器",
+          "outcome": "紫色武器池"
+        },
+        {
+          "label": "护符",
           "outcome": 4000100
         }
       ],
       "variants": [
         {
-          "label": "遗迹布局 1 · 变体 1",
+          "label": "普通遗迹 · 归树看门犬群",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1132000000,
@@ -170,7 +175,8 @@
           "deepNightRollIds": [1132000004, 1132000001, 1132000002, 1132000003]
         },
         {
-          "label": "遗迹布局 1 · 变体 2",
+          "label": "出血遗迹 · 鲜血贵族",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1132001000,
@@ -181,7 +187,8 @@
           "deepNightRollIds": [1132001004, 1132001001, 1132001002, 1132001003]
         },
         {
-          "label": "遗迹布局 1 · 变体 3",
+          "label": "冻伤遗迹 · 萨米尔的古英雄们",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1132002000,
@@ -192,7 +199,8 @@
           "deepNightRollIds": [1132002004, 1132002001, 1132002002, 1132002003]
         },
         {
-          "label": "遗迹布局 1 · 变体 4",
+          "label": "神圣遗迹 · 白金之子",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1132003000,
@@ -203,7 +211,8 @@
           "deepNightRollIds": [1132003004, 1132003001, 1132003002, 1132003003]
         },
         {
-          "label": "遗迹布局 2 · 变体 1",
+          "label": "毒遗迹 · 调香师",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1132010000,
@@ -214,7 +223,8 @@
           "deepNightRollIds": [1132010004, 1132010001, 1132010002, 1132010003]
         },
         {
-          "label": "遗迹布局 2 · 变体 2",
+          "label": "毒遗迹 · 堕落调香师",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1132011000,
@@ -225,7 +235,8 @@
           "deepNightRollIds": [1132011004, 1132011001, 1132011002, 1132011003]
         },
         {
-          "label": "遗迹布局 2 · 变体 3",
+          "label": "魔力遗迹 · 战场魔法师们",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1132012000,
@@ -236,7 +247,8 @@
           "deepNightRollIds": [1132012004, 1132012001, 1132012002, 1132012003]
         },
         {
-          "label": "遗迹布局 2 · 变体 4",
+          "label": "冻伤遗迹 · 白金之子射手们",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1132013000,
@@ -247,7 +259,8 @@
           "deepNightRollIds": [1132013004, 1132013001, 1132013002, 1132013003]
         },
         {
-          "label": "遗迹布局 2 · 变体 5",
+          "label": "睡眠遗迹 · 卢恩熊",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1132014000,
@@ -258,7 +271,8 @@
           "deepNightRollIds": [1132014004, 1132014001, 1132014002, 1132014003]
         },
         {
-          "label": "遗迹布局 3 · 变体 1",
+          "label": "骤死遗迹 · 蚯蚓脸",
+          "layout": "拱门型",
           "map": "m34_20_00_00",
           "rollIds": [
             1132020000,
@@ -269,18 +283,8 @@
           "deepNightRollIds": [1132020004, 1132020001, 1132020002, 1132020003]
         },
         {
-          "label": "遗迹布局 3 · 变体 2",
-          "map": "m34_20_00_00",
-          "rollIds": [
-            1132021000,
-            1132021001,
-            1132021002,
-            1132021003
-          ],
-          "deepNightRollIds": [1132021004, 1132021001, 1132021002, 1132021003]
-        },
-        {
-          "label": "遗迹布局 4 · 变体 1",
+          "label": "雷电遗迹 · 法姆·亚兹拉的兽人",
+          "layout": "塔型",
           "map": "m34_30_00_00",
           "rollIds": [
             1132021000,
@@ -291,7 +295,7 @@
           "deepNightRollIds": [1132021004, 1132021001, 1132021002, 1132021003]
         }
       ],
-      "note": "概率按单箱列出。两个箱子使用同一组主奖池。"
+      "note": "每处两只铁箱使用同一奖池。常规随机对局中的雷电遗迹为塔型，拱门型的雷电变体见于地图资源和手动配置。"
     },
     {
       "id": "forge-village-iron",
@@ -1507,6 +1511,7 @@
       "id": "ruins-wood",
       "name": "遗迹木制宝箱",
       "kind": "wood",
+      "count": 6,
       "summary": [
         {
           "label": "紫色武器",
@@ -1515,7 +1520,8 @@
       ],
       "variants": [
         {
-          "label": "遗迹布局 1 · 变体 1",
+          "label": "普通遗迹 · 归树看门犬群",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1131000000,
@@ -1525,7 +1531,8 @@
           "deepNightRollIds": [1131000003, 1131000001, 1131000002]
         },
         {
-          "label": "遗迹布局 1 · 变体 2",
+          "label": "出血遗迹 · 鲜血贵族",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1131001000,
@@ -1535,7 +1542,8 @@
           "deepNightRollIds": [1131001003, 1131001001, 1131001002]
         },
         {
-          "label": "遗迹布局 1 · 变体 3",
+          "label": "冻伤遗迹 · 萨米尔的古英雄们",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1131002000,
@@ -1545,7 +1553,8 @@
           "deepNightRollIds": [1131002003, 1131002001, 1131002002]
         },
         {
-          "label": "遗迹布局 1 · 变体 4",
+          "label": "神圣遗迹 · 白金之子",
+          "layout": "拱门型",
           "map": "m34_00_00_00",
           "rollIds": [
             1131003000,
@@ -1555,7 +1564,8 @@
           "deepNightRollIds": [1131003003, 1131003001, 1131003002]
         },
         {
-          "label": "遗迹布局 2 · 变体 1",
+          "label": "毒遗迹 · 调香师",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1131010000,
@@ -1565,7 +1575,8 @@
           "deepNightRollIds": [1131010003, 1131010001, 1131010002]
         },
         {
-          "label": "遗迹布局 2 · 变体 2",
+          "label": "毒遗迹 · 堕落调香师",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1131011000,
@@ -1575,7 +1586,8 @@
           "deepNightRollIds": [1131011003, 1131011001, 1131011002]
         },
         {
-          "label": "遗迹布局 2 · 变体 3",
+          "label": "魔力遗迹 · 战场魔法师们",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1131012000,
@@ -1585,7 +1597,8 @@
           "deepNightRollIds": [1131012003, 1131012001, 1131012002]
         },
         {
-          "label": "遗迹布局 2 · 变体 4",
+          "label": "冻伤遗迹 · 白金之子射手们",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1131013000,
@@ -1595,7 +1608,8 @@
           "deepNightRollIds": [1131013003, 1131013001, 1131013002]
         },
         {
-          "label": "遗迹布局 2 · 变体 5",
+          "label": "睡眠遗迹 · 卢恩熊",
+          "layout": "塔型",
           "map": "m34_10_00_00",
           "rollIds": [
             1131014000,
@@ -1605,7 +1619,8 @@
           "deepNightRollIds": [1131014003, 1131014001, 1131014002]
         },
         {
-          "label": "遗迹布局 3 · 变体 1",
+          "label": "骤死遗迹 · 蚯蚓脸",
+          "layout": "拱门型",
           "map": "m34_20_00_00",
           "rollIds": [
             1131020000,
@@ -1615,17 +1630,8 @@
           "deepNightRollIds": [1131020003, 1131020001, 1131020002]
         },
         {
-          "label": "遗迹布局 3 · 变体 2",
-          "map": "m34_20_00_00",
-          "rollIds": [
-            1131021000,
-            1131021001,
-            1131021002
-          ],
-          "deepNightRollIds": [1131021003, 1131021001, 1131021002]
-        },
-        {
-          "label": "遗迹布局 4 · 变体 1",
+          "label": "雷电遗迹 · 法姆·亚兹拉的兽人",
+          "layout": "塔型",
           "map": "m34_30_00_00",
           "rollIds": [
             1131021000,
