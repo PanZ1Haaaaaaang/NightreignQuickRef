@@ -1,0 +1,4820 @@
+{
+  "meta": {
+    "sourceNote": "以地图敌人配置的 NpcParam.itemLotId_enemy 为入口，只收录带空抽的固定装备池。地图和变体以 MSB 放置记录为准，同一据点模板可能对应多种对局布局。诅咒版通过 ItemTableParam 的红武池 2000008 逐级核对。",
+    "cursedPoolId": 2000008
+  },
+  "maps": {
+    "m30_00_00_00": {
+      "label": "小型要塞"
+    },
+    "m30_30_00_00": {
+      "label": "小型要塞"
+    },
+    "m32_00_00_00": {
+      "label": "大型营地"
+    },
+    "m32_10_00_00": {
+      "label": "大型营地"
+    },
+    "m32_20_00_00": {
+      "label": "大型营地"
+    },
+    "m34_00_00_00": {
+      "label": "遗迹"
+    },
+    "m34_10_00_00": {
+      "label": "遗迹"
+    },
+    "m34_20_00_00": {
+      "label": "遗迹"
+    },
+    "m34_30_00_00": {
+      "label": "遗迹"
+    },
+    "m38_00_00_00": {
+      "label": "大教堂"
+    },
+    "m38_10_00_00": {
+      "label": "大教堂"
+    },
+    "m43_00_00_00": {
+      "label": "小型营地"
+    },
+    "m43_01_00_00": {
+      "label": "小型营地"
+    },
+    "m43_30_00_00": {
+      "label": "小型营地"
+    },
+    "m43_40_00_00": {
+      "label": "小型营地"
+    },
+    "m43_50_00_00": {
+      "label": "小型营地"
+    },
+    "m44_01_00_00": {
+      "label": "小型营地"
+    },
+    "m45_01_00_00": {
+      "label": "小型营地"
+    },
+    "m49_41_00_00": {
+      "label": "主城 · 失乡骑士区"
+    },
+    "m49_42_00_00": {
+      "label": "主城 · 山妖区"
+    },
+    "m49_43_00_00": {
+      "label": "主城 · 熔炉骑士区"
+    },
+    "m50_00_00_00": {
+      "label": "毒湖沼"
+    },
+    "m50_02_00_00": {
+      "label": "冻伤湖沼"
+    },
+    "m50_03_00_00": {
+      "label": "睡眠湖沼"
+    },
+    "m50_06_00_00": {
+      "label": "出血湖沼"
+    },
+    "m50_10_00_00": {
+      "label": "锻造村（环绕型）"
+    },
+    "m50_11_00_00": {
+      "label": "锻造村（平面型）"
+    },
+    "m51_05_00_00": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m52_42_00_00": {
+      "label": "大空洞 · 冻伤大教堂",
+      "terrain": "greatHollow"
+    },
+    "m52_45_00_00": {
+      "label": "大空洞 · 睡眠大教堂",
+      "terrain": "greatHollow"
+    },
+    "m52_46_00_00": {
+      "label": "大空洞 · 雷电大教堂",
+      "terrain": "greatHollow"
+    },
+    "m52_50_00_00": {
+      "label": "大空洞 · 出血遗迹",
+      "terrain": "greatHollow"
+    },
+    "m52_52_00_00": {
+      "label": "大空洞 · 毒遗迹",
+      "terrain": "greatHollow"
+    },
+    "m52_55_00_00": {
+      "label": "大空洞 · 魔力大遗迹",
+      "terrain": "greatHollow"
+    },
+    "m52_57_00_00": {
+      "label": "大空洞 · 睡眠大遗迹",
+      "terrain": "greatHollow"
+    },
+    "m53_50_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_51_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_55_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_56_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_57_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_59_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_62_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_63_00_00": {
+      "label": "大空洞 · 左上主城",
+      "terrain": "greatHollow"
+    },
+    "m53_67_00_00": {
+      "label": "大空洞 · 右下主城",
+      "terrain": "greatHollow"
+    },
+    "m53_70_00_00": {
+      "label": "大空洞 · 右下主城下水道",
+      "terrain": "greatHollow"
+    },
+    "m53_80_00_00": {
+      "label": "大空洞 · 右下主城",
+      "terrain": "greatHollow"
+    },
+    "m53_81_00_00": {
+      "label": "大空洞 · 右下主城",
+      "terrain": "greatHollow"
+    },
+    "m53_86_00_00": {
+      "label": "大空洞 · 右下主城下水道",
+      "terrain": "greatHollow"
+    },
+    "m53_87_00_00": {
+      "label": "大空洞 · 右下主城下水道",
+      "terrain": "greatHollow"
+    },
+    "m60_42_36_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_42_36_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_42_36_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_42_36_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_42_36_50": {
+      "label": "隐城 · 城内",
+      "terrain": "shroudedCity"
+    },
+    "m60_42_37_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_42_37_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_42_37_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_42_37_50": {
+      "label": "隐城 · 城内",
+      "terrain": "shroudedCity"
+    },
+    "m60_42_38_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_42_38_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_42_38_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_42_38_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_42_39_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_42_39_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_42_39_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_42_39_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_42_39_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_43_36_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_43_36_50": {
+      "label": "隐城 · 城内",
+      "terrain": "shroudedCity"
+    },
+    "m60_43_37_00": {
+      "label": "主城外围"
+    },
+    "m60_43_37_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_43_37_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_43_37_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_43_37_50": {
+      "label": "隐城 · 城内",
+      "terrain": "shroudedCity"
+    },
+    "m60_43_38_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_43_38_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_43_38_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_43_38_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_43_38_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_43_39_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_43_39_10": {
+      "label": "山顶 · 野外",
+      "terrain": "mountaintop"
+    },
+    "m60_43_39_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_43_39_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_44_36_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_44_36_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_44_36_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_44_36_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_44_36_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_44_37_00": {
+      "label": "主城外围"
+    },
+    "m60_44_37_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_44_37_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_44_37_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_44_37_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_44_38_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_44_38_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_44_39_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_44_39_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_44_39_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_44_39_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_45_36_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_45_36_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_45_36_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_45_36_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_45_37_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_45_37_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_45_37_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_45_37_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_45_37_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_45_38_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_45_38_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_45_38_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_45_38_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_45_38_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    },
+    "m60_45_39_00": {
+      "label": "宁姆韦德 · 野外"
+    },
+    "m60_45_39_20": {
+      "label": "火山 · 野外",
+      "terrain": "crater"
+    },
+    "m60_45_39_30": {
+      "label": "腐败森林 · 野外",
+      "terrain": "rottedWoods"
+    },
+    "m60_45_39_40": {
+      "label": "大空洞 · 野外",
+      "terrain": "greatHollow"
+    },
+    "m60_45_39_50": {
+      "label": "隐城 · 野外",
+      "terrain": "shroudedCity"
+    }
+  },
+  "mutationRolls": {
+    "20000000": [
+      {
+        "poolId": 7910020,
+        "weight": 950
+      },
+      {
+        "poolId": 2000008,
+        "weight": 50,
+        "luck": true
+      }
+    ],
+    "20000010": [
+      {
+        "poolId": 7910021,
+        "weight": 900
+      },
+      {
+        "poolId": 2000008,
+        "weight": 100,
+        "luck": true
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 23010000,
+      "enemy": "失乡骑士（剑盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3080000,
+          "name": "失乡骑士大剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 18030000,
+          "name": "失乡骑士戟",
+          "rarity": 0,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23010000,
+          "placements": [
+            {
+              "npcId": 30100010,
+              "mapIds": [
+                "m49_41_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22500000,
+      "enemy": "熔炉骑士（剑盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3060000,
+          "name": "奥陶琵斯的大剑",
+          "rarity": 2,
+          "weight": 25,
+          "luck": true,
+          "cursedPoolItemId": 3065000
+        },
+        {
+          "itemId": 32030000,
+          "name": "熔炉角盾",
+          "rarity": 2,
+          "weight": 25,
+          "luck": true,
+          "cursedPoolItemId": 32035000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 22500000,
+          "placements": [
+            {
+              "npcId": 25000040,
+              "mapIds": [
+                "m49_43_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24180000,
+      "enemy": "灵魂水母",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 32120000,
+          "name": "水母盾",
+          "rarity": 2,
+          "weight": 30,
+          "luck": true,
+          "cursedPoolItemId": 32125000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24180000,
+          "placements": [
+            {
+              "npcId": 41800010,
+              "mapIds": [
+                "m34_00_00_00",
+                "m60_42_36_40",
+                "m60_43_37_00",
+                "m60_43_37_10",
+                "m60_43_37_20",
+                "m60_43_37_40",
+                "m60_43_38_40",
+                "m60_44_36_40",
+                "m60_45_37_40",
+                "m60_45_38_40",
+                "m60_45_39_40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23000000,
+      "enemy": "流刑士兵（弩）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 43000000,
+          "name": "士兵弩",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23000000,
+          "placements": [
+            {
+              "npcId": 30000010,
+              "mapIds": [
+                "m32_00_00_00",
+                "m49_41_00_00",
+                "m49_42_00_00"
+              ]
+            },
+            {
+              "npcId": 30000810,
+              "mapIds": [
+                "m50_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23000100,
+      "enemy": "流刑士兵（皮盾）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 31010000,
+          "name": "侵蚀皮盾",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23000100,
+          "placements": [
+            {
+              "npcId": 30001010,
+              "mapIds": [
+                "m32_00_00_00",
+                "m49_41_00_00",
+                "m49_42_00_00",
+                "m50_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23000200,
+      "enemy": "流刑士兵（矛盾）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16010000,
+          "name": "矛",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31020000,
+          "name": "侵蚀木盾",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23000200,
+          "placements": [
+            {
+              "npcId": 30002010,
+              "mapIds": [
+                "m50_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23000300,
+      "enemy": "流刑士兵（烛台棒）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16080000,
+          "name": "烛台棒",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23000300,
+          "placements": [
+            {
+              "npcId": 30003210,
+              "mapIds": [
+                "m49_41_00_00",
+                "m49_42_00_00",
+                "m50_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23010100,
+      "enemy": "失乡骑士（双剑）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3080000,
+          "name": "失乡骑士大剑",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23010100,
+          "placements": [
+            {
+              "npcId": 30101010,
+              "mapIds": [
+                "m49_41_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23010200,
+      "enemy": "失乡骑士（戟）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 31030000,
+          "name": "失乡骑士盾",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 31035000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23010200,
+          "placements": [
+            {
+              "npcId": 30102010,
+              "mapIds": [
+                "m49_41_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23020000,
+      "enemy": "大型流刑士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 15030000,
+          "name": "弦月斧",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23020000,
+          "placements": [
+            {
+              "npcId": 30200010,
+              "mapIds": [
+                "m32_00_00_00",
+                "m49_41_00_00",
+                "m49_42_00_00",
+                "m50_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23060000,
+      "enemy": "恶兆之子（大柴刀）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 15080000,
+          "name": "斩身大柴刀",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23060000,
+          "placements": [
+            {
+              "npcId": 30600050,
+              "mapIds": [
+                "m52_42_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23060100,
+      "enemy": "恶兆之子（戟）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 18090000,
+          "name": "剑刃戟",
+          "rarity": 0,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23060100,
+          "placements": [
+            {
+              "npcId": 30601050,
+              "mapIds": [
+                "m52_42_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23070000,
+      "enemy": "风车村居民（柴刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 14060000,
+          "name": "庆典柴刀",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23070000,
+          "placements": [
+            {
+              "npcId": 30700010,
+              "mapIds": [
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23070200,
+      "enemy": "风车村居民（镰刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 1060000,
+          "name": "庆典小镰刀",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23070200,
+          "placements": [
+            {
+              "npcId": 30702010,
+              "mapIds": [
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23070300,
+      "enemy": "风车村居民（大头盖骨）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 12130000,
+          "name": "庆典大头盖骨",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23070300,
+          "placements": [
+            {
+              "npcId": 30703010,
+              "mapIds": [
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23070400,
+      "enemy": "风车村居民（钉耙）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16060000,
+          "name": "庆典肋骨钉耙",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23070400,
+          "placements": [
+            {
+              "npcId": 30704010,
+              "mapIds": [
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23080000,
+      "enemy": "小恶魔（斧）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 14010000,
+          "name": "分岔手斧",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23080000,
+          "placements": [
+            {
+              "npcId": 30800010,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            },
+            {
+              "npcId": 30801010,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23080600,
+      "enemy": "小恶魔（剑）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3010000,
+          "name": "分岔大剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23080600,
+          "placements": [
+            {
+              "npcId": 30808010,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23170000,
+      "enemy": "白金之子射手",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 41010000,
+          "name": "白金弓",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23170000,
+          "placements": [
+            {
+              "npcId": 31700010,
+              "mapIds": [
+                "m34_10_00_00",
+                "m60_42_38_10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23300000,
+      "enemy": "诺克斯修士",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 11120000,
+          "name": "诺克斯流体锤",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 11125000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23300000,
+          "placements": [
+            {
+              "npcId": 33000030,
+              "mapIds": [
+                "m52_46_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23300100,
+      "enemy": "诺克斯剑士",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 2080000,
+          "name": "诺克斯流体剑",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 2085000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23300100,
+          "placements": [
+            {
+              "npcId": 33001030,
+              "mapIds": [
+                "m52_46_00_00"
+              ]
+            },
+            {
+              "npcId": 33001110,
+              "mapIds": [
+                "m52_46_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23360000,
+      "enemy": "祖灵之民（战士）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 14030000,
+          "name": "颚齿斧",
+          "rarity": 0,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 41020000,
+          "name": "角弓",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23360000,
+          "placements": [
+            {
+              "npcId": 33600020,
+              "mapIds": [
+                "m52_55_00_00"
+              ]
+            },
+            {
+              "npcId": 33600210,
+              "mapIds": [
+                "m52_55_00_00"
+              ]
+            },
+            {
+              "npcId": 33600520,
+              "mapIds": [
+                "m52_55_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23360100,
+      "enemy": "祖灵之民（大角槌）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 12010000,
+          "name": "大角槌",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23360100,
+          "placements": [
+            {
+              "npcId": 33601020,
+              "mapIds": [
+                "m52_55_00_00"
+              ]
+            },
+            {
+              "npcId": 33601310,
+              "mapIds": [
+                "m52_55_00_00"
+              ]
+            },
+            {
+              "npcId": 33611010,
+              "mapIds": [
+                "m43_30_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23450000,
+      "enemy": "混种（柴刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 14040000,
+          "name": "铁柴刀",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23450000,
+          "placements": [
+            {
+              "npcId": 34500030,
+              "mapIds": [
+                "m32_10_00_00",
+                "m43_40_00_00",
+                "m60_42_36_00",
+                "m60_42_36_10",
+                "m60_42_36_20",
+                "m60_42_39_00",
+                "m60_42_39_20",
+                "m60_42_39_50",
+                "m60_43_38_10",
+                "m60_43_38_20",
+                "m60_43_39_00",
+                "m60_43_39_20",
+                "m60_43_39_50",
+                "m60_45_38_00",
+                "m60_45_38_20",
+                "m60_45_38_30",
+                "m60_45_38_50",
+                "m60_45_39_00",
+                "m60_45_39_20",
+                "m60_45_39_30",
+                "m60_45_39_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23450100,
+      "enemy": "混种（弓）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 40010000,
+          "name": "混种小弓",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23450100,
+          "placements": [
+            {
+              "npcId": 34501030,
+              "mapIds": [
+                "m32_10_00_00",
+                "m43_40_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23451000,
+      "enemy": "鳞片混种",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 15050000,
+          "name": "长柄柴刀",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23451000,
+          "placements": [
+            {
+              "npcId": 34510030,
+              "mapIds": [
+                "m32_10_00_00",
+                "m60_43_38_10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23470000,
+      "enemy": "白金之子（长刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 7030000,
+          "name": "赛施尔长刀",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23470000,
+          "placements": [
+            {
+              "npcId": 34700220,
+              "mapIds": [
+                "m34_00_00_00",
+                "m50_06_00_00",
+                "m52_50_00_00"
+              ]
+            },
+            {
+              "npcId": 34700230,
+              "mapIds": [
+                "m50_06_00_00",
+                "m50_10_00_00"
+              ]
+            },
+            {
+              "npcId": 34700310,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            },
+            {
+              "npcId": 34700320,
+              "mapIds": [
+                "m50_02_00_00"
+              ]
+            }
+          ]
+        },
+        {
+          "lotId": 23470010,
+          "placements": [
+            {
+              "npcId": 34700410,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23470100,
+      "enemy": "白金之子（波纹剑）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 14050000,
+          "name": "波纹剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23470100,
+          "placements": [
+            {
+              "npcId": 34701410,
+              "mapIds": [
+                "m34_00_00_00",
+                "m52_50_00_00"
+              ]
+            },
+            {
+              "npcId": 34701510,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            }
+          ]
+        },
+        {
+          "lotId": 23470110,
+          "placements": [
+            {
+              "npcId": 34701610,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            },
+            {
+              "npcId": 34701620,
+              "mapIds": [
+                "m50_02_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23470200,
+      "enemy": "白金之子（棍棒）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11030000,
+          "name": "弯曲棍棒",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23470200,
+          "placements": [
+            {
+              "npcId": 34702420,
+              "mapIds": [
+                "m50_06_00_00"
+              ]
+            },
+            {
+              "npcId": 34702430,
+              "mapIds": [
+                "m50_06_00_00",
+                "m50_10_00_00"
+              ]
+            }
+          ]
+        },
+        {
+          "lotId": 23470210,
+          "placements": [
+            {
+              "npcId": 34702510,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            },
+            {
+              "npcId": 34702520,
+              "mapIds": [
+                "m50_02_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23470400,
+      "enemy": "白金之子（戟）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 18060000,
+          "name": "残缺波纹戟",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23470400,
+          "placements": [
+            {
+              "npcId": 34704210,
+              "mapIds": [
+                "m34_00_00_00",
+                "m50_06_00_00",
+                "m52_50_00_00"
+              ]
+            },
+            {
+              "npcId": 34704220,
+              "mapIds": [
+                "m50_06_00_00",
+                "m50_10_00_00"
+              ]
+            },
+            {
+              "npcId": 34704310,
+              "mapIds": [
+                "m34_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23471000,
+      "enemy": "大型白金之子（棍棒）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 12080000,
+          "name": "弯曲大棍棒",
+          "rarity": 0,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23471000,
+          "placements": [
+            {
+              "npcId": 34715220,
+              "mapIds": [
+                "m50_06_00_00"
+              ]
+            },
+            {
+              "npcId": 34715320,
+              "mapIds": [
+                "m50_02_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23500200,
+      "enemy": "骷髅（镰刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 19010000,
+          "name": "墓地大镰刀",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23500200,
+          "placements": [
+            {
+              "npcId": 35002010,
+              "mapIds": [
+                "m60_43_37_50"
+              ]
+            },
+            {
+              "npcId": 35002040,
+              "mapIds": [
+                "m52_42_00_00"
+              ]
+            },
+            {
+              "npcId": 35002110,
+              "mapIds": [
+                "m34_20_00_00",
+                "m34_30_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23500300,
+      "enemy": "骷髅（太阳城盾）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 31050000,
+          "name": "太阳城盾",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23500300,
+          "placements": [
+            {
+              "npcId": 35003010,
+              "mapIds": [
+                "m60_42_36_00",
+                "m60_42_36_10",
+                "m60_42_36_20",
+                "m60_45_36_00",
+                "m60_45_36_20",
+                "m60_45_36_50",
+                "m60_45_37_00",
+                "m60_45_37_20",
+                "m60_45_37_50"
+              ]
+            },
+            {
+              "npcId": 35003040,
+              "mapIds": [
+                "m52_42_00_00"
+              ]
+            },
+            {
+              "npcId": 35003110,
+              "mapIds": [
+                "m34_20_00_00",
+                "m34_30_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23500400,
+      "enemy": "骷髅（弯刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 7040000,
+          "name": "山贼弯刀",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23500400,
+          "placements": [
+            {
+              "npcId": 35004010,
+              "mapIds": [
+                "m60_42_36_00",
+                "m60_42_36_10",
+                "m60_42_36_20",
+                "m60_45_38_00",
+                "m60_45_38_20",
+                "m60_45_38_30",
+                "m60_45_38_50",
+                "m60_45_39_00",
+                "m60_45_39_20",
+                "m60_45_39_30",
+                "m60_45_39_50"
+              ]
+            },
+            {
+              "npcId": 35004040,
+              "mapIds": [
+                "m52_42_00_00"
+              ]
+            },
+            {
+              "npcId": 35004110,
+              "mapIds": [
+                "m34_20_00_00",
+                "m34_30_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23610000,
+      "enemy": "神谕众使者",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11100000,
+          "name": "众使者的笛子",
+          "rarity": 2,
+          "weight": 30,
+          "luck": true,
+          "cursedPoolItemId": 11105000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23610000,
+          "placements": [
+            {
+              "npcId": 36100020,
+              "mapIds": [
+                "m38_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23660000,
+      "enemy": "平民",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2050000,
+          "name": "老旧直剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23660000,
+          "placements": [
+            {
+              "npcId": 36600010,
+              "mapIds": [
+                "m44_01_00_00",
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23670100,
+      "enemy": "白金之子（法杖）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 33190000,
+          "name": "白金杖",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23670100,
+          "placements": [
+            {
+              "npcId": 36701010,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            },
+            {
+              "npcId": 36701110,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23701000,
+      "enemy": "调香师（短刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 1150000,
+          "name": "黄铜短刀",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23701000,
+          "placements": [
+            {
+              "npcId": 37010040,
+              "mapIds": [
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23701100,
+      "enemy": "调香师（盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 30010000,
+          "name": "调香师盾",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 30015000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23701100,
+          "placements": [
+            {
+              "npcId": 37011030,
+              "mapIds": [
+                "m50_11_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23702000,
+      "enemy": "辉石魔法师（学院辉石杖）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 33200000,
+          "name": "学院辉石杖",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23702000,
+          "placements": [
+            {
+              "npcId": 37020020,
+              "mapIds": [
+                "m30_30_00_00",
+                "m34_10_00_00",
+                "m53_55_00_00",
+                "m53_56_00_00"
+              ]
+            }
+          ]
+        },
+        {
+          "lotId": 23702300,
+          "placements": [
+            {
+              "npcId": 37023010,
+              "mapIds": [
+                "m34_10_00_00"
+              ]
+            }
+          ]
+        },
+        {
+          "lotId": 23702400,
+          "placements": [
+            {
+              "npcId": 37024010,
+              "mapIds": [
+                "m34_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23702200,
+      "enemy": "辉石魔法师（拉兹利辉石剑）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2250000,
+          "name": "拉兹利辉石剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23702200,
+          "placements": [
+            {
+              "npcId": 37022010,
+              "mapIds": [
+                "m30_30_00_00",
+                "m34_10_00_00",
+                "m52_45_00_00",
+                "m53_55_00_00"
+              ]
+            },
+            {
+              "npcId": 37022020,
+              "mapIds": [
+                "m53_56_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23703000,
+      "enemy": "随从（短弓）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 40020000,
+          "name": "红木短弓",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23703000,
+          "placements": [
+            {
+              "npcId": 37030020,
+              "mapIds": [
+                "m34_10_00_00"
+              ]
+            },
+            {
+              "npcId": 37030030,
+              "mapIds": [
+                "m53_55_00_00",
+                "m53_56_00_00"
+              ]
+            },
+            {
+              "npcId": 37030110,
+              "mapIds": [
+                "m60_42_36_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23703100,
+      "enemy": "随从（弩）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 43050000,
+          "name": "滑轮弩",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 43055000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23703100,
+          "placements": [
+            {
+              "npcId": 37031020,
+              "mapIds": [
+                "m34_10_00_00"
+              ]
+            },
+            {
+              "npcId": 37031030,
+              "mapIds": [
+                "m53_55_00_00"
+              ]
+            },
+            {
+              "npcId": 37031110,
+              "mapIds": [
+                "m60_42_36_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23750000,
+      "enemy": "泥人",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16030000,
+          "name": "泥人鱼叉",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23750000,
+          "placements": [
+            {
+              "npcId": 37500020,
+              "mapIds": [
+                "m60_43_36_40",
+                "m60_43_37_40",
+                "m60_44_36_40",
+                "m60_44_38_40",
+                "m60_45_39_40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23800000,
+      "enemy": "尊腐骑士（矛）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 5010000,
+          "name": "尊腐骑士剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 16040000,
+          "name": "尊腐骑士矛",
+          "rarity": 2,
+          "weight": 25,
+          "luck": true,
+          "cursedPoolItemId": 16045000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23800000,
+          "placements": [
+            {
+              "npcId": 38000050,
+              "mapIds": [
+                "m53_67_00_00",
+                "m53_81_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23800100,
+      "enemy": "尊腐骑士（镰刀）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 5010000,
+          "name": "尊腐骑士剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 19020000,
+          "name": "光环镰刀",
+          "rarity": 2,
+          "weight": 25,
+          "luck": true,
+          "cursedPoolItemId": 19025000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23800100,
+          "placements": [
+            {
+              "npcId": 38001040,
+              "mapIds": [
+                "m53_67_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23810000,
+      "enemy": "腐败眷属",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 18010000,
+          "name": "昆虫剑刃戟",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23810000,
+          "placements": [
+            {
+              "npcId": 38100010,
+              "mapIds": [
+                "m52_52_00_00",
+                "m60_44_36_30",
+                "m60_44_37_30",
+                "m60_45_36_30",
+                "m60_45_37_30"
+              ]
+            },
+            {
+              "npcId": 38103010,
+              "mapIds": [
+                "m52_52_00_00",
+                "m60_45_37_30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23850000,
+      "enemy": "人偶士兵（短弓）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 40000000,
+          "name": "短弓",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23850000,
+          "placements": [
+            {
+              "npcId": 38500010,
+              "mapIds": [
+                "m34_10_00_00",
+                "m60_44_37_40",
+                "m60_44_38_40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23850200,
+      "enemy": "人偶士兵（棘刺棍）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16140000,
+          "name": "棘刺棍",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23850200,
+          "placements": [
+            {
+              "npcId": 38502010,
+              "mapIds": [
+                "m34_10_00_00",
+                "m60_43_38_40",
+                "m60_44_37_40",
+                "m60_44_38_40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23900000,
+      "enemy": "火焰习武修士（锤）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 11090000,
+          "name": "习武修士火纹锤",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 34020000,
+          "name": "巨人圣印记",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23900000,
+          "placements": [
+            {
+              "npcId": 39000010,
+              "mapIds": [
+                "m60_43_38_20",
+                "m60_43_39_20",
+                "m60_44_39_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23900100,
+      "enemy": "火焰习武修士（刀）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 8070000,
+          "name": "习武修士火纹刀",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 34020000,
+          "name": "巨人圣印记",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23900100,
+          "placements": [
+            {
+              "npcId": 39001010,
+              "mapIds": [
+                "m60_43_39_20",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23901000,
+      "enemy": "火焰习武修士（锤）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 11090000,
+          "name": "习武修士火纹锤",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23901000,
+          "placements": [
+            {
+              "npcId": 39010040,
+              "mapIds": [
+                "m53_51_00_00",
+                "m53_63_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23901100,
+      "enemy": "火焰习武修士（刀）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 8070000,
+          "name": "习武修士火纹刀",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 23901100,
+          "placements": [
+            {
+              "npcId": 39011030,
+              "mapIds": [
+                "m53_51_00_00",
+                "m53_63_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23970000,
+      "enemy": "法姆·亚兹拉的兽人（弯刀）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 7010000,
+          "name": "兽人弯刀",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23970000,
+          "placements": [
+            {
+              "npcId": 39700210,
+              "mapIds": [
+                "m34_20_00_00",
+                "m34_30_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23970010,
+      "enemy": "法姆·亚兹拉的兽人（刀盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 7010000,
+          "name": "兽人弯刀",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 30060000,
+          "name": "兽人壶盾",
+          "rarity": 2,
+          "weight": 25,
+          "luck": true,
+          "cursedPoolItemId": 30065000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 23970010,
+          "placements": [
+            {
+              "npcId": 39700310,
+              "mapIds": [
+                "m34_20_00_00",
+                "m34_30_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24101000,
+      "enemy": "大型亚人",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11070000,
+          "name": "兽牙棒",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24101000,
+          "placements": [
+            {
+              "npcId": 41010010,
+              "mapIds": [
+                "m38_00_00_00",
+                "m60_42_37_50",
+                "m60_42_38_00",
+                "m60_42_38_10",
+                "m60_42_38_20",
+                "m60_42_38_50",
+                "m60_42_39_10",
+                "m60_43_37_50",
+                "m60_43_38_10",
+                "m60_43_39_10",
+                "m60_43_39_20",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24120000,
+      "enemy": "亚人首领",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 1140000,
+          "name": "染血短刀",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24120000,
+          "placements": [
+            {
+              "npcId": 41200010,
+              "mapIds": [
+                "m60_42_38_10",
+                "m60_42_39_10",
+                "m60_43_37_50",
+                "m60_43_38_10",
+                "m60_43_39_20",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24210000,
+      "enemy": "战鹰",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2240000,
+          "name": "战鹰爪形剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24210000,
+          "placements": [
+            {
+              "npcId": 42100110,
+              "mapIds": [
+                "m52_57_00_00"
+              ]
+            },
+            {
+              "npcId": 42101010,
+              "mapIds": [
+                "m52_57_00_00"
+              ]
+            },
+            {
+              "npcId": 42101110,
+              "mapIds": [
+                "m52_57_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24240000,
+      "enemy": "指虫",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 11130000,
+          "name": "戒指指头",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 11135000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24240000,
+          "placements": [
+            {
+              "npcId": 42400020,
+              "mapIds": [
+                "m52_50_00_00",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24260000,
+      "enemy": "看门犬",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 4010000,
+          "name": "看门犬大剑",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24260000,
+          "placements": [
+            {
+              "npcId": 42600120,
+              "mapIds": [
+                "m50_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24300000,
+      "enemy": "徘徊权贵（剑）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2230000,
+          "name": "权贵细身剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24300000,
+          "placements": [
+            {
+              "npcId": 43000010,
+              "mapIds": [
+                "m32_00_00_00",
+                "m43_01_00_00",
+                "m45_01_00_00",
+                "m60_42_36_00",
+                "m60_42_36_10",
+                "m60_42_36_20",
+                "m60_42_39_00",
+                "m60_42_39_20",
+                "m60_42_39_50",
+                "m60_43_37_00",
+                "m60_43_37_10",
+                "m60_43_37_20",
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_43_39_00",
+                "m60_43_39_20",
+                "m60_43_39_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_30",
+                "m60_44_36_50",
+                "m60_44_37_00",
+                "m60_44_37_20",
+                "m60_44_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24300200,
+      "enemy": "徘徊权贵（法杖）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 33000000,
+          "name": "辉石杖",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24300200,
+          "placements": [
+            {
+              "npcId": 43002010,
+              "mapIds": [
+                "m43_01_00_00",
+                "m52_45_00_00",
+                "m60_42_36_00",
+                "m60_42_36_10",
+                "m60_42_36_20",
+                "m60_42_37_00",
+                "m60_42_37_10",
+                "m60_42_37_20",
+                "m60_42_38_00",
+                "m60_42_38_20",
+                "m60_42_38_50",
+                "m60_42_39_00",
+                "m60_42_39_20",
+                "m60_42_39_50",
+                "m60_43_37_00",
+                "m60_43_37_10",
+                "m60_43_37_20",
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_43_39_00",
+                "m60_43_39_20",
+                "m60_43_39_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_30",
+                "m60_44_36_50",
+                "m60_44_37_00",
+                "m60_44_37_20",
+                "m60_44_37_30",
+                "m60_44_37_50",
+                "m60_45_39_00",
+                "m60_45_39_20",
+                "m60_45_39_30",
+                "m60_45_39_50"
+              ]
+            },
+            {
+              "npcId": 43002410,
+              "mapIds": [
+                "m34_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311000,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311000,
+          "placements": [
+            {
+              "npcId": 43110010,
+              "mapIds": [
+                "m30_00_00_00",
+                "m30_30_00_00",
+                "m32_00_00_00",
+                "m43_00_00_00",
+                "m60_42_37_00",
+                "m60_42_37_10",
+                "m60_42_37_20",
+                "m60_42_38_00",
+                "m60_42_38_10",
+                "m60_42_38_20",
+                "m60_42_38_50",
+                "m60_43_37_50",
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_50",
+                "m60_44_37_00",
+                "m60_44_37_20",
+                "m60_44_37_50",
+                "m60_44_39_00",
+                "m60_44_39_30",
+                "m60_44_39_50"
+              ]
+            },
+            {
+              "npcId": 43110030,
+              "mapIds": [
+                "m30_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311110,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311110,
+          "placements": [
+            {
+              "npcId": 43111110,
+              "mapIds": [
+                "m30_30_00_00",
+                "m43_00_00_00",
+                "m60_42_38_10",
+                "m60_45_36_30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311200,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311200,
+          "placements": [
+            {
+              "npcId": 43112010,
+              "mapIds": [
+                "m32_00_00_00",
+                "m43_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311210,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311210,
+          "placements": [
+            {
+              "npcId": 43112110,
+              "mapIds": [
+                "m60_45_36_30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311230,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 10,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 10,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        },
+        {
+          "itemId": 43030000,
+          "name": "重弩",
+          "rarity": 0,
+          "weight": 10,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311230,
+          "placements": [
+            {
+              "npcId": 43112310,
+              "mapIds": [
+                "m32_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311300,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3030000,
+          "name": "君王军大剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311300,
+          "placements": [
+            {
+              "npcId": 43113010,
+              "mapIds": [
+                "m30_00_00_00",
+                "m30_30_00_00",
+                "m32_00_00_00",
+                "m43_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24311400,
+      "enemy": "葛瑞克士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 32300000,
+          "name": "君王军大盾",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24311400,
+          "placements": [
+            {
+              "npcId": 43114010,
+              "mapIds": [
+                "m60_43_38_00",
+                "m60_43_38_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24312000,
+      "enemy": "雷亚卢卡利亚士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24312000,
+          "placements": [
+            {
+              "npcId": 43120010,
+              "mapIds": [
+                "m51_05_00_00",
+                "m60_43_37_40",
+                "m60_43_38_40",
+                "m60_44_38_40"
+              ]
+            },
+            {
+              "npcId": 43120020,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24312010,
+      "enemy": "雷亚卢卡利亚士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24312010,
+          "placements": [
+            {
+              "npcId": 43120110,
+              "mapIds": [
+                "m51_05_00_00",
+                "m60_43_36_40",
+                "m60_43_37_40",
+                "m60_43_38_40",
+                "m60_44_38_40",
+                "m60_45_37_40"
+              ]
+            },
+            {
+              "npcId": 43120120,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24312030,
+      "enemy": "雷亚卢卡利亚士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 10,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 10,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        },
+        {
+          "itemId": 43030000,
+          "name": "重弩",
+          "rarity": 0,
+          "weight": 10,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24312030,
+          "placements": [
+            {
+              "npcId": 43120320,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24312100,
+      "enemy": "雷亚卢卡利亚士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24312100,
+          "placements": [
+            {
+              "npcId": 43121010,
+              "mapIds": [
+                "m51_05_00_00"
+              ]
+            },
+            {
+              "npcId": 43121020,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24312110,
+      "enemy": "雷亚卢卡利亚士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24312110,
+          "placements": [
+            {
+              "npcId": 43121120,
+              "mapIds": [
+                "m50_03_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24312200,
+      "enemy": "雷亚卢卡利亚士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3030000,
+          "name": "君王军大剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24312200,
+          "placements": [
+            {
+              "npcId": 43122010,
+              "mapIds": [
+                "m51_05_00_00",
+                "m60_45_37_40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24313000,
+      "enemy": "王城军士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24313000,
+          "placements": [
+            {
+              "npcId": 43130010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            },
+            {
+              "npcId": 43134010,
+              "mapIds": [
+                "m32_20_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24313100,
+      "enemy": "王城军士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24313100,
+          "placements": [
+            {
+              "npcId": 43131010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            },
+            {
+              "npcId": 43135020,
+              "mapIds": [
+                "m32_20_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24313200,
+      "enemy": "王城军士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3030000,
+          "name": "君王军大剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24313200,
+          "placements": [
+            {
+              "npcId": 43132010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            },
+            {
+              "npcId": 43136020,
+              "mapIds": [
+                "m32_20_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24313300,
+      "enemy": "王城军士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 32300000,
+          "name": "君王军大盾",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24313300,
+          "placements": [
+            {
+              "npcId": 43133010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24314000,
+      "enemy": "拉塔恩士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24314000,
+          "placements": [
+            {
+              "npcId": 43140010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24314010,
+      "enemy": "拉塔恩士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24314010,
+          "placements": [
+            {
+              "npcId": 43140110,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24314100,
+      "enemy": "拉塔恩士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24314100,
+          "placements": [
+            {
+              "npcId": 43141010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24314110,
+      "enemy": "拉塔恩士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24314110,
+          "placements": [
+            {
+              "npcId": 43141110,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24314200,
+      "enemy": "拉塔恩士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3030000,
+          "name": "君王军大剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24314200,
+          "placements": [
+            {
+              "npcId": 43142010,
+              "mapIds": [
+                "m32_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24315000,
+      "enemy": "灵庙士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24315000,
+          "placements": [
+            {
+              "npcId": 43150010,
+              "mapIds": [
+                "m38_10_00_00",
+                "m60_42_36_50",
+                "m60_42_37_50",
+                "m60_43_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24315030,
+      "enemy": "灵庙士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 10,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 10,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        },
+        {
+          "itemId": 43030000,
+          "name": "重弩",
+          "rarity": 0,
+          "weight": 10,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24315030,
+          "placements": [
+            {
+              "npcId": 43150310,
+              "mapIds": [
+                "m60_42_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24315200,
+      "enemy": "灵庙士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3030000,
+          "name": "君王军大剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24315200,
+          "placements": [
+            {
+              "npcId": 43152010,
+              "mapIds": [
+                "m38_10_00_00",
+                "m60_42_36_50",
+                "m60_42_37_50",
+                "m60_43_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24315300,
+      "enemy": "灵庙士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 32300000,
+          "name": "君王军大盾",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24315300,
+          "placements": [
+            {
+              "npcId": 43153010,
+              "mapIds": [
+                "m38_10_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316000,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316000,
+          "placements": [
+            {
+              "npcId": 43160010,
+              "mapIds": [
+                "m53_67_00_00",
+                "m53_80_00_00",
+                "m53_81_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316010,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316010,
+          "placements": [
+            {
+              "npcId": 43160110,
+              "mapIds": [
+                "m53_67_00_00",
+                "m53_80_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316030,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2040000,
+          "name": "君王军直剑",
+          "rarity": 1,
+          "weight": 10,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 10,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        },
+        {
+          "itemId": 43030000,
+          "name": "重弩",
+          "rarity": 0,
+          "weight": 10,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316030,
+          "placements": [
+            {
+              "npcId": 43160310,
+              "mapIds": [
+                "m53_67_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316100,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31130000,
+          "name": "黄铜盾",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true,
+          "cursedPoolItemId": 31135000
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316100,
+          "placements": [
+            {
+              "npcId": 43161010,
+              "mapIds": [
+                "m53_67_00_00",
+                "m53_81_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316110,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 11040000,
+          "name": "战镐",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316110,
+          "placements": [
+            {
+              "npcId": 43161110,
+              "mapIds": [
+                "m53_67_00_00",
+                "m53_81_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316200,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 3030000,
+          "name": "君王军大剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316200,
+          "placements": [
+            {
+              "npcId": 43162010,
+              "mapIds": [
+                "m53_67_00_00",
+                "m53_80_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24316300,
+      "enemy": "圣树士兵",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 32300000,
+          "name": "君王军大盾",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24316300,
+          "placements": [
+            {
+              "npcId": 43163010,
+              "mapIds": [
+                "m53_67_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24321000,
+      "enemy": "恶兵（锯齿刀）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 18070000,
+          "name": "恶兵锯齿刀",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24321000,
+          "placements": [
+            {
+              "npcId": 43210010,
+              "mapIds": [
+                "m34_10_00_00",
+                "m52_55_00_00"
+              ]
+            },
+            {
+              "npcId": 43210210,
+              "mapIds": [
+                "m53_50_00_00",
+                "m53_62_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24321100,
+      "enemy": "恶兵（钩剑）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 18130000,
+          "name": "恶兵钩剑",
+          "rarity": 0,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24321100,
+          "placements": [
+            {
+              "npcId": 43211010,
+              "mapIds": [
+                "m34_10_00_00",
+                "m52_55_00_00"
+              ]
+            },
+            {
+              "npcId": 43211210,
+              "mapIds": [
+                "m53_50_00_00",
+                "m53_62_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24340000,
+      "enemy": "发狂南瓜头士兵（连枷）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 13040000,
+          "name": "铁块连枷",
+          "rarity": 1,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24340000,
+          "placements": [
+            {
+              "npcId": 43400010,
+              "mapIds": [
+                "m52_57_00_00"
+              ]
+            },
+            {
+              "npcId": 43400610,
+              "mapIds": [
+                "m60_42_37_50",
+                "m60_43_36_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24351000,
+      "enemy": "葛瑞克骑士（剑盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3040000,
+          "name": "骑士大剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 32270000,
+          "name": "金黄大盾",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24351000,
+          "placements": [
+            {
+              "npcId": 43510010,
+              "mapIds": [
+                "m32_00_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24353100,
+      "enemy": "王城军骑士（枪盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 16050000,
+          "name": "阔头枪",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 32260000,
+          "name": "黄金大盾",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24353100,
+          "placements": [
+            {
+              "npcId": 43531210,
+              "mapIds": [
+                "m32_20_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24355000,
+      "enemy": "灵庙骑士（剑盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3040000,
+          "name": "骑士大剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 32240000,
+          "name": "日蚀纹大盾",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24355000,
+          "placements": [
+            {
+              "npcId": 43550010,
+              "mapIds": [
+                "m60_42_36_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24355100,
+      "enemy": "灵庙骑士（枪盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 16050000,
+          "name": "阔头枪",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 32240000,
+          "name": "日蚀纹大盾",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24355100,
+          "placements": [
+            {
+              "npcId": 43551010,
+              "mapIds": [
+                "m60_42_36_50",
+                "m60_42_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24356000,
+      "enemy": "圣树骑士（剑盾）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3040000,
+          "name": "骑士大剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 32280000,
+          "name": "圣树纹大盾",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24356000,
+          "placements": [
+            {
+              "npcId": 43560010,
+              "mapIds": [
+                "m53_80_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24356200,
+      "enemy": "圣树骑士（大弓）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 3040000,
+          "name": "骑士大剑",
+          "rarity": 1,
+          "weight": 25,
+          "luck": true
+        },
+        {
+          "itemId": 42040000,
+          "name": "大弓",
+          "rarity": 0,
+          "weight": 25,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24356200,
+          "placements": [
+            {
+              "npcId": 43562010,
+              "mapIds": [
+                "m53_67_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24381000,
+      "enemy": "罪人",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 33260000,
+          "name": "罪人杖",
+          "rarity": 1,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24381000,
+          "placements": [
+            {
+              "npcId": 43810010,
+              "mapIds": [
+                "m60_43_38_20",
+                "m60_43_39_20",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            },
+            {
+              "npcId": 43810110,
+              "mapIds": [
+                "m38_10_00_00",
+                "m60_43_38_20",
+                "m60_43_39_20",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            },
+            {
+              "npcId": 43811010,
+              "mapIds": [
+                "m38_10_00_00",
+                "m43_50_00_00",
+                "m60_43_38_20",
+                "m60_43_39_20",
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            },
+            {
+              "npcId": 43860040,
+              "mapIds": [
+                "m53_51_00_00",
+                "m53_57_00_00",
+                "m53_59_00_00"
+              ]
+            },
+            {
+              "npcId": 43860110,
+              "mapIds": [
+                "m53_51_00_00",
+                "m53_63_00_00"
+              ]
+            },
+            {
+              "npcId": 43861010,
+              "mapIds": [
+                "m53_51_00_00",
+                "m53_63_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24382000,
+      "enemy": "挖石工（十字镐）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 12140000,
+          "name": "十字镐",
+          "rarity": 0,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24382000,
+          "placements": [
+            {
+              "npcId": 43821010,
+              "mapIds": [
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_50",
+                "m60_44_39_00",
+                "m60_44_39_30",
+                "m60_44_39_50"
+              ]
+            },
+            {
+              "npcId": 43823110,
+              "mapIds": [
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_50"
+              ]
+            },
+            {
+              "npcId": 43824010,
+              "mapIds": [
+                "m60_44_39_00",
+                "m60_44_39_30",
+                "m60_44_39_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24383000,
+      "enemy": "挖石工（挖石杖）",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 33120000,
+          "name": "挖石杖",
+          "rarity": 0,
+          "weight": 50,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 24383000,
+          "placements": [
+            {
+              "npcId": 43830010,
+              "mapIds": [
+                "m52_55_00_00",
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_50",
+                "m60_44_39_00",
+                "m60_44_39_30",
+                "m60_44_39_50",
+                "m60_45_37_40",
+                "m60_45_38_40"
+              ]
+            },
+            {
+              "npcId": 43831020,
+              "mapIds": [
+                "m52_55_00_00",
+                "m60_45_37_40",
+                "m60_45_38_40"
+              ]
+            },
+            {
+              "npcId": 43831030,
+              "mapIds": [
+                "m60_42_39_40"
+              ]
+            }
+          ]
+        },
+        {
+          "lotId": 24384000,
+          "placements": [
+            {
+              "npcId": 43840020,
+              "mapIds": [
+                "m52_55_00_00",
+                "m60_43_38_00",
+                "m60_43_38_50",
+                "m60_44_36_00",
+                "m60_44_36_20",
+                "m60_44_36_50",
+                "m60_44_39_00",
+                "m60_44_39_30",
+                "m60_44_39_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24460000,
+      "enemy": "火焰战车",
+      "outcomes": [
+        {
+          "weight": 950
+        },
+        {
+          "itemId": 32160000,
+          "name": "颜面盾",
+          "rarity": 2,
+          "weight": 50,
+          "luck": true,
+          "cursedPoolItemId": 32165000
+        }
+      ],
+      "mutationLotId": 20000010,
+      "sources": [
+        {
+          "lotId": 24460000,
+          "placements": [
+            {
+              "npcId": 44600020,
+              "mapIds": [
+                "m60_44_38_20",
+                "m60_44_39_20"
+              ]
+            },
+            {
+              "npcId": 44601010,
+              "mapIds": [
+                "m60_44_38_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27000000,
+      "enemy": "逆鹰士兵（矛盾）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16150000,
+          "name": "铁制矛",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31320000,
+          "name": "逆鹰纹熨斗形盾",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 27000000,
+          "placements": [
+            {
+              "npcId": 70000010,
+              "mapIds": [
+                "m53_70_00_00",
+                "m53_87_00_00"
+              ]
+            },
+            {
+              "npcId": 70000110,
+              "mapIds": [
+                "m60_42_36_50",
+                "m60_43_36_50",
+                "m60_43_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27000100,
+      "enemy": "逆鹰士兵（矛、火把）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 16150000,
+          "name": "铁制矛",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 24050000,
+          "name": "灵火火把",
+          "rarity": 2,
+          "weight": 15,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 27000100,
+          "placements": [
+            {
+              "npcId": 70001010,
+              "mapIds": [
+                "m53_70_00_00",
+                "m53_87_00_00"
+              ]
+            },
+            {
+              "npcId": 70001110,
+              "mapIds": [
+                "m60_42_36_50",
+                "m60_42_37_50",
+                "m60_43_36_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27000400,
+      "enemy": "逆鹰士兵（剑盾）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 2000000,
+          "name": "长剑",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        },
+        {
+          "itemId": 31320000,
+          "name": "逆鹰纹熨斗形盾",
+          "rarity": 0,
+          "weight": 15,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 27000400,
+          "placements": [
+            {
+              "npcId": 70004010,
+              "mapIds": [
+                "m53_70_00_00",
+                "m53_87_00_00"
+              ]
+            },
+            {
+              "npcId": 70004110,
+              "mapIds": [
+                "m60_42_36_50",
+                "m60_43_36_50"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27000500,
+      "enemy": "逆鹰士兵（火把）",
+      "outcomes": [
+        {
+          "weight": 970
+        },
+        {
+          "itemId": 24050000,
+          "name": "灵火火把",
+          "rarity": 2,
+          "weight": 30,
+          "luck": true
+        }
+      ],
+      "mutationLotId": 20000000,
+      "sources": [
+        {
+          "lotId": 27000500,
+          "placements": [
+            {
+              "npcId": 70005010,
+              "mapIds": [
+                "m53_70_00_00",
+                "m53_86_00_00",
+                "m53_87_00_00"
+              ]
+            },
+            {
+              "npcId": 70005110,
+              "mapIds": [
+                "m60_42_36_50",
+                "m60_42_37_50",
+                "m60_43_36_50",
+                "m60_43_37_50"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

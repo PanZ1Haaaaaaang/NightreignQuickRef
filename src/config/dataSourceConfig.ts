@@ -30,7 +30,7 @@ export const GUARD_BOOST_REFERENCE: DataSourceItem = {
 };
 
 export const EXTRA_POWER_MAP: DataSourceItem = {
-  title: 'ExtraPower 点位地图',
+  title: 'ExtraPower 点位地图 by：Smillick',
   url: 'https://extrapower.smillick.org/',
   icon: 'link',
 };

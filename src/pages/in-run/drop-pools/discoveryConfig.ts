@@ -84,3 +84,13 @@ export const adjustSegmentPercents = (segments: DropSegment[], discovery: number
   for (let i = 0; i < order.length && rest > 0; i += 1, rest -= 1) floors[order[i].index] += 1;
   return floors;
 };
+
+/** 原始权重缩放后，以同一抽的总权重（含空抽）归一化。 */
+export const discoveryRollProbabilities = (
+  outcomes: readonly { weight: number; luck?: boolean }[],
+  discovery: number,
+): number[] => {
+  const weights = outcomes.map(({ weight, luck }) => weight * (luck ? discovery / DISCOVERY_BASE : 1));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  return weights.map((weight) => (total > 0 ? weight / total : 0));
+};

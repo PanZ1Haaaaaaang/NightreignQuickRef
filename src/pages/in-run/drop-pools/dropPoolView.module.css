@@ -664,6 +664,23 @@ body[tomato-theme='dark'] .percentDown {
   margin-top: 16px;
 }
 
+.enemyDropTable :global(.ant-table) {
+  min-width: 0;
+}
+
+.enemyDropParam {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.enemyDropOutcome {
+  font-variant-numeric: tabular-nums;
+}
+
+.enemyDropOutcome :global(.ant-tag) {
+  margin-inline-end: 0;
+}
+
 .notesList {
   margin: 0 0 var(--spacing-sm);
   padding-inline-start: 1.25em;

@@ -9,7 +9,7 @@ import type { TerrainKey } from '@/config/terrainConfig';
 import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import { usePagination } from '@/hooks/usePagination';
 import type { ChestDropEntry, ChestDropOutcome, ChestDropPoolsData, ChestDropVariant, ChestKind } from '@/types';
-import { DISCOVERY_BASE } from './discoveryConfig';
+import { DISCOVERY_BASE, discoveryRollProbabilities } from './discoveryConfig';
 import styles from './dropPoolView.module.css';
 
 const { Text } = Typography;
@@ -82,14 +82,13 @@ interface ChestRollRow extends ChestDropOutcome {
 
 const chestRollRows = (id: number, discovery: number): ChestRollRow[] => {
   const outcomes = DATA.rolls[id];
-  const weights = outcomes.map(({ weight, luck }) => weight * (luck ? discovery / DISCOVERY_BASE : 1));
-  const total = weights.reduce((sum, value) => sum + value, 0);
-  const baseTotal = outcomes.reduce((sum, outcome) => sum + outcome.weight, 0);
+  const probabilities = discoveryRollProbabilities(outcomes, discovery);
+  const baseProbabilities = discoveryRollProbabilities(outcomes, DISCOVERY_BASE);
   return outcomes.map((outcome, key) => ({
     ...outcome,
     key,
-    probability: weights[key] / total,
-    baseProbability: outcome.weight / baseTotal,
+    probability: probabilities[key],
+    baseProbability: baseProbabilities[key],
   }));
 };
 

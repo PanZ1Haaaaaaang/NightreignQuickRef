@@ -6,6 +6,7 @@ import CustomPagination from '@/components/CustomPagination';
 import { usePagination } from '@/hooks/usePagination';
 import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import dropPoolsJson from '@/data/zh-CN/drop-pools.json';
+import enemyDropPoolsJson from '@/data/zh-CN/enemy-drop-pools.json';
 import invaderAffixJson from '@/data/zh-CN/invader-affixes.json';
 import type {
   DropGroup,
@@ -34,6 +35,7 @@ import PotentialPoolDrawer from './PotentialPoolDrawer';
 import TalismanPoolDrawer, { type TalismanPoolSelection } from './TalismanPoolDrawer';
 import DiscoveryDrawer from './DiscoveryDrawer';
 import ChestDropPools from './ChestDropPools';
+import EnemyDropPools from './EnemyDropPools';
 import styles from './dropPoolView.module.css';
 
 const { Link, Title, Text } = Typography;
@@ -73,6 +75,44 @@ const chestNotes = (
     <li>深度 3 起，隐藏夜王或地图信息缺失的对局中，部分宝箱可能改为掉落潜在能力球。点位见下方地图。</li>
   </ul>
 );
+
+const enemyNotes = (
+  <ul className={styles.notesList}>
+    <li>固定装备池里的装备和空抽属于同一次抽取。切换观察力可查看原始概率和换算结果。</li>
+    <li>普通与深夜的固定装备池使用相同的武器 ID 和品质。敌人名称下方是固定奖池 ID。</li>
+    <li>
+      直接掉装备的变异小怪必掉一件诅咒武器。变异奖池独立选取武器，「变异抽中诅咒池」是抽中通用红武池的概率。例如失乡骑士（剑盾）的固定掉落是蓝色大剑和白色戟，变异后仍可从通用池抽到其他红武。
+    </li>
+    <li>
+      通用红武池收录紫武的红色版本。「有红色版」表示可以从这个池抽到同名红武。比如奥陶琵斯的大剑，熔炉骑士的固定池使用紫武
+      ID，通用红武池使用该武器的红色版 ID。
+    </li>
+    <li>
+      诅咒版带两条正面词条和一条负面词条。武器带诅咒时可以保留蓝色或紫色品质。红武的品质介于紫武和金武之间，且必带诅咒。金武自带专属「庇佑」效果。
+    </li>
+  </ul>
+);
+
+const dropPoolNotes = {
+  'potential-drops': {
+    label: '潜在能力球说明',
+    notes: potentialNotes,
+    sourceNote: DATA.meta.sourceNote,
+    params: 'ItemLotParam_enemy、ItemLotParam_map、ItemTableParam',
+  },
+  'chest-drops': {
+    label: '宝箱掉落说明',
+    notes: chestNotes,
+    sourceNote: chestDropPoolsJson.meta.sourceNote,
+    params: 'ItemLotParam_map、ItemTableParam',
+  },
+  'enemy-drops': {
+    label: '敌人掉落说明',
+    notes: enemyNotes,
+    sourceNote: enemyDropPoolsJson.meta.sourceNote,
+    params: 'NpcParam、ItemLotParam_enemy、EquipParamWeapon、ItemTableParam、地图 MSB',
+  },
+};
 
 /** 深夜模式下据点的三种状态（变异 / 入侵可分别对应 +10 / +50 两套掉落） */
 type NightState = 'normal' | 'mutation' | 'invasion';
@@ -333,7 +373,7 @@ const DropCard: React.FC<{
 
 const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
   const activeTab = activeSubTab || 'potential-drops';
-  const isChestTab = activeTab === 'chest-drops';
+  const footnote = dropPoolNotes[activeTab as keyof typeof dropPoolNotes] ?? dropPoolNotes['potential-drops'];
   const [mode, setMode] = useState<'normal' | 'night'>('normal');
   const [nightState, setNightState] = useState<NightState>('normal');
   const [keyword, setKeyword] = useState('');
@@ -558,6 +598,18 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
               />
             ),
           },
+          {
+            key: 'enemy-drops',
+            label: '敌人掉落',
+            children: (
+              <EnemyDropPools
+                deepNight={mode === 'night'}
+                discovery={discovery}
+                terrain={terrain}
+                goldOnly={goldOnly}
+              />
+            ),
+          },
         ]}
       />
       <Flex vertical gap="small" className={styles.footnote}>
@@ -567,12 +619,12 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
           items={[
             {
               key: 'help',
-              label: isChestTab ? '宝箱掉落说明' : '潜在能力球说明',
+              label: footnote.label,
               children: (
                 <>
-                  {isChestTab ? chestNotes : potentialNotes}
+                  {footnote.notes}
                   <Text type="secondary" className={styles.sourceDetails}>
-                    {isChestTab ? chestDropPoolsJson.meta.sourceNote : DATA.meta.sourceNote}
+                    {footnote.sourceNote}
                   </Text>
                 </>
               ),
@@ -580,11 +632,8 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
           ]}
         />
         <Flex wrap gap="small" className={styles.sourceDetails}>
-          <Text type="secondary">
-            数据来源 · Smithbox 2.2.6（{isChestTab ? 'ItemLotParam_map' : 'ItemLotParam_enemy / ItemLotParam_map'}
-            、ItemTableParam）
-          </Text>
-          {!isChestTab && <Text type="secondary">黑夜君临掉落数据 · Supuritto</Text>}
+          <Text type="secondary">数据来源 · Smithbox 2.2.6（{footnote.params}）</Text>
+          {activeTab === 'potential-drops' && <Text type="secondary">黑夜君临掉落数据 · Supuritto</Text>}
           <Link href={EXTRA_POWER_MAP.url} target="_blank" rel="noreferrer">
             {EXTRA_POWER_MAP.title}
           </Link>

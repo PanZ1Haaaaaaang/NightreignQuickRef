@@ -795,6 +795,24 @@ export interface ChestDropOutcome {
   luck?: boolean;
 }
 
+export type EnemyDropOutcome = {
+  weight: number;
+  luck?: boolean;
+} & ({ itemId?: never } | { itemId: number; name: string; rarity: 0 | 1 | 2 | 3; cursedPoolItemId?: number });
+
+export interface EnemyDropPoolsData {
+  meta: { sourceNote: string; cursedPoolId: number };
+  maps: Record<string, { label: string; terrain?: TerrainKey }>;
+  mutationRolls: Record<number, { poolId: number; weight: number; luck?: boolean }[]>;
+  entries: {
+    id: number;
+    enemy: string;
+    outcomes: EnemyDropOutcome[];
+    mutationLotId: number;
+    sources: { lotId: number; placements: { npcId: number; mapIds: string[] }[] }[];
+  }[];
+}
+
 interface ChestDropSource {
   label: string;
   map: string;
