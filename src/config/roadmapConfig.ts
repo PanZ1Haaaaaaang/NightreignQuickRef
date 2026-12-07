@@ -7,7 +7,7 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
-  '宝箱与拾取首批点位、钥匙与锻造村出金概率',
+  '宝箱与拾取、敌人掉落以及特殊掉落',
   '防御强度机制与格挡耗精说明',
   '仇恨机制',
   '异常值说明',
@@ -28,11 +28,8 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
     items: ['补充仇恨机制更多细节'],
   },
   {
-    page: '掉落池',
-    items: [
-      '核对主城铁箱刷新规则与特殊地形白点出金概率',
-      '核对隐藏夜王、地图信息缺失对局中宝箱及拾取点的潜在能力球替换概率',
-    ],
+    page: '机制',
+    items: ['物品小图标'],
   },
   {
     page: '武器',
