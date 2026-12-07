@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Button, Collapse, Empty, Flex, Input, Segmented, Select, Switch, Tabs, Tag, Tooltip, Typography } from 'antd';
 import { EyeOutlined, InfoCircleOutlined, TableOutlined } from '@ant-design/icons';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
+import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import CustomPagination from '@/components/CustomPagination';
 import { usePagination } from '@/hooks/usePagination';
 import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
@@ -174,6 +175,7 @@ const hasGoldDrop = (options: DropOption[]) =>
  * 12 个基池的槽位可点击：打开「基池对照表」并高亮对应行；
  * buff 槽位可点击：打开「潜在能力池明细」，词条数据按需懒加载。
  * 第六项 luck：带「观察力」小标记，表示该槽位权重随观察力提升。
+ * 第七项 statusIconId：直接显示的具体效果的状态图标。
  */
 const SegmentChip: React.FC<{
   segment: DropSegment;
@@ -187,7 +189,7 @@ const SegmentChip: React.FC<{
   /** 词条池 ID（AttachEffectTableParam），显示在 tooltip 里便于核对 */
   affixPoolId?: string;
 }> = ({ segment, adjustedPercent, onPoolClick, onBuffClick, onTalismanPoolClick, affixes, affixPoolId }) => {
-  const [percent, kind, pool, note, detail, luck] = segment;
+  const [percent, kind, pool, note, detail, luck, statusIconId] = segment;
   let label = kindLabel(kind);
   let className = KIND_CLASS[kind] ?? '';
 
@@ -233,6 +235,7 @@ const SegmentChip: React.FC<{
       {adjustedPercent !== undefined && adjustedPercent !== percent ? (
         <span className={adjustedPercent > percent ? styles.percentUp : styles.percentDown}>→{adjustedPercent}%</span>
       ) : null}
+      {statusIconId !== undefined && <EntryStatusIcon iconId={statusIconId} size={16} />}
       <span>{label}</span>
       {affixes && affixes.length > 0 ? <InfoCircleOutlined className={styles.affixIcon} /> : null}
       {luck ? <EyeOutlined className={styles.luckIcon} /> : null}

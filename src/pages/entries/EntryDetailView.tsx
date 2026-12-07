@@ -12,6 +12,7 @@ import { SearchOutlined } from '@ant-design/icons';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
+import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { DEEP_NIGHT_IN_GAME_TYPE_ORDER } from '@/config/entryTypeConfig';
@@ -552,10 +553,20 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
         )}
       </span>
     );
-    if (tags.length === 0) return label;
+    const nameWithIcon =
+      record.statusIconId !== undefined ? (
+        <Space size={6}>
+          <EntryStatusIcon iconId={record.statusIconId} />
+          {label}
+        </Space>
+      ) : (
+        label
+      );
+
+    if (tags.length === 0) return nameWithIcon;
     return (
       <Space size={4} wrap>
-        {label}
+        {nameWithIcon}
         {tags.map((tag) => (
           <Tag key={tag} color="gold" style={{ marginInlineEnd: 0, fontSize: '11px', lineHeight: '18px' }}>
             {tag}

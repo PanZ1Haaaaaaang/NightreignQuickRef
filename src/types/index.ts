@@ -34,6 +34,8 @@ export interface EntryData {
   tags?: string[];
   /** 「局内-潜在能力」的潜在能力池：normal / purple / night1 / night1b / night2 */
   pools?: string[];
+  /** 词条图标，取自 AttachEffectParam.statusIconId。 */
+  statusIconId?: number;
   /** 护符词条的分类：属性抗性类 / 增伤类 / 杂项类 / 其他 */
   category?: string;
   /** 护符的额外掉落来源，如「魔法师塔」 */
@@ -371,14 +373,16 @@ export type DropKind =
  * - 第四项 note：元素变体（出血 / 冻伤 / 火焰…）、护符分类、特殊效果名等，部分 kind 会把它当标签
  * - 第五项 detail：悬停说明，如池内拆分比例或条目范围
  * - 第六项 luck：1 = 该槽位受「观察力」影响（解包 ItemLotParam_enemy 的 enableLuck），观察力越高权重越高
+ * - 第七项 statusIconId：特殊效果的 SpEffectParam.iconId
  */
 export type DropSegment = [
   percent: number,
   kind: string,
   pool?: string | null,
   note?: string,
-  detail?: string,
-  luck?: 1,
+  detail?: string | null,
+  luck?: 1 | null,
+  statusIconId?: number,
 ];
 
 export interface DropOption {

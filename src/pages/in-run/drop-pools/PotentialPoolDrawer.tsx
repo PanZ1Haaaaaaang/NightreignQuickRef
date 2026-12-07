@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Drawer, Empty, Space, Spin, Tag } from 'antd';
+import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import type { EntryData } from '@/types';
 import { POTENTIAL_POOL_TAGS } from '@/config/potentialPoolConfig';
@@ -125,7 +126,10 @@ const PotentialPoolDrawer: React.FC<PotentialPoolDrawerProps> = ({ open, onClose
           {list.map((entry) => (
             <div key={entry.entry_id} className={styles.buffItem}>
               <div className={styles.buffHead}>
-                <span className={styles.buffName}>{entry.entry_name}</span>
+                <Space size={6} className={styles.buffName}>
+                  {entry.statusIconId !== undefined && <EntryStatusIcon iconId={entry.statusIconId} />}
+                  <span>{entry.entry_name}</span>
+                </Space>
                 {entry.entry_type && <Tag className={styles.buffTag}>{entry.entry_type}</Tag>}
                 {entry.superposability && (
                   <Tag className={styles.buffTag} color={entry.superposability === '可叠加' ? 'green' : 'default'}>
