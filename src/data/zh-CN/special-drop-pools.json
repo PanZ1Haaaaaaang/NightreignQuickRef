@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "sourceNote": "石像按地图 MSB 的「彫像宝箱」关联 ItemLotParam_map。以槽位权重为准，常规石像的参数行名仍写着 50/50 和 85/15。断尾的地图敌人使用 NpcParam 77009010，对应 ItemLotParam_enemy 27700900 至 27700902。"
+  },
+  "statues": [
+    {
+      "region": "宁姆韦德",
+      "mapIds": ["m60_42_36_00", "m60_42_36_10", "m60_42_36_20", "m60_43_38_00", "m60_43_38_50", "m60_44_36_00", "m60_44_36_20", "m60_44_36_50", "m60_45_38_00", "m60_45_38_20", "m60_45_38_30", "m60_45_38_50", "m60_45_39_00", "m60_45_39_20", "m60_45_39_30", "m60_45_39_50"],
+      "rolls": [
+        {
+          "id": 1356000000,
+          "label": "装备（1 件）",
+          "outcomes": [
+            { "itemId": 2000002, "name": "蓝色通用装备池", "weight": 400, "color": "blue" },
+            { "itemId": 340000002, "name": "蓝色圣印记池", "weight": 600, "color": "blue" }
+          ]
+        },
+        {
+          "id": 1356000001,
+          "label": "锻造石（1 个）",
+          "outcomes": [
+            { "itemId": 10100, "name": "锻造石【１】", "weight": 800, "color": "blue" },
+            { "itemId": 10101, "name": "锻造石【２】", "weight": 200, "color": "purple" }
+          ]
+        }
+      ]
+    },
+    {
+      "region": "大空洞",
+      "mapIds": ["m60_42_37_40", "m60_43_36_40", "m60_43_37_40", "m60_43_38_40", "m60_44_37_40", "m60_44_38_40", "m60_45_36_40", "m60_45_38_40"],
+      "rolls": [
+        {
+          "id": 1356050000,
+          "label": "装备（1 件）",
+          "outcomes": [
+            { "itemId": 2000002, "name": "蓝色通用装备池", "weight": 320, "color": "blue" },
+            { "itemId": 340000002, "name": "蓝色圣印记池", "weight": 480, "color": "blue" },
+            { "itemId": 2000003, "name": "紫色通用装备池", "weight": 80, "color": "purple", "luck": true },
+            { "itemId": 340000003, "name": "紫色圣印记池", "weight": 120, "color": "purple", "luck": true }
+          ]
+        },
+        {
+          "id": 1356050001,
+          "label": "锻造石（1 个）",
+          "outcomes": [
+            { "itemId": 10100, "name": "锻造石【１】", "weight": 700, "color": "blue" },
+            { "itemId": 10101, "name": "锻造石【２】", "weight": 300, "color": "purple" }
+          ]
+        }
+      ]
+    }
+  ],
+  "dragonTail": {
+    "mapId": "m47_80_00_00",
+    "npcId": 77009010,
+    "rolls": [
+      {
+        "id": 27700900,
+        "label": "装备（1 件）",
+        "outcomes": [
+          { "itemId": 7910021, "name": "蓝色武器", "weight": 850, "color": "blue" },
+          { "itemId": 2000003, "name": "紫色武器", "weight": 150, "color": "purple", "luck": true }
+        ]
+      },
+      {
+        "id": 27700901,
+        "label": "第 1 件道具",
+        "outcomes": [{ "itemId": 1000200, "name": "随机道具", "weight": 1000 }]
+      },
+      {
+        "id": 27700902,
+        "label": "第 2 件道具",
+        "outcomes": [
+          { "itemId": 1000200, "name": "随机道具", "weight": 500, "luck": true },
+          { "itemId": 0, "name": "空抽", "weight": 500 }
+        ]
+      }
+    ],
+    "consumables": [
+      { "itemId": 300, "name": "火焰壶", "weight": 125 },
+      { "itemId": 820, "name": "煮熟螃蟹", "weight": 50 },
+      { "itemId": 830, "name": "煮熟虾子", "weight": 150 },
+      { "itemId": 1100, "name": "腌制龟颈肉", "weight": 30 },
+      { "itemId": 1210, "name": "勇者肉块", "weight": 120 },
+      { "itemId": 1290, "name": "星光碎片", "weight": 30 },
+      { "itemId": 1400, "name": "火油脂", "weight": 150 },
+      { "itemId": 1410, "name": "雷油脂", "weight": 120 },
+      { "itemId": 1690, "name": "坚盾油脂", "weight": 60 },
+      { "itemId": 3310, "name": "温热石", "weight": 120 },
+      { "itemId": 10100, "name": "锻造石【１】", "weight": 40 }
+    ]
+  }
+}

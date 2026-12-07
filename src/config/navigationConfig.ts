@@ -275,6 +275,7 @@ export const NAV_PAGES: NavPage[] = [
       { key: '掉球总览', label: '🎁 潜在能力球', anchorId: 'drop-pool-top', tabKey: 'potential-drops' },
       { key: '宝箱与拾取', label: '宝箱与拾取', anchorId: 'drop-pool-chests', tabKey: 'chest-drops' },
       { key: '敌人掉落', label: '敌人掉落', anchorId: 'drop-pool-enemies', tabKey: 'enemy-drops' },
+      { key: '特殊掉落', label: '特殊掉落', anchorId: 'drop-pool-special', tabKey: 'special-drops' },
     ],
   },
   {

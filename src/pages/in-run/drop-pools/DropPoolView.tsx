@@ -8,6 +8,7 @@ import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import dropPoolsJson from '@/data/zh-CN/drop-pools.json';
 import enemyDropPoolsJson from '@/data/zh-CN/enemy-drop-pools.json';
 import invaderAffixJson from '@/data/zh-CN/invader-affixes.json';
+import specialDropPoolsJson from '@/data/zh-CN/special-drop-pools.json';
 import type {
   DropGroup,
   DropOption,
@@ -36,6 +37,7 @@ import TalismanPoolDrawer, { type TalismanPoolSelection } from './TalismanPoolDr
 import DiscoveryDrawer from './DiscoveryDrawer';
 import ChestDropPools from './ChestDropPools';
 import EnemyDropPools from './EnemyDropPools';
+import SpecialDropPools from './SpecialDropPools';
 import styles from './dropPoolView.module.css';
 
 const { Link, Title, Text } = Typography;
@@ -93,6 +95,16 @@ const enemyNotes = (
   </ul>
 );
 
+const specialNotes = (
+  <ul className={styles.notesList}>
+    <li>每组并排的百分比是同一次抽取的槽位概率。石像的通用装备池也含圣印记。</li>
+    <li>
+      <EyeOutlined aria-hidden /> 表示该槽位的权重受观察力影响。箭头后是按当前观察力重新计算的概率。
+    </li>
+    <li>断尾的两次道具抽取使用同一个池。观察力影响第二次抽取是否出货，池内道具的相对权重固定。</li>
+  </ul>
+);
+
 const dropPoolNotes = {
   'potential-drops': {
     label: '潜在能力球说明',
@@ -111,6 +123,12 @@ const dropPoolNotes = {
     notes: enemyNotes,
     sourceNote: enemyDropPoolsJson.meta.sourceNote,
     params: 'NpcParam、ItemLotParam_enemy、EquipParamWeapon、ItemTableParam、地图 MSB',
+  },
+  'special-drops': {
+    label: '特殊掉落说明',
+    notes: specialNotes,
+    sourceNote: specialDropPoolsJson.meta.sourceNote,
+    params: 'ItemLotParam_map、ItemLotParam_enemy、ItemTableParam、NpcParam、地图 MSB',
   },
 };
 
@@ -374,6 +392,7 @@ const DropCard: React.FC<{
 const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
   const activeTab = activeSubTab || 'potential-drops';
   const footnote = dropPoolNotes[activeTab as keyof typeof dropPoolNotes] ?? dropPoolNotes['potential-drops'];
+  const isSpecialTab = activeTab === 'special-drops';
   const [mode, setMode] = useState<'normal' | 'night'>('normal');
   const [nightState, setNightState] = useState<NightState>('normal');
   const [keyword, setKeyword] = useState('');
@@ -460,30 +479,40 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
 
   const sharedFilters = (
     <Flex wrap align="center" gap="middle" role="group" aria-label="掉落池筛选" className={styles.filterBar}>
-      <Segmented<'normal' | 'night'>
-        aria-label="游戏模式"
-        value={mode}
-        onChange={(value) => {
-          setMode(value);
-          setNightState('normal');
-        }}
-        options={[
-          { label: '普通', value: 'normal' },
-          { label: '深夜', value: 'night' },
-        ]}
-      />
-      <Select<TerrainKey | 'all'>
-        aria-label="按特殊地形筛选"
-        value={terrain ?? 'all'}
-        allowClear={terrain !== null}
-        onChange={(value) => setTerrain(value === 'all' ? null : (value ?? null))}
-        options={TERRAIN_FILTER_OPTIONS}
-        style={{ width: 124 }}
-      />
-      <Flex align="center" gap="small">
-        <Switch id="drop-pool-gold-only" aria-label="只看出金" size="small" checked={goldOnly} onChange={setGoldOnly} />
-        <label htmlFor="drop-pool-gold-only">只看出金</label>
-      </Flex>
+      {!isSpecialTab && (
+        <>
+          <Segmented<'normal' | 'night'>
+            aria-label="游戏模式"
+            value={mode}
+            onChange={(value) => {
+              setMode(value);
+              setNightState('normal');
+            }}
+            options={[
+              { label: '普通', value: 'normal' },
+              { label: '深夜', value: 'night' },
+            ]}
+          />
+          <Select<TerrainKey | 'all'>
+            aria-label="按特殊地形筛选"
+            value={terrain ?? 'all'}
+            allowClear={terrain !== null}
+            onChange={(value) => setTerrain(value === 'all' ? null : (value ?? null))}
+            options={TERRAIN_FILTER_OPTIONS}
+            style={{ width: 124 }}
+          />
+          <Flex align="center" gap="small">
+            <Switch
+              id="drop-pool-gold-only"
+              aria-label="只看出金"
+              size="small"
+              checked={goldOnly}
+              onChange={setGoldOnly}
+            />
+            <label htmlFor="drop-pool-gold-only">只看出金</label>
+          </Flex>
+        </>
+      )}
       <Button icon={<EyeOutlined />} onClick={() => setDiscoveryOpen(true)}>
         观察力 {discovery}
       </Button>
@@ -610,6 +639,7 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
               />
             ),
           },
+          { key: 'special-drops', label: '特殊掉落', children: <SpecialDropPools discovery={discovery} /> },
         ]}
       />
       <Flex vertical gap="small" className={styles.footnote}>
@@ -634,9 +664,11 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
         <Flex wrap gap="small" className={styles.sourceDetails}>
           <Text type="secondary">数据来源 · Smithbox 2.2.6（{footnote.params}）</Text>
           {activeTab === 'potential-drops' && <Text type="secondary">黑夜君临掉落数据 · Supuritto</Text>}
-          <Link href={EXTRA_POWER_MAP.url} target="_blank" rel="noreferrer">
-            {EXTRA_POWER_MAP.title}
-          </Link>
+          {!isSpecialTab && (
+            <Link href={EXTRA_POWER_MAP.url} target="_blank" rel="noreferrer">
+              {EXTRA_POWER_MAP.title}
+            </Link>
+          )}
         </Flex>
       </Flex>
       <DiscoveryDrawer

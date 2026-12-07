@@ -668,6 +668,15 @@ body[tomato-theme='dark'] .percentDown {
   min-width: 0;
 }
 
+.specialDropCard {
+  height: 100%;
+}
+
+.specialDropTag {
+  margin-inline-end: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .enemyDropParam {
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;

@@ -813,6 +813,18 @@ export interface EnemyDropPoolsData {
   }[];
 }
 
+export interface SpecialDropRoll {
+  id: number;
+  label: string;
+  outcomes: {
+    itemId: number;
+    name: string;
+    weight: number;
+    color?: string;
+    luck?: boolean;
+  }[];
+}
+
 interface ChestDropSource {
   label: string;
   map: string;
