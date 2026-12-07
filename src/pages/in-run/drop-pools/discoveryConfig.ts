@@ -14,7 +14,7 @@ export const FORTRESS_MAX_STACK = 10;
  * - 7050303 遗物「白银鸟爪效果共享给附近队友」+20，最多 2 层
  * - 8510000/1/2 武器固有「提升观察力」+20/+30/+40，最多 6 把
  * - 311000 护符 银色粪金龟 +40（与贪欲者的烙印按相加处理）
- * - 370000 护符 贪欲者的烙印 +40
+ * - 370000 护符 贪欲者的烙印 +60
  * - 702000/702001 铁之眼被动 +30，最多 3 人
  * - 6060400 遗物「每次打倒小型要塞的强敌」+16/层
  */
@@ -61,7 +61,7 @@ export const calcDiscovery = (setup: DiscoverySetup): number =>
   setup.weapon30 * 30 +
   setup.weapon40 * 40 +
   (setup.silverScarab ? 40 : 0) +
-  (setup.greedEmblem ? 40 : 0) +
+  (setup.greedEmblem ? 60 : 0) +
   setup.ironeye * 30 +
   setup.fortress * 16;
 

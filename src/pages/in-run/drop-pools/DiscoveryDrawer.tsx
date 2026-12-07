@@ -191,7 +191,7 @@ const DiscoveryDrawer: React.FC<DiscoveryDrawerProps> = ({ open, onClose, setup,
             <span className={styles.discLabel}>
               <TalismanName name="贪欲者的烙印" label="护符 贪欲者的烙印" />
             </span>
-            <span className={styles.discNote}>+40 · 与银色粪金龟是否叠加未实测，模拟按相加算</span>
+            <span className={styles.discNote}>+60 · 与银色粪金龟是否叠加未实测，模拟按相加算</span>
           </div>
           <Switch checked={setup.greedEmblem} onChange={(checked) => update({ greedEmblem: checked })} />
         </div>
