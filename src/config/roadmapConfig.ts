@@ -9,7 +9,7 @@ export interface RoadmapTodoGroup {
 export const LATEST_UPDATES: string[] = [
   '宝箱与拾取、敌人掉落以及特殊掉落',
   '防御强度机制与格挡耗精说明',
-  '仇恨机制',
+  '仇恨机制与转火规则',
   '异常值说明',
   '武器补正适配度',
 ];
@@ -22,10 +22,6 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
   {
     page: '机制',
     items: ['大盾数值待核对、双手举盾是否降低耗精'],
-  },
-  {
-    page: '游戏机制',
-    items: ['补充仇恨机制更多细节'],
   },
   {
     page: '机制',

@@ -552,8 +552,14 @@ export interface InstantDeathData {
 
 // ===== 仇恨机制（src/data/zh-CN/aggro.json、spell-aggro.json） =====
 
-/** [名称, 冲击力, 基础仇恨值, 次数, 总仇恨] */
-export type AggroRow = [string, number | null, number | null, number | null, number | null];
+export type AggroRow = [
+  name: string,
+  impulse: number | null,
+  base: number | null,
+  hits: number | null,
+  total: number | null,
+  icon?: { character: NightfarerName; kind: AbilityKind },
+];
 
 export interface AggroData {
   meta: {
@@ -562,9 +568,14 @@ export interface AggroData {
     articleUrl: string;
     videoUrl: string;
     unpackerUrl: string;
-    unpackerNote: string;
   };
   intro: string[];
+  details: {
+    title: string;
+    time: number;
+    table?: { headers: [string, string]; rows: [string, string][] };
+    notes: string[];
+  }[];
   /** [冲击力, 仇恨值, 效果, 示例] */
   impulseTable: (number | string)[][];
   weaponTable: [string, number][];

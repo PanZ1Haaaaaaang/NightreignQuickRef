@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Button, Drawer } from 'antd';
+import { Button, Collapse, Drawer, Table } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { TableOutlined } from '@ant-design/icons';
+import AbilityIcon from '@/components/common/AbilityIcon';
 import FilterBar from '@/components/common/FilterBar';
 import aggroJson from '@/data/zh-CN/aggro.json';
 import spellJson from '@/data/zh-CN/spell-aggro.json';
@@ -21,19 +22,23 @@ interface AggroRecord {
   base: number | null;
   hits: number | null;
   total: number | null;
+  icon: AggroRow[5];
 }
 
 const toRecords = (rows: AggroRow[], prefix: string): AggroRecord[] =>
-  rows.map((row, i) => ({
+  rows.map(([name, impulse, base, hits, total, icon], i) => ({
     key: `${prefix}-${i}`,
-    name: row[0],
-    impulse: row[1],
-    base: row[2],
-    hits: row[3],
-    total: row[4],
+    name,
+    impulse,
+    base,
+    hits,
+    total,
+    icon,
   }));
 
 const fmt = (v: number | null | undefined) => (v === null || v === undefined ? '—' : v.toLocaleString());
+
+const videoTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 const renderImpulse = (level?: number | null) =>
   level === null || level === undefined ? fmt(level) : <ImpulseBadge level={level} />;
@@ -46,7 +51,20 @@ const compareNum = (a: number | null, b: number | null) => {
 };
 
 const aggroColumns: TableColumnsType<AggroRecord> = [
-  { title: '名称', dataIndex: 'name', key: 'name' },
+  {
+    title: '名称',
+    dataIndex: 'name',
+    key: 'name',
+    render: (name: string, { icon }) =>
+      icon ? (
+        <span className={styles.actionName}>
+          <AbilityIcon {...icon} loading="lazy" />
+          <span>{name}</span>
+        </span>
+      ) : (
+        name
+      ),
+  },
   {
     title: '冲击力',
     dataIndex: 'impulse',
@@ -189,6 +207,40 @@ const AggroView: React.FC = () => {
         </p>
       ))}
 
+      <Collapse
+        className={styles.mechanics}
+        size="small"
+        items={DATA.details.map(({ title, time, table, notes }) => ({
+          key: title,
+          label: title,
+          children: (
+            <>
+              {table && (
+                <Table<[string, string]>
+                  size="small"
+                  bordered
+                  pagination={false}
+                  rowKey={([label]) => label}
+                  dataSource={table.rows}
+                  columns={[
+                    { title: table.headers[0], key: 'label', dataIndex: [0], rowScope: 'row' },
+                    { title: table.headers[1], key: 'value', dataIndex: [1] },
+                  ]}
+                />
+              )}
+              <ul className={styles.mechanicsNotes}>
+                {notes.map((note) => (
+                  <li key={note}>{renderImpulseText(note)}</li>
+                ))}
+              </ul>
+              <a href={`${DATA.meta.videoUrl}?t=${time}`} target="_blank" rel="noreferrer">
+                查看视频 {videoTime(time)}
+              </a>
+            </>
+          ),
+        }))}
+      />
+
       <div className={styles.tableArea}>
         <FilterBar
           options={CATEGORY_OPTIONS}
@@ -276,19 +328,19 @@ const AggroView: React.FC = () => {
       </Drawer>
 
       <div className={styles.source}>
-        资料整理：{DATA.meta.author}
-        <a href={DATA.meta.articleUrl} target="_blank" rel="noreferrer">
-          《{DATA.meta.title}》
-        </a>
-        ；机制详解见
+        <span>资料来源</span>
         <a href={DATA.meta.videoUrl} target="_blank" rel="noreferrer">
-          bilibili 视频
+          {DATA.meta.author} · 仇恨机制详解
         </a>
-        ；动作参数来自
+        <a href={`${DATA.meta.videoUrl}?p=2`} target="_blank" rel="noreferrer">
+          学者实战（P2）
+        </a>
+        <a href={DATA.meta.articleUrl} target="_blank" rel="noreferrer">
+          {DATA.meta.title}
+        </a>
         <a href={DATA.meta.unpackerUrl} target="_blank" rel="noreferrer">
-          原解包者
+          SiD-sbb · 仇恨机制拆解
         </a>
-        （{DATA.meta.unpackerNote}）。
       </div>
     </div>
   );
