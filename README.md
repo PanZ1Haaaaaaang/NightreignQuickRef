@@ -82,6 +82,13 @@
 - [黑夜君临 执行者弹刀、开刃机制详解](https://www.bilibili.com/opus/1134615426311913481)
 - [黑夜君临 动作仇恨值一览](https://www.bilibili.com/opus/1216365314145517591)
 
+#### 摸金点位视频
+
+- [\[ERN\]哪里有金？刷金全点位火山篇](https://bili2233.cn/ct2f3mj)
+- [\[ERN\]上限29金！隐城摸金全点位攻略](https://bili2233.cn/RmXBddo)
+- [\[ERN\]完结篇！雪山森林摸金全点位](https://bili2233.cn/ViplKuk)
+- [【黑环大学习】大空洞全摸金点](https://bili2233.cn/nhZNUZo)
+
 #### 其他资源
 - [黑夜君临官方网站（新闻 / 维护公告）](https://nightreign.eldenring.jp/news.html)
 - [每日缩圈时间（mobalytics）](https://mobalytics.gg/elden-ring-nightreign/guides/day-length)

@@ -46,6 +46,10 @@
   --chest-accent: #269b8d;
 }
 
+.chestCard[data-chest-kind='pickup'] {
+  --chest-accent: #8b72d0;
+}
+
 .chestCard:hover,
 .chestCard:focus-visible {
   border-color: var(--chest-accent);
@@ -74,12 +78,17 @@
   background: var(--chest-tint);
 }
 
-.chestCardIcon::before {
+.chestCard:not([data-chest-kind='pickup']) .chestCardIcon::before {
   width: 20px;
   height: 20px;
   background: color-mix(in srgb, var(--chest-accent) 78%, var(--theme-text-primary));
   content: '';
   mask: url('../../../assets/icons/treasure-chest.svg') center / contain no-repeat;
+}
+
+.chestCard[data-chest-kind='pickup'] .chestCardIcon {
+  color: color-mix(in srgb, var(--chest-accent) 78%, var(--theme-text-primary));
+  font-size: 20px;
 }
 
 .chestCardName,

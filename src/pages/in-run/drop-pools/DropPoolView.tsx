@@ -18,7 +18,7 @@ import type {
   InvaderWeaponAffixData,
 } from '@/types';
 import { POTENTIAL_POOL_LABEL } from '@/config/potentialPoolConfig';
-import { EXTRA_POWER_MAP } from '@/config/dataSourceConfig';
+import { CHEST_PICKUP_VIDEO_REFERENCES, EXTRA_POWER_MAP } from '@/config/dataSourceConfig';
 import { TALISMAN_DROP_POOLS } from '@/config/talismanCategoryConfig';
 import type { PageTabProps } from '@/config/navigationConfig';
 import type { TerrainKey } from '@/config/terrainConfig';
@@ -72,9 +72,10 @@ const potentialNotes = (
 
 const chestNotes = (
   <ul className={styles.notesList}>
-    <li>卡片显示按当前观察力计算的单箱掉落概率，结果为开一只宝箱至少获得一次该物品的概率。</li>
+    <li>卡片显示按当前观察力计算的概率，表示开启一个宝箱或拾取一个白点时，至少获得一次该物品的机会。</li>
+    <li>尸体白点仅收录核对过的钥匙和金色武器点位。具体位置可参照下方的视频。</li>
     <li>深夜的红色武器概率包含诅咒盾牌。详情按所选模式列出每一抽及对应的奖池 ID。</li>
-    <li>深度 3 起，隐藏夜王或地图信息缺失的对局中，部分宝箱可能改为掉落潜在能力球。点位见下方地图。</li>
+    <li>深度 3 起，隐藏夜王或地图信息缺失的对局中，部分宝箱和白点可能改为掉落潜在能力球。点位见下方地图。</li>
   </ul>
 );
 
@@ -113,10 +114,10 @@ const dropPoolNotes = {
     params: 'ItemLotParam_enemy、ItemLotParam_map、ItemTableParam',
   },
   'chest-drops': {
-    label: '宝箱掉落说明',
+    label: '宝箱与拾取说明',
     notes: chestNotes,
     sourceNote: chestDropPoolsJson.meta.sourceNote,
-    params: 'ItemLotParam_map、ItemTableParam',
+    params: 'ItemLotParam_map、ItemTableParam、地图 MSB',
   },
   'enemy-drops': {
     label: '敌人掉落说明',
@@ -670,6 +671,16 @@ const DropPoolView = ({ activeSubTab, onSubTabChange }: PageTabProps) => {
             </Link>
           )}
         </Flex>
+        {activeTab === 'chest-drops' && (
+          <Flex wrap gap="small" className={styles.sourceDetails}>
+            <Text type="secondary">摸金点位视频</Text>
+            {CHEST_PICKUP_VIDEO_REFERENCES.map(({ shortTitle, url }) => (
+              <Link key={url} href={url} target="_blank" rel="noreferrer">
+                {shortTitle}
+              </Link>
+            ))}
+          </Flex>
+        )}
       </Flex>
       <DiscoveryDrawer
         open={discoveryOpen}

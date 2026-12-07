@@ -35,6 +35,33 @@ export const EXTRA_POWER_MAP: DataSourceItem = {
   icon: 'link',
 };
 
+export const CHEST_PICKUP_VIDEO_REFERENCES: (DataSourceItem & { shortTitle: string })[] = [
+  {
+    title: '[ERN]哪里有金？刷金全点位火山篇',
+    shortTitle: '火山',
+    url: 'https://bili2233.cn/ct2f3mj',
+    icon: 'bilibili',
+  },
+  {
+    title: '[ERN]上限29金！隐城摸金全点位攻略',
+    shortTitle: '隐城',
+    url: 'https://bili2233.cn/RmXBddo',
+    icon: 'bilibili',
+  },
+  {
+    title: '[ERN]完结篇！雪山森林摸金全点位',
+    shortTitle: '山顶与腐败森林',
+    url: 'https://bili2233.cn/ViplKuk',
+    icon: 'bilibili',
+  },
+  {
+    title: '【黑环大学习】大空洞全摸金点',
+    shortTitle: '大空洞',
+    url: 'https://bili2233.cn/nhZNUZo',
+    icon: 'bilibili',
+  },
+];
+
 /**
  * 数据来源链接配置
  * 按分组组织，支持自动添加分隔线
@@ -185,6 +212,11 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         icon: 'bilibili',
       },
     ],
+  },
+  {
+    name: '摸金点位视频',
+    showDivider: true,
+    items: CHEST_PICKUP_VIDEO_REFERENCES,
   },
   {
     name: '其他资源',

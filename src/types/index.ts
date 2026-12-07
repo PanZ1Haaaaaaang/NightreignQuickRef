@@ -784,7 +784,7 @@ export interface DropPoolsData {
   groups: DropGroup[];
 }
 
-export type ChestKind = 'iron' | 'wood' | 'wagon';
+export type ChestKind = 'iron' | 'wood' | 'wagon' | 'pickup';
 
 export interface ChestDropOutcome {
   itemId: number;

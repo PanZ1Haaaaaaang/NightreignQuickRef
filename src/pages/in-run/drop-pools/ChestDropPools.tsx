@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Drawer, Empty, Select, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { EyeOutlined, RightOutlined } from '@ant-design/icons';
+import { EyeOutlined, RightOutlined, StarOutlined } from '@ant-design/icons';
 import CustomPagination from '@/components/CustomPagination';
 import FilterBar from '@/components/common/FilterBar';
 import { DEFAULT_TABLE_PAGE_SIZE, MIN_PAGINATED_ROWS } from '@/config/tablePagination';
@@ -14,7 +14,12 @@ import styles from './dropPoolView.module.css';
 
 const { Text } = Typography;
 const DATA = chestDropPoolsJson as ChestDropPoolsData;
-const CATEGORY_LABELS: Record<ChestKind, string> = { iron: '铁制宝箱', wood: '木制宝箱', wagon: '马车宝箱' };
+const CATEGORY_LABELS: Record<ChestKind, string> = {
+  iron: '铁制宝箱',
+  wood: '木制宝箱',
+  wagon: '马车宝箱',
+  pickup: '尸体白点',
+};
 const CATEGORIES = [
   { label: '全部', value: 'all' },
   ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label })),
@@ -229,14 +234,14 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
         options={CATEGORIES}
         value={category}
         onChange={setCategory}
-        categoryLabel="宝箱类型"
+        categoryLabel="宝箱与拾取类型"
         searchPlaceholder="搜索据点、强敌、物品或 ID"
         searchValue={keyword}
         onSearchChange={setKeyword}
-        meta={`共 ${entries.length} 条宝箱记录`}
+        meta={`共 ${entries.length} 条记录`}
       />
       {visibleEntries.length > 0 ? (
-        <ul className={styles.chestGrid} aria-label="宝箱列表">
+        <ul className={styles.chestGrid} aria-label="宝箱与拾取列表">
           {visibleEntries.map(({ entry, summary }) => (
             <li key={entry.id}>
               <button
@@ -247,7 +252,9 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
                 onClick={() => openChest(entry)}
               >
                 <span className={styles.chestCardHead}>
-                  <span className={styles.chestCardIcon} aria-hidden />
+                  <span className={styles.chestCardIcon} aria-hidden>
+                    {entry.kind === 'pickup' && <StarOutlined />}
+                  </span>
                   <span>
                     <span className={styles.chestCardName}>{entry.name}</span>
                     {entry.count !== undefined && <span className={styles.chestCardCount}>每处{entry.count}个</span>}
@@ -260,11 +267,11 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
           ))}
         </ul>
       ) : (
-        <Empty description="没有匹配的宝箱" />
+        <Empty description="没有匹配的宝箱或拾取点" />
       )}
       {showPagination && (
         <CustomPagination
-          ariaLabel="宝箱分页"
+          ariaLabel="宝箱与拾取分页"
           currentPage={currentPage}
           pageSize={pageSize}
           totalItems={entries.length}
@@ -278,7 +285,7 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
         open={!!selected}
         onClose={() => setSelected(undefined)}
         size="min(580px, 100vw)"
-        closable={{ placement: 'end', 'aria-label': '关闭宝箱详情' }}
+        closable={{ placement: 'end', 'aria-label': '关闭掉落详情' }}
       >
         {selected && variant && (
           <>
@@ -286,7 +293,7 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
               <Select
                 className={styles.chestVariant}
                 styles={{ content: { whiteSpace: 'normal' } }}
-                aria-label="据点与强敌"
+                aria-label={selected.kind === 'pickup' ? '白点奖池' : '据点与强敌'}
                 value={variantIndex}
                 onChange={setVariantIndex}
                 options={selected.variants.map(({ label }, value) => ({ label, value }))}
@@ -302,7 +309,7 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
             </p>
             {baseKeyProbability > 0 && (
               <p className={styles.chestKey}>
-                单箱至少获得 1 把{KEY_NAME}{' '}
+                {selected.kind === 'pickup' ? '单个白点' : '单箱'}至少获得 1 把{KEY_NAME}{' '}
                 <strong>
                   {percent(baseKeyProbability)}
                   {percent(baseKeyProbability) !== percent(simulatedKeyProbability) &&
