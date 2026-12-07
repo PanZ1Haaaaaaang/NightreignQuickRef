@@ -664,14 +664,6 @@ body[tomato-theme='dark'] .percentDown {
   margin-top: 16px;
 }
 
-.enemyDropTable :global(.ant-table) {
-  min-width: 0;
-}
-
-.enemyDropTable :global(.ant-table-tbody) > .dedicatedEnemyRow > td {
-  vertical-align: top;
-}
-
 .specialDropCard {
   height: 100%;
 }
@@ -681,17 +673,125 @@ body[tomato-theme='dark'] .percentDown {
   font-variant-numeric: tabular-nums;
 }
 
-.enemyDropParam {
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
+.enemyDropCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-color: var(--theme-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.enemyDropCard :global(.ant-card-body) {
+  display: flex;
+  flex: 1;
+}
+
+.enemyCardTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.enemyDropBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.enemyLocation {
+  color: var(--theme-text-secondary);
+  font-size: 13px;
+}
+
+.enemyLocation :global(.anticon) {
+  margin-block-start: 0.2em;
+}
+
+.enemyRoll {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--theme-bg-secondary);
+}
+
+.enemyRollBar {
+  display: flex;
+  overflow: hidden;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--theme-border);
+}
+
+.enemyRollBar > span {
+  flex-basis: 0;
+  min-width: 0;
+  background: var(--enemy-segment, var(--theme-border));
+  box-shadow: inset -1px 0 color-mix(in srgb, var(--theme-bg-primary) 40%, transparent);
+}
+
+.enemyRollBar > [data-rarity='0'] {
+  --enemy-segment: #8994a7;
+}
+
+.enemyRollBar > [data-rarity='1'] {
+  --enemy-segment: #4b9de5;
+}
+
+.enemyRollBar > [data-rarity='2'] {
+  --enemy-segment: #a37ce2;
+}
+
+.enemyRollBar > [data-rarity='3'] {
+  --enemy-segment: #d7a136;
+}
+
+.enemyRollBar > [data-rarity='red'] {
+  --enemy-segment: #e66c7e;
+}
+
+.enemyDropOutcomes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .enemyDropOutcome {
-  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  overflow-wrap: anywhere;
 }
 
 .enemyDropOutcome :global(.ant-tag) {
   margin-inline-end: 0;
+}
+
+.enemyDropChance {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.enemyDropCardFooter {
+  display: grid;
+  gap: 6px;
+  margin-block-start: auto;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--theme-border);
+}
+
+.enemyMutationChance {
+  font-size: 13px;
+}
+
+.enemyDropParam {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .notesList {

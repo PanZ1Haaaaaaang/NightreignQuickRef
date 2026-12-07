@@ -812,7 +812,7 @@ export interface EnemyEquipmentRoll {
 export interface EnemyDropPoolsData {
   meta: { sourceNote: string; cursedPoolId: number };
   maps: Record<string, { label: string; terrain?: TerrainKey }>;
-  mutationRolls: Record<number, { poolId: number; weight: number; luck?: boolean }[]>;
+  mutationRolls: Partial<Record<number, { poolId: number; weight: number; luck?: boolean }[]>>;
   entries: ({
     id: number;
     enemy: string;
