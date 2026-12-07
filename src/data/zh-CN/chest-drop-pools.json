@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出，源表位于 docs/smithbox-export/。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。深夜激活事件旗标 7800，deepNightRollIds 按顺序用 lotActionButtonTypeA_NN 为 7800 的抽取替换 lotActionButtonTypeB_NN 为 7800 的抽取。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重，cursedWeight 为同池诅咒盾牌的权重。宁姆韦德遗迹按 LotResultSmallBaseAndSpot 的实际变体列出。遗迹 C（3420 / m34_20）的雷电变体 1 在地图资源及 ManualMapPattern 902109、905422 有记录，与遗迹 D 共用奖池。随机种子表中的遗迹 C 均为变体 0（蚯蚓脸）。"
+    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。深夜激活事件旗标 7800，deepNightRollIds 按顺序用 lotActionButtonTypeA_NN 为 7800 的抽取替换 lotActionButtonTypeB_NN 为 7800 的抽取。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重，cursedWeight 为同池诅咒盾牌的权重。宁姆韦德遗迹按 LotResultSmallBaseAndSpot 的实际变体列出。遗迹 C（3420 / m34_20）的雷电变体 1 在地图资源及 ManualMapPattern 902109、905422 有记录，与遗迹 D 共用奖池。随机种子表中的遗迹 C 均为变体 0（蚯蚓脸）。"
   },
   "entries": [
     {
@@ -965,7 +965,7 @@
     },
     {
       "id": "east-lake-tunnel-wood",
-      "name": "东湖矿洞木制宝箱",
+      "name": "右下山妖矿洞木制宝箱",
       "kind": "wood",
       "count": 3,
       "summary": [
@@ -976,7 +976,7 @@
       ],
       "variants": [
         {
-          "label": "宁姆韦德 · 东湖矿洞",
+          "label": "宁姆韦德 · 右下矿洞",
           "map": "m60_44_36_00",
           "rollIds": [
             1371000000,

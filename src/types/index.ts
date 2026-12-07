@@ -798,19 +798,30 @@ export interface ChestDropOutcome {
 export type EnemyDropOutcome = {
   weight: number;
   luck?: boolean;
-} & ({ itemId?: never } | { itemId: number; name: string; rarity: 0 | 1 | 2 | 3; cursedPoolItemId?: number });
+} & (
+  | { itemId?: never }
+  | { itemId: number; name: string; rarity: 0 | 1 | 2 | 3 | 'red'; pool?: boolean; cursedPoolItemId?: number }
+);
+
+export interface EnemyEquipmentRoll {
+  /** 连续奖池 ID。多个 ID 表示每个 ID 都按这组权重单独抽一次。 */
+  lotIds: number[];
+  outcomes: EnemyDropOutcome[];
+}
 
 export interface EnemyDropPoolsData {
   meta: { sourceNote: string; cursedPoolId: number };
   maps: Record<string, { label: string; terrain?: TerrainKey }>;
   mutationRolls: Record<number, { poolId: number; weight: number; luck?: boolean }[]>;
-  entries: {
+  entries: ({
     id: number;
     enemy: string;
-    outcomes: EnemyDropOutcome[];
-    mutationLotId: number;
+    aliases?: string[];
     sources: { lotId: number; placements: { npcId: number; mapIds: string[] }[] }[];
-  }[];
+  } & (
+    | { outcomes: EnemyDropOutcome[]; mutationLotId: number; rolls?: never; mutatedRolls?: never }
+    | { rolls: EnemyEquipmentRoll[]; mutatedRolls: EnemyEquipmentRoll[]; outcomes?: never; mutationLotId?: never }
+  ))[];
 }
 
 export interface SpecialDropRoll {

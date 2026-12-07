@@ -4,36 +4,100 @@ import type { TableColumnsType } from 'antd';
 import PagedTable from '@/components/common/PagedTable';
 import { TERRAIN_CONFIG, type TerrainKey } from '@/config/terrainConfig';
 import enemyDropPools from '@/data/zh-CN/enemy-drop-pools.json';
-import type { EnemyDropPoolsData } from '@/types';
+import type { EnemyDropPoolsData, EnemyEquipmentRoll } from '@/types';
 import { DISCOVERY_BASE, discoveryRollProbabilities } from './discoveryConfig';
 import styles from './dropPoolView.module.css';
 
 const { Text } = Typography;
 const DATA = enemyDropPools as EnemyDropPoolsData;
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 2 }).format;
-const RARITIES = [
-  { label: '白色' },
-  { label: '蓝色', color: 'blue' },
-  { label: '紫色', color: 'purple' },
-  { label: '金色', color: 'gold' },
-];
+const RARITIES = {
+  0: { label: '白色', color: undefined },
+  1: { label: '蓝色', color: 'blue' },
+  2: { label: '紫色', color: 'purple' },
+  3: { label: '金色', color: 'gold' },
+  red: { label: '红色', color: 'red' },
+};
+
+const renderChance = (base: number, current: number) =>
+  percent(base) === percent(current) ? (
+    <Text strong>{percent(base)}</Text>
+  ) : (
+    <>
+      <Text type="secondary">{percent(base)} → </Text>
+      <Text strong>{percent(current)}</Text>
+    </>
+  );
+
+const EquipmentRolls = ({
+  rolls,
+  discovery,
+  showCursedVersion,
+}: {
+  rolls: EnemyEquipmentRoll[];
+  discovery: number;
+  showCursedVersion?: boolean;
+}) => {
+  const drawCount = rolls.reduce((total, { lotIds }) => total + lotIds.length, 0);
+
+  return (
+    <Flex vertical gap="small">
+      {rolls.map(({ lotIds, outcomes }, index) => {
+        const firstDraw = rolls.slice(0, index).reduce((total, roll) => total + roll.lotIds.length, 1);
+        const lastDraw = firstDraw + lotIds.length - 1;
+        const drawLabel = firstDraw === lastDraw ? `第 ${firstDraw} 件` : `第 ${firstDraw}～${lastDraw} 件（各抽一次）`;
+        const base = discoveryRollProbabilities(outcomes, DISCOVERY_BASE);
+        const current = discoveryRollProbabilities(outcomes, discovery);
+        const emptyIndex = outcomes.findIndex(({ itemId }) => itemId === undefined);
+        return (
+          <Flex key={lotIds[0]} vertical gap={5}>
+            {drawCount > 1 && <Text type="secondary">{drawLabel}</Text>}
+            {outcomes.map((outcome, index) => {
+              if (outcome.itemId === undefined) return null;
+              const rarity = RARITIES[outcome.rarity];
+              return (
+                <Flex key={outcome.itemId} wrap align="center" gap="small" className={styles.enemyDropOutcome}>
+                  <Tag color={rarity.color}>{outcome.pool ? outcome.name : rarity.label}</Tag>
+                  {!outcome.pool && <Text>{outcome.name}</Text>}
+                  {renderChance(base[index], current[index])}
+                  {showCursedVersion && outcome.cursedPoolItemId && <Tag color="red">有红色版</Tag>}
+                </Flex>
+              );
+            })}
+            {emptyIndex !== -1 && (
+              <Text type="secondary" className={styles.enemyDropParam}>
+                空抽 {renderChance(base[emptyIndex], current[emptyIndex])}
+              </Text>
+            )}
+          </Flex>
+        );
+      })}
+    </Flex>
+  );
+};
 
 const entries = DATA.entries.map((entry) => {
   const placements = entry.sources.flatMap(({ placements }) => placements);
   const mapIds = [...new Set(placements.flatMap(({ mapIds }) => mapIds))];
   const locations = [...new Set(mapIds.map((id) => DATA.maps[id]))];
-  const lotIds = entry.sources.map(({ lotId }) => lotId);
+  const rolls = entry.rolls ?? [{ lotIds: [entry.id], outcomes: entry.outcomes }];
+  const allRolls = [...rolls, ...(entry.mutatedRolls ?? [])];
+  const lotIds = entry.rolls ? rolls.flatMap(({ lotIds }) => lotIds) : entry.sources.map(({ lotId }) => lotId);
   const searchText = [
     entry.enemy,
+    ...(entry.aliases ?? []),
     ...placements.map(({ npcId }) => npcId),
     ...lotIds,
     ...mapIds,
     ...locations.map(({ label }) => label),
-    ...entry.outcomes.flatMap((outcome) => (outcome.itemId === undefined ? [] : [outcome.name, outcome.itemId])),
+    ...allRolls.flatMap(({ lotIds, outcomes }) => [
+      ...lotIds,
+      ...outcomes.flatMap((outcome) => (outcome.itemId === undefined ? [] : [outcome.name, outcome.itemId])),
+    ]),
   ]
     .join(' ')
     .toLowerCase();
-  return { ...entry, locations, lotIds, searchText };
+  return { ...entry, rolls, locations, lotIds, searchText };
 });
 
 const mutatedMobRow = { id: 'mutated-mobs', enemy: '变异小怪（红皮）' } as const;
@@ -50,21 +114,15 @@ const EnemyDropPools = ({ deepNight, discovery, terrain, goldOnly }: EnemyDropPo
   const [keyword, setKeyword] = useState('');
   const search = keyword.trim().toLowerCase();
   const rows = entries.filter(
-    ({ outcomes, locations, searchText }) =>
+    ({ rolls, mutatedRolls, locations, searchText }) =>
       (!terrain || locations.some((location) => location.terrain === terrain)) &&
-      (!goldOnly || outcomes.some((outcome) => outcome.itemId !== undefined && outcome.rarity === 3)) &&
+      (!goldOnly ||
+        [...rolls, ...(deepNight ? (mutatedRolls ?? []) : [])].some(({ outcomes }) =>
+          outcomes.some((outcome) => outcome.itemId !== undefined && outcome.rarity === 3),
+        )) &&
       searchText.includes(search),
   );
   const tableRows = deepNight && !goldOnly ? [mutatedMobRow, ...rows] : rows;
-  const renderChance = (base: number, current: number) =>
-    percent(base) === percent(current) ? (
-      <Text strong>{percent(base)}</Text>
-    ) : (
-      <>
-        <Text type="secondary">{percent(base)} → </Text>
-        <Text strong>{percent(current)}</Text>
-      </>
-    );
 
   const columns: TableColumnsType<EnemyRow> = [
     {
@@ -81,7 +139,7 @@ const EnemyDropPools = ({ deepNight, discovery, terrain, goldOnly }: EnemyDropPo
           return (
             <Flex vertical gap={2}>
               <Text strong>{enemy}</Text>
-              <Text type="secondary">直接掉落武器的小怪</Text>
+              <Text type="secondary">使用通用奖池的小怪</Text>
             </Flex>
           );
         }
@@ -98,7 +156,7 @@ const EnemyDropPools = ({ deepNight, discovery, terrain, goldOnly }: EnemyDropPo
       },
     },
     {
-      title: deepNight ? '直接掉落（同抽）' : '固定装备池（同抽）',
+      title: '直接掉落',
       key: 'outcomes',
       render: (_, row) => {
         if (row.id === mutatedMobRow.id) {
@@ -109,27 +167,21 @@ const EnemyDropPools = ({ deepNight, discovery, terrain, goldOnly }: EnemyDropPo
             </Flex>
           );
         }
-        const { outcomes } = row;
-        const base = discoveryRollProbabilities(outcomes, DISCOVERY_BASE);
-        const current = discoveryRollProbabilities(outcomes, discovery);
-        const emptyIndex = outcomes.findIndex(({ itemId }) => itemId === undefined);
+        const { rolls, mutatedRolls } = row;
         return (
-          <Flex vertical gap={5}>
-            {outcomes.map((outcome, index) => {
-              if (outcome.itemId === undefined) return null;
-              const rarity = RARITIES[outcome.rarity];
-              return (
-                <Flex key={outcome.itemId} wrap align="center" gap="small" className={styles.enemyDropOutcome}>
-                  <Tag color={rarity.color}>{rarity.label}</Tag>
-                  <Text>{outcome.name}</Text>
-                  {renderChance(base[index], current[index])}
-                  {deepNight && outcome.cursedPoolItemId && <Tag color="red">有红色版</Tag>}
-                </Flex>
-              );
-            })}
-            <Text type="secondary" className={styles.enemyDropParam}>
-              空抽 {renderChance(base[emptyIndex], current[emptyIndex])}
-            </Text>
+          <Flex vertical gap="small">
+            {mutatedRolls && (
+              <Text strong>
+                {deepNight && '未变异 · '}必掉 {rolls.reduce((total, { lotIds }) => total + lotIds.length, 0)} 件
+              </Text>
+            )}
+            <EquipmentRolls rolls={rolls} discovery={discovery} showCursedVersion={deepNight} />
+            {deepNight && mutatedRolls && (
+              <>
+                <Text strong>变异时</Text>
+                <EquipmentRolls rolls={mutatedRolls} discovery={discovery} />
+              </>
+            )}
           </Flex>
         );
       },
@@ -143,6 +195,7 @@ const EnemyDropPools = ({ deepNight, discovery, terrain, goldOnly }: EnemyDropPo
       width: 138,
       render: (_, row) => {
         if (row.id === mutatedMobRow.id) return <Text type="secondary">按敌人奖池</Text>;
+        if (row.mutationLotId === undefined) return <Text type="secondary">使用专用掉落</Text>;
         const outcomes = DATA.mutationRolls[row.mutationLotId];
         const cursedIndex = outcomes.findIndex(({ poolId }) => poolId === DATA.meta.cursedPoolId);
         const base = discoveryRollProbabilities(outcomes, DISCOVERY_BASE);
@@ -172,6 +225,7 @@ const EnemyDropPools = ({ deepNight, discovery, terrain, goldOnly }: EnemyDropPo
         size="middle"
         className={styles.enemyDropTable}
         rowKey="id"
+        rowClassName={(row) => (row.id !== mutatedMobRow.id && row.mutatedRolls ? styles.dedicatedEnemyRow : '')}
         columns={columns}
         dataSource={tableRows}
         contextKey={JSON.stringify([deepNight, search, terrain, goldOnly])}

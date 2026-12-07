@@ -668,6 +668,10 @@ body[tomato-theme='dark'] .percentDown {
   min-width: 0;
 }
 
+.enemyDropTable :global(.ant-table-tbody) > .dedicatedEnemyRow > td {
+  vertical-align: top;
+}
+
 .specialDropCard {
   height: 100%;
 }

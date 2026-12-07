@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sourceNote": "以地图敌人配置的 NpcParam.itemLotId_enemy 为入口，只收录带空抽的固定装备池。地图和变体以 MSB 放置记录为准，同一据点模板可能对应多种对局布局。诅咒版通过 ItemTableParam 的红武池 2000008 逐级核对。",
+    "sourceNote": "固定掉落引用 NpcParam.itemLotId_enemy，变异奖池引用 chaosMatchingItemLotId。地图与敌人变体按 MSB 放置记录核对，同一据点模板可能对应多种对局布局。银色巨泪滴为 c3330，巨型腐肉对应 Putrid Flesh (Large) / c4171，巨型指虫为 c4241。",
     "cursedPoolId": 2000008
   },
   "maps": {
@@ -461,6 +461,252 @@
     ]
   },
   "entries": [
+    {
+      "id": 23330000,
+      "enemy": "银色巨泪滴（铁球）",
+      "aliases": [
+        "银色泪滴铁球",
+        "Silver Tear Ball"
+      ],
+      "rolls": [
+        {
+          "lotIds": [
+            23330000
+          ],
+          "outcomes": [
+            {
+              "itemId": 2080000,
+              "name": "诺克斯流体剑",
+              "rarity": 2,
+              "weight": 500
+            },
+            {
+              "itemId": 11120000,
+              "name": "诺克斯流体锤",
+              "rarity": 2,
+              "weight": 500
+            }
+          ]
+        }
+      ],
+      "mutatedRolls": [
+        {
+          "lotIds": [
+            23330010
+          ],
+          "outcomes": [
+            {
+              "itemId": 2085000,
+              "name": "诺克斯流体剑",
+              "rarity": "red",
+              "weight": 500
+            },
+            {
+              "itemId": 11125000,
+              "name": "诺克斯流体锤",
+              "rarity": "red",
+              "weight": 500
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "lotId": 23330000,
+          "placements": [
+            {
+              "npcId": 33300010,
+              "mapIds": [
+                "m52_46_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24171000,
+      "enemy": "巨型腐肉",
+      "aliases": [
+        "巨型活体腐骨",
+        "烂泥",
+        "Putrid Flesh"
+      ],
+      "rolls": [
+        {
+          "lotIds": [
+            24171000,
+            24171001
+          ],
+          "outcomes": [
+            {
+              "itemId": 7910021,
+              "name": "蓝武器池",
+              "pool": true,
+              "rarity": 1,
+              "weight": 900
+            },
+            {
+              "itemId": 2000003,
+              "name": "紫武器池",
+              "pool": true,
+              "rarity": 2,
+              "weight": 100,
+              "luck": true
+            }
+          ]
+        },
+        {
+          "lotIds": [
+            24171002
+          ],
+          "outcomes": [
+            {
+              "itemId": 2000001,
+              "name": "白武器池",
+              "pool": true,
+              "rarity": 0,
+              "weight": 700
+            },
+            {
+              "itemId": 7910021,
+              "name": "蓝武器池",
+              "pool": true,
+              "rarity": 1,
+              "weight": 200
+            },
+            {
+              "itemId": 2000003,
+              "name": "紫武器池",
+              "pool": true,
+              "rarity": 2,
+              "weight": 100,
+              "luck": true
+            }
+          ]
+        }
+      ],
+      "mutatedRolls": [
+        {
+          "lotIds": [
+            24171010,
+            24171011
+          ],
+          "outcomes": [
+            {
+              "itemId": 7910021,
+              "name": "蓝武器池",
+              "pool": true,
+              "rarity": 1,
+              "weight": 900
+            },
+            {
+              "itemId": 2000008,
+              "name": "红武器池",
+              "pool": true,
+              "rarity": "red",
+              "weight": 100,
+              "luck": true
+            }
+          ]
+        },
+        {
+          "lotIds": [
+            24171012
+          ],
+          "outcomes": [
+            {
+              "itemId": 2000001,
+              "name": "白武器池",
+              "pool": true,
+              "rarity": 0,
+              "weight": 700
+            },
+            {
+              "itemId": 7910021,
+              "name": "蓝武器池",
+              "pool": true,
+              "rarity": 1,
+              "weight": 200
+            },
+            {
+              "itemId": 2000008,
+              "name": "红武器池",
+              "pool": true,
+              "rarity": "red",
+              "weight": 100,
+              "luck": true
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "lotId": 24171000,
+          "placements": [
+            {
+              "npcId": 41710010,
+              "mapIds": [
+                "m34_00_00_00",
+                "m52_50_00_00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24241000,
+      "enemy": "巨型指虫",
+      "aliases": [
+        "大指虫",
+        "Fingercreeper (Large)"
+      ],
+      "rolls": [
+        {
+          "lotIds": [
+            24241000
+          ],
+          "outcomes": [
+            {
+              "itemId": 11130000,
+              "name": "戒指指头",
+              "rarity": 2,
+              "weight": 1000
+            }
+          ]
+        }
+      ],
+      "mutatedRolls": [
+        {
+          "lotIds": [
+            24241010
+          ],
+          "outcomes": [
+            {
+              "itemId": 11135000,
+              "name": "戒指指头",
+              "rarity": "red",
+              "weight": 1000
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "lotId": 24241000,
+          "placements": [
+            {
+              "npcId": 42410020,
+              "mapIds": [
+                "m52_50_00_00",
+                "m60_44_38_20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": 22500000,
       "enemy": "熔炉骑士（剑盾）",
