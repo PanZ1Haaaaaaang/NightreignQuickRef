@@ -4,6 +4,7 @@ import { Space, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import type { SorterResult } from 'antd/es/table/interface';
 import CustomPagination from '@/components/CustomPagination';
+import TalismanName from '@/components/common/TalismanName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { MIN_PAGINATED_ROWS } from '@/config/tablePagination';
 import { MAGE_TOWER_TALISMAN_SOURCE, TALISMAN_CATEGORIES } from '@/config/talismanCategoryConfig';
@@ -104,7 +105,7 @@ const TalismanEntriesTable = ({
       key: 'talisman',
       width: '14%',
       onCell: (effect) => ({ rowSpan: effect.talismanSpan }),
-      render: (text) => text || '-',
+      render: (name: string | undefined) => (name ? <TalismanName name={name} /> : '-'),
     },
     {
       title: '分类',

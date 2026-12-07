@@ -13,6 +13,7 @@ import {
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import AbilityIcon from '@/components/common/AbilityIcon';
+import TalismanName from '@/components/common/TalismanName';
 import { useNightfarerLevel15 } from '@/features/nightfarers/useNightfarerLevel15';
 import type { NightfarerName } from '@/types';
 import styles from './dropPoolView.module.css';
@@ -177,7 +178,9 @@ const DiscoveryDrawer: React.FC<DiscoveryDrawerProps> = ({ open, onClose, setup,
 
         <div className={styles.discRow}>
           <div className={styles.discInfo}>
-            <span className={styles.discLabel}>护符 银色粪金龟</span>
+            <span className={styles.discLabel}>
+              <TalismanName name="银色粪金龟" label="护符 银色粪金龟" />
+            </span>
             <span className={styles.discNote}>+40 · 只能带一件</span>
           </div>
           <Switch checked={setup.silverScarab} onChange={(checked) => update({ silverScarab: checked })} />
@@ -185,7 +188,9 @@ const DiscoveryDrawer: React.FC<DiscoveryDrawerProps> = ({ open, onClose, setup,
 
         <div className={styles.discRow}>
           <div className={styles.discInfo}>
-            <span className={styles.discLabel}>护符 贪欲者的烙印</span>
+            <span className={styles.discLabel}>
+              <TalismanName name="贪欲者的烙印" label="护符 贪欲者的烙印" />
+            </span>
             <span className={styles.discNote}>+40 · 与银色粪金龟是否叠加未实测，模拟按相加算</span>
           </div>
           <Switch checked={setup.greedEmblem} onChange={(checked) => update({ greedEmblem: checked })} />

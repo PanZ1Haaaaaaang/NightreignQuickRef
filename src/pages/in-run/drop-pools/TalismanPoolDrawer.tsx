@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Drawer, Empty, Spin } from 'antd';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
+import TalismanName from '@/components/common/TalismanName';
 import { MAGE_TOWER_TALISMAN_SOURCE, type TalismanDropPoolName } from '@/config/talismanCategoryConfig';
 import { groupTalismanEntries, loadTalismanEntries } from '@/features/entries/talismanEntries';
 import type { EntryData } from '@/types';
@@ -88,7 +89,9 @@ const TalismanPoolDrawer = ({ open, onClose, selection }: TalismanPoolDrawerProp
           <div className={styles.buffList}>
             {talismans.map((effects) => (
               <div key={effects[0].entry_id} className={styles.buffItem}>
-                <div className={styles.buffName}>{effects[0].talisman}</div>
+                <div className={styles.buffName}>
+                  {effects[0].talisman && <TalismanName name={effects[0].talisman} />}
+                </div>
                 {effects.map((effect) => (
                   <div key={effect.entry_id} className={styles.buffEffect}>
                     {renderImpulseText(effect.explanation || effect.entry_name)}

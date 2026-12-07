@@ -4,6 +4,7 @@ import type { TableColumnsType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import Panel from '@/components/common/Panel';
+import TalismanName from '@/components/common/TalismanName';
 import { GUARD_BOOST_REFERENCE } from '@/config/dataSourceConfig';
 import shieldData from '@/data/zh-CN/greatshields.json';
 import mechanicJson from '@/data/zh-CN/guard-boost-mechanics.json';
@@ -231,7 +232,7 @@ const GreatShieldView: React.FC = () => {
               {MECHANIC.entries.map((entry) => (
                 <tr key={entry.name} className={entry.source === '解包' ? undefined : styles.mechUnverified}>
                   <td className={styles.mechName}>
-                    {entry.name}
+                    <TalismanName name={entry.name} />
                     {entry.source === '解包' ? null : <span className={styles.sourceTag}>{entry.source}</span>}
                   </td>
                   <td className={styles.mechType}>{entry.type}</td>

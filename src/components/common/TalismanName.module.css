@@ -1,0 +1,12 @@
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

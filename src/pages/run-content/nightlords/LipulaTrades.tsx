@@ -3,6 +3,7 @@ import { Segmented, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import Panel from '@/components/common/Panel';
+import TalismanName from '@/components/common/TalismanName';
 import lipulaTradesJson from '@/data/zh-CN/lipula-trades.json';
 import { getLipulaOption } from '@/features/nightfarers/lipula';
 import type { NightfarerStats } from '@/types';
@@ -76,7 +77,9 @@ const lipulaColumns: ColumnsType<LipulaTrade> = [
     render: (buff?: LipulaBuff) =>
       buff ? (
         <div className={styles.lipulaBuff}>
-          <Tag color="purple">{buff.name}</Tag>
+          <Tag color="purple">
+            <TalismanName name={buff.name} />
+          </Tag>
           <ul className={styles.lipulaBuffEffects}>
             {buff.effects.map((effect) => (
               <li key={effect}>{effect}</li>
