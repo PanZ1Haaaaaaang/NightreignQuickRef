@@ -1,4 +1,4 @@
-const ENTRY_STATUS_ICONS = import.meta.glob<string>('./entry-status/*.webp', {
+const ENTRY_STATUS_ICONS = import.meta.glob<string>('./potential-entries/*.webp', {
   eager: true,
   import: 'default',
   query: '?url&no-inline',
