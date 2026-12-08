@@ -1,8 +1,15 @@
 import { entryStatusIconOf } from '@/assets/icons/entryStatus';
-import GameIcon from './GameIcon';
+import GameIcon, { type GameIconProps } from './GameIcon';
 
-const EntryStatusIcon = ({ iconId, size = 20 }: { iconId?: number; size?: number }) => (
-  <GameIcon src={iconId === undefined ? undefined : entryStatusIconOf(iconId)} size={size} loading="lazy" />
+type EntryStatusIconProps = Pick<GameIconProps, 'size' | 'className'> & { iconId?: number };
+
+const EntryStatusIcon = ({ iconId, size = 20, className }: EntryStatusIconProps) => (
+  <GameIcon
+    src={iconId === undefined ? undefined : entryStatusIconOf(iconId)}
+    size={size}
+    className={className}
+    loading="lazy"
+  />
 );
 
 export default EntryStatusIcon;

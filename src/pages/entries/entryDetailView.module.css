@@ -1,0 +1,3 @@
+.relicIconFrame {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-text-primary) 40%, transparent);
+}

@@ -244,6 +244,7 @@ class DataManager {
                 notes: (entryObj.notes as string) || null,
                 // tags 必须原样带上，否则「未实装」标签与筛选都会失效
                 tags: (entryObj.tags as string[]) || undefined,
+                statusIconId: typeof entryObj.statusIconId === 'number' ? entryObj.statusIconId : undefined,
               });
             }
           });

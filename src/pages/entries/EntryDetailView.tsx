@@ -22,6 +22,7 @@ import { HintOption } from '@/components/HintOption';
 import { TALISMAN_CATEGORIES, TALISMAN_CATEGORY_ORDER } from '@/config/talismanCategoryConfig';
 import TalismanEntriesTable from './TalismanEntriesTable';
 import { compareEntryIds, compareEntryNames, entrySearchFields, entrySearchTerms } from './entryTableData';
+import styles from './entryDetailView.module.css';
 
 // 自定义搜索组件接口
 interface CustomSearchProps {
@@ -537,7 +538,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
   };
 
   // 词条名称 + 标签：「未实装」归到「词条类型」列，这里只渲染「XX专属遗物」等标签
-  const renderEntryName = (name: string | null | undefined, record: EntryData) => {
+  const renderEntryName = (name: string | null | undefined, record: EntryData, iconClassName?: string) => {
     const tags = (record.tags || []).filter((tag) => tag !== NOT_IMPLEMENTED_TAG);
     // 少数词条名里带 \n（如 7030500「【追踪者】发动绝招后，\n能提升…」），要 pre-wrap 才会换行
     const rolePrefix = name?.match(/^【([^】]+)】/);
@@ -556,7 +557,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
     const nameWithIcon =
       record.statusIconId !== undefined ? (
         <Space size={6}>
-          <EntryStatusIcon iconId={record.statusIconId} />
+          <EntryStatusIcon iconId={record.statusIconId} className={iconClassName} />
           {label}
         </Space>
       ) : (
@@ -611,7 +612,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
       sorter: compareEntryNames,
       sortDirections: ['ascend', 'descend'],
       sortOrder: sortedInfo.columnKey === 'entry_name' ? sortedInfo.order : null,
-      render: (text: string, record: EntryData) => renderEntryName(text, record),
+      render: (text: string, record: EntryData) => renderEntryName(text, record, styles.relicIconFrame),
     },
     {
       title: '解释',
@@ -797,7 +798,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
       sorter: compareEntryNames,
       sortDirections: ['ascend', 'descend'],
       sortOrder: sortedInfo.columnKey === 'entry_name' ? sortedInfo.order : null,
-      render: (text: string, record: EntryData) => renderEntryName(text, record),
+      render: (text: string, record: EntryData) => renderEntryName(text, record, styles.relicIconFrame),
     },
     {
       title: '解释',
