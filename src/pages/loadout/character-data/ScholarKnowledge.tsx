@@ -125,6 +125,9 @@ const ScholarKnowledge: React.FC = () => {
       />
 
       {DATA.meta.damageNote ? <div className={styles.source}>{DATA.meta.damageNote}</div> : null}
+      {current?.key === 'stone' && DATA.meta.stoneNote ? (
+        <div className={styles.source}>{DATA.meta.stoneNote}</div>
+      ) : null}
 
       <div className={styles.source}>
         资料来源：

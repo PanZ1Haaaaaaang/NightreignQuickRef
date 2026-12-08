@@ -701,7 +701,7 @@ export interface ScholarCategory {
 }
 
 export interface ScholarKnowledgeData {
-  meta: { source: string; author: string; url: string; version: string; damageNote?: string };
+  meta: { source: string; author: string; url: string; version: string; damageNote?: string; stoneNote?: string };
   intro: string[];
   categories: ScholarCategory[];
 }
