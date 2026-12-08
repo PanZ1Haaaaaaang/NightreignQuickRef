@@ -73,8 +73,10 @@ const potentialNotes = (
 
 const chestNotes = (
   <ul className={styles.notesList}>
-    <li>卡片显示按当前观察力计算的概率，表示开启一个宝箱或拾取一个白点时，至少获得一次该物品的机会。</li>
-    <li>尸体白点仅收录核对过的钥匙和金色武器点位。具体位置可参照下方的视频。</li>
+    <li>卡片按当前观察力显示单个宝箱、白点、补给箱或石棺至少掉落一次该物品的概率。</li>
+    <li>尸体白点收录已核对的石剑钥匙、金色武器和细绳来源。摸金点位可参照下方的视频。</li>
+    <li>细绳只在宁姆韦德掉落，概率不受观察力影响。消耗一根细绳可打开主城附近的隐藏石门，拾取三个牺牲细枝。</li>
+    <li>大空洞没有细绳和隐藏石门。火山口地形覆盖了原本的石门位置，因此整个火山口对局的细绳掉落概率为 0%。</li>
     <li>深夜的红色武器概率包含诅咒盾牌。详情按所选模式列出每一抽及对应的奖池 ID。</li>
     <li>深度 3 起，隐藏夜王或地图信息缺失的对局中，部分宝箱和白点可能改为掉落潜在能力球。点位见下方地图。</li>
   </ul>
@@ -118,7 +120,7 @@ const dropPoolNotes = {
     label: '宝箱与拾取说明',
     notes: chestNotes,
     sourceNote: chestDropPoolsJson.meta.sourceNote,
-    params: 'ItemLotParam_map、ItemTableParam、地图 MSB',
+    params: 'ItemLotParam_map、ItemLotParam_enemy、ItemTableParam、地图 MSB',
   },
   'enemy-drops': {
     label: '敌人掉落说明',

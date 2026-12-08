@@ -52,7 +52,7 @@ pnpm run preview
 ## 数据命名与来源
 
 - `src/data/zh-CN/` 的新文件采用小写连字符命名。`src/data/character-info/` 用渡夜者英文名的小写形式，公告保留 `src/data/news/` 的公告 ID。改名或移动时同步更新导入、Vite glob 和仍使用该路径的脚本，保持原 JSON 内容一致。
-- 宝箱卡片的 `summary` 只列石剑钥匙、紫色武器、锻造石【２】、金色武器和护符。其余掉落在详情中展示。 [宝箱数据](src/data/zh-CN/chest-drop-pools.json)
+- 宝箱卡片的 `summary` 列石剑钥匙、紫色武器、锻造石【２】、金色武器和护符。细绳及野外墓地白点的召咒魂铃也列入对应卡片摘要。其余掉落在详情中展示。 [宝箱数据](src/data/zh-CN/chest-drop-pools.json)
 - 站内表头、筛选和说明使用术语对照表中的标准名。原始 JSON 键、官方词条和资料引用保留原文。 [站内术语对照](docs/name_correspondence.md)
 - 社区实测用于词条效果和机制说明。数值与参数优先用相同版本的 Smithbox 导出核对。手头只有公开资料或实测时，在 PR 中注明版本、取值来源和待核实的差异。修改数据时保留对应的 `DATA_SOURCE_CONFIG` 来源链接。 [站内数据来源](src/config/dataSourceConfig.ts)
 - 已录入数据以 App Ver. 1.03.4 / Reg Ver. 1.03.5（2026.09.18）为基线，版本字段由 `versionConfig.ts` 统一维护。官方站点用于核对维护公告。 [站内版本配置](src/config/versionConfig.ts) · [游戏维护公告](https://nightreign.eldenring.jp/news.html)

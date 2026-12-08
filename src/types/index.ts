@@ -799,7 +799,7 @@ export interface DropPoolsData {
   groups: DropGroup[];
 }
 
-export type ChestKind = 'iron' | 'wood' | 'wagon' | 'pickup';
+export type ChestKind = 'iron' | 'wood' | 'wagon' | 'pickup' | 'other';
 
 export interface ChestDropOutcome {
   itemId: number;
@@ -808,6 +808,7 @@ export interface ChestDropOutcome {
   quantity: number;
   kind: 'item' | 'pool' | 'gold' | 'cursed' | 'empty';
   luck?: boolean;
+  excludedTerrain?: TerrainKey;
 }
 
 export type EnemyDropOutcome = {
@@ -860,6 +861,7 @@ interface ChestDropSource {
 
 export interface ChestDropVariant extends ChestDropSource {
   terrain?: TerrainKey;
+  lotParam?: 'ItemLotParam_enemy';
   layout?: string;
   count?: number;
   equivalentSources?: ChestDropSource[];

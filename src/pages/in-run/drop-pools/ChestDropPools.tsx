@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Drawer, Empty, Select, Table, Tag, Typography } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { EyeOutlined, RightOutlined, StarOutlined } from '@ant-design/icons';
+import { EyeOutlined, InboxOutlined, RightOutlined, StarOutlined } from '@ant-design/icons';
 import CustomPagination from '@/components/CustomPagination';
 import FilterBar from '@/components/common/FilterBar';
 import { DEFAULT_TABLE_PAGE_SIZE, MIN_PAGINATED_ROWS } from '@/config/tablePagination';
-import type { TerrainKey } from '@/config/terrainConfig';
+import { TERRAIN_CONFIG, type TerrainKey } from '@/config/terrainConfig';
 import chestDropPoolsJson from '@/data/zh-CN/chest-drop-pools.json';
 import { usePagination } from '@/hooks/usePagination';
 import type { ChestDropEntry, ChestDropOutcome, ChestDropPoolsData, ChestDropVariant, ChestKind } from '@/types';
@@ -19,6 +19,7 @@ const CATEGORY_LABELS: Record<ChestKind, string> = {
   wood: '木制宝箱',
   wagon: '马车宝箱',
   pickup: '尸体白点',
+  other: '其他',
 };
 const CATEGORIES = [
   { label: '全部', value: 'all' },
@@ -29,10 +30,25 @@ const cardPercent = new Intl.NumberFormat('zh-CN', {
   style: 'percent',
   maximumFractionDigits: 2,
 }).format;
+const summaryPercent = (rate: number) => (rate < 0.001 ? percent(rate) : cardPercent(rate));
+const terrainName = (key: TerrainKey) => TERRAIN_CONFIG.find((terrain) => terrain.key === key)?.zh;
 const KEY_ID = 8000;
 const KEY_NAME = '石剑钥匙';
 const CURSED_NAME = '红色武器';
-const ITEM_NAMES: Record<string, string> = { [KEY_ID]: KEY_NAME, 1290: '星光碎片', 10101: '锻造石【２】' };
+const ITEM_NAMES: Record<string, string> = {
+  390: '诱敌壶',
+  391: '引兽壶',
+  640: '催眠壶',
+  650: '怨魂壶',
+  930: '催眠苔药',
+  1210: '勇者肉块',
+  1290: '星光碎片',
+  1450: '催眠油脂',
+  3080: '召咒魂铃',
+  3350: '魅惑树枝',
+  [KEY_ID]: KEY_NAME,
+  10101: '锻造石【２】',
+};
 
 const outcomeChance = ({ itemId, kind, name }: ChestDropOutcome, outcome: number | string) => {
   const pool = DATA.itemPools[itemId];
@@ -85,8 +101,8 @@ interface ChestRollRow extends ChestDropOutcome {
   baseProbability: number;
 }
 
-const chestRollRows = (id: number, discovery: number): ChestRollRow[] => {
-  const outcomes = DATA.rolls[id];
+const chestRollRows = (id: number, discovery: number, terrain?: TerrainKey): ChestRollRow[] => {
+  const outcomes = DATA.rolls[id].filter(({ excludedTerrain }) => !excludedTerrain || excludedTerrain !== terrain);
   const probabilities = discoveryRollProbabilities(outcomes, discovery);
   const baseProbabilities = discoveryRollProbabilities(outcomes, DISCOVERY_BASE);
   return outcomes.map((outcome, key) => ({
@@ -110,8 +126,9 @@ const chestProbability = (
 
 const chestCardSummary = ({ summary, variants }: ChestDropEntry, discovery: number, deepNight: boolean) => {
   const rollsByVariant = variants.map((variant) =>
-    getRollIds(variant, deepNight).map((id) => chestRollRows(id, discovery)),
+    getRollIds(variant, deepNight).map((id) => chestRollRows(id, discovery, variant.terrain)),
   );
+  const outcomes = rollsByVariant.flat(2);
   const resources = deepNight ? [...summary, { label: CURSED_NAME, outcome: CURSED_NAME }] : summary;
   return resources
     .flatMap(({ label, outcome, highLow, variantsWithRewardOnly }) => {
@@ -121,10 +138,16 @@ const chestCardSummary = ({ summary, variants }: ChestDropEntry, discovery: numb
       const highest = Math.max(...rates);
       if (outcome === CURSED_NAME && highest === 0) return [];
       const lowest = Math.min(...rates);
-      const high = cardPercent(highest);
-      const low = cardPercent(lowest);
+      const high = summaryPercent(highest);
+      const low = summaryPercent(lowest);
       if (highLow) return `${label} · 高概率箱 ${high}／低概率箱 ${low}`;
-      return `${label} ${low === high ? high : `${low}～${high}`}`;
+      const matching = outcomes.filter((row) => outcomeChance(row, outcome) > 0);
+      const excludedTerrain = matching[0]?.excludedTerrain;
+      const condition =
+        excludedTerrain && matching.every((row) => row.excludedTerrain === excludedTerrain)
+          ? `（${terrainName(excludedTerrain)} 0%）`
+          : '';
+      return `${label} ${low === high ? high : `${low}～${high}`}${condition}`;
     })
     .join('，');
 };
@@ -134,7 +157,7 @@ const rollColumns: TableColumnsType<ChestRollRow> = [
     title: '掉落',
     dataIndex: 'name',
     render: (value: string, row) => {
-      const { itemId, luck, kind } = row;
+      const { itemId, luck, kind, excludedTerrain } = row;
       const pool = DATA.itemPools[itemId];
       return (
         <>
@@ -144,6 +167,11 @@ const rollColumns: TableColumnsType<ChestRollRow> = [
             <Text type="secondary" className={styles.chestItemId}>
               {' '}
               {itemId}
+            </Text>
+          )}
+          {excludedTerrain && (
+            <Text type="secondary" className={styles.chestPoolNote}>
+              {terrainName(excludedTerrain)}对局不掉落
             </Text>
           )}
           {pool &&
@@ -218,7 +246,7 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
   const visibleEntries = showPagination ? entries.slice(offset, offset + pageSize) : entries;
   const variant = selected?.variants[variantIndex];
   const rollIds = variant ? getRollIds(variant, deepNight) : [];
-  const rolls = rollIds.map((id) => chestRollRows(id, discovery));
+  const rolls = rollIds.map((id) => chestRollRows(id, discovery, variant?.terrain));
   const baseKeyProbability = chestProbability(rolls, KEY_ID, 'baseProbability');
   const simulatedKeyProbability = chestProbability(rolls, KEY_ID);
 
@@ -254,6 +282,7 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
                 <span className={styles.chestCardHead}>
                   <span className={styles.chestCardIcon} aria-hidden>
                     {entry.kind === 'pickup' && <StarOutlined />}
+                    {entry.kind === 'other' && <InboxOutlined />}
                   </span>
                   <span>
                     <span className={styles.chestCardName}>{entry.name}</span>
@@ -293,7 +322,9 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
               <Select
                 className={styles.chestVariant}
                 styles={{ content: { whiteSpace: 'normal' } }}
-                aria-label={selected.kind === 'pickup' ? '白点奖池' : '据点与强敌'}
+                aria-label={
+                  selected.kind === 'pickup' ? '白点奖池' : selected.kind === 'other' ? '掉落奖池' : '据点与强敌'
+                }
                 value={variantIndex}
                 onChange={setVariantIndex}
                 options={selected.variants.map(({ label }, value) => ({ label, value }))}
@@ -333,7 +364,9 @@ const ChestDropPools = ({ deepNight, discovery, terrain, goldOnly }: ChestDropPo
                 bordered
               />
             ))}
-            <Text type="secondary">Smithbox 导出 · {variant.map} · ItemLotParam_map / ItemTableParam</Text>
+            <Text type="secondary">
+              Smithbox 导出 · {variant.map} · {variant.lotParam ?? 'ItemLotParam_map'} / ItemTableParam
+            </Text>
             {variant.equivalentSources?.map((source) => (
               <div key={source.map}>
                 <Text type="secondary">

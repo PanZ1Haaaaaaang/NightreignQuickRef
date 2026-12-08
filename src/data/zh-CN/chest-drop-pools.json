@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出。按 variants[].map 定位地图文件，rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。 白点按地图 MSB 的 Treasure.ItemLotID 对应常规奖池。大教堂白点另有旗标 7602 控制的极低概率细绳槽，此处展示常见掉落。深夜激活事件旗标 7800，deepNightRollIds 按顺序用 lotActionButtonTypeA_NN 为 7800 的抽取替换 lotActionButtonTypeB_NN 为 7800 的抽取。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重，cursedWeight 为同池诅咒盾牌的权重。宁姆韦德遗迹按 LotResultSmallBaseAndSpot 的实际变体列出。遗迹 C（3420 / m34_20）的雷电变体 1 在地图资源及 ManualMapPattern 902109、905422 有记录，与遗迹 D 共用奖池。随机种子表中的遗迹 C 均为变体 0（蚯蚓脸）。"
+    "sourceNote": "数据来自 Smithbox 2.2.6 对 Reg Ver. 1.03.5 的导出。按 variants[].map 定位地图文件。rollIds 按抽取顺序对应 ItemLotParam_map.csv 的 ID，也是 rolls 的键。野外石棺由 NpcParam 10000500 对应 ItemLotParam_enemy.csv。白点按地图 MSB 的 Treasure.ItemLotID 对应常规奖池，可打碎的补给箱按 Asset.ItemLotParamMapID 对应奖池。细绳槽经 lotActionButtonTypeB_NN 排除旗标 7602（火山口），记录于 excludedTerrain。深夜激活事件旗标 7800，deepNightRollIds 按顺序用 lotActionButtonTypeA_NN 为 7800 的抽取替换 lotActionButtonTypeB_NN 为 7800 的抽取。equivalentSources 记录掉落槽与权重相同的其他地图和奖池 ID。每个掉落槽的 itemId、weight、quantity、luck 分别对应 lotItemIdNN、lotItemBasePointNN、lotItemNumNN、enableLuckNN。lotItemCategoryNN 为 7 时，按 itemId 查 ItemTableParam.csv 的同 ID 子池。itemPools.totalWeight 为子池全部 chanceWeight 之和，itemWeights 记录站内追踪物品的权重，cursedWeight 为同池诅咒盾牌的权重。宁姆韦德遗迹按 LotResultSmallBaseAndSpot 的实际变体列出。遗迹 C（3420 / m34_20）的雷电变体 1 在地图资源及 ManualMapPattern 902109、905422 有记录，与遗迹 D 共用奖池。随机种子表中的遗迹 C 均为变体 0（蚯蚓脸）。"
   },
   "entries": [
     {
@@ -328,6 +328,10 @@
         {
           "label": "石剑钥匙",
           "outcome": 8000
+        },
+        {
+          "label": "细绳",
+          "outcome": 8005
         }
       ],
       "variants": [
@@ -389,6 +393,10 @@
         {
           "label": "石剑钥匙",
           "outcome": 8000
+        },
+        {
+          "label": "细绳",
+          "outcome": 8005
         }
       ],
       "variants": [
@@ -435,6 +443,10 @@
         {
           "label": "石剑钥匙",
           "outcome": 8000
+        },
+        {
+          "label": "细绳",
+          "outcome": 8005
         }
       ],
       "variants": [
@@ -444,7 +456,8 @@
           "rollIds": [
             1147000000,
             1147000001,
-            1147000002
+            1147000002,
+            1147000003
           ]
         },
         {
@@ -454,7 +467,8 @@
             1147000010,
             1147000011,
             1147000012,
-            1147000013
+            1147000013,
+            1147000014
           ]
         },
         {
@@ -463,7 +477,8 @@
           "rollIds": [
             1147001000,
             1147001001,
-            1147001002
+            1147001002,
+            1147001003
           ]
         },
         {
@@ -473,7 +488,8 @@
             1147001010,
             1147001011,
             1147001012,
-            1147001013
+            1147001013,
+            1147001014
           ]
         },
         {
@@ -482,7 +498,8 @@
           "rollIds": [
             1147010000,
             1147010001,
-            1147010002
+            1147010002,
+            1147010003
           ]
         },
         {
@@ -492,7 +509,8 @@
             1147010010,
             1147010011,
             1147010012,
-            1147010013
+            1147010013,
+            1147010014
           ]
         },
         {
@@ -501,7 +519,8 @@
           "rollIds": [
             1147011000,
             1147011001,
-            1147011002
+            1147011002,
+            1147011003
           ]
         },
         {
@@ -511,7 +530,8 @@
             1147011010,
             1147011011,
             1147011012,
-            1147011013
+            1147011013,
+            1147011014
           ]
         }
       ],
@@ -2585,6 +2605,137 @@
           ]
         }
       ]
+    },
+    {
+      "id": "great-church-supply-crates",
+      "name": "大教堂可打碎的补给箱",
+      "kind": "other",
+      "summary": [
+        {
+          "label": "细绳",
+          "outcome": 8005
+        }
+      ],
+      "variants": [
+        {
+          "label": "神圣大教堂 · 神谕众使者们",
+          "map": "m38_00_00_00",
+          "rollIds": [
+            1140000000,
+            1140000001,
+            1140000002
+          ]
+        },
+        {
+          "label": "普通大教堂 · 魔像守卫（斧）",
+          "map": "m38_00_00_00",
+          "rollIds": [
+            1140001000,
+            1140001001,
+            1140001002
+          ]
+        },
+        {
+          "label": "火焰大教堂 · 火焰习武修士",
+          "map": "m38_10_00_00",
+          "rollIds": [
+            1140010000,
+            1140010001,
+            1140010002
+          ]
+        },
+        {
+          "label": "普通大教堂 · 灵庙骑士",
+          "map": "m38_10_00_00",
+          "rollIds": [
+            1140011000,
+            1140011001,
+            1140011002
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marika-church-supply-crates",
+      "name": "玛莉卡教堂可打碎的补给箱",
+      "kind": "other",
+      "summary": [
+        {
+          "label": "细绳",
+          "outcome": 8005
+        }
+      ],
+      "variants": [
+        {
+          "label": "普通玛莉卡教堂 · 布局 1",
+          "map": "m41_00_00_00",
+          "rollIds": [
+            1210000000,
+            1210000001,
+            1210000002
+          ]
+        },
+        {
+          "label": "普通玛莉卡教堂 · 布局 2",
+          "map": "m41_01_00_00",
+          "rollIds": [
+            1650010000,
+            1650010001,
+            1650010002
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graveyard-pickup",
+      "name": "野外墓碑白点",
+      "kind": "other",
+      "summary": [
+        {
+          "label": "细绳",
+          "outcome": 8005
+        },
+        {
+          "label": "召咒魂铃",
+          "outcome": 3080
+        }
+      ],
+      "variants": [
+        {
+          "label": "墓碑白点",
+          "map": "m60_44_38_00",
+          "rollIds": [
+            1306000000,
+            1306000001,
+            1306000002
+          ]
+        }
+      ],
+      "note": "宁姆韦德多处墓碑白点共用此奖池。装备遗物词条「出击时，会持有“召咒魂铃”」也可在开局获得召咒魂铃。"
+    },
+    {
+      "id": "field-coffin",
+      "name": "野外石棺",
+      "kind": "other",
+      "summary": [
+        {
+          "label": "细绳",
+          "outcome": 8005
+        }
+      ],
+      "variants": [
+        {
+          "label": "野外石棺",
+          "map": "m60_44_36_00",
+          "lotParam": "ItemLotParam_enemy",
+          "rollIds": [
+            5310000,
+            5310001,
+            5310002
+          ]
+        }
+      ],
+      "note": "宁姆韦德多处石棺共用此奖池。"
     }
   ],
   "rolls": {
@@ -5145,7 +5296,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141000014": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1141001000": [
@@ -5162,7 +5313,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141001003": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1141001010": [
@@ -5182,7 +5333,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141001014": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1141010000": [
@@ -5199,7 +5350,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141010003": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1141010010": [
@@ -5219,7 +5370,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141010014": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1141011000": [
@@ -5236,7 +5387,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141011003": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1141011010": [
@@ -5256,7 +5407,7 @@
       {"itemId": 0, "name": "无掉落", "weight": 800, "quantity": 1, "kind": "empty"}
     ],
     "1141011014": [
-      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item"},
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
       {"itemId": 0, "name": "无掉落", "weight": 14000, "quantity": 1, "kind": "empty"}
     ],
     "1151000000": [
@@ -6315,9 +6466,131 @@
     ],
     "1651020010": [
       {"itemId": 8000, "name": "石剑钥匙", "weight": 1000, "quantity": 1, "kind": "item"}
+    ],
+    "1147000003": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147000014": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147001003": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147001014": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147010003": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147010014": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147011003": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1147011014": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1140000000": [
+      {"itemId": 1000113, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1140000001": [
+      {"itemId": 1000113, "name": "消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1140000002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1140001000": [
+      {"itemId": 1000100, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1140001001": [
+      {"itemId": 1000100, "name": "消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1140001002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1140010000": [
+      {"itemId": 1000102, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1140010001": [
+      {"itemId": 1000102, "name": "消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1140010002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1140011000": [
+      {"itemId": 1000100, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1140011001": [
+      {"itemId": 1000100, "name": "消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1140011002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1210000000": [
+      {"itemId": 1000101, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1210000001": [
+      {"itemId": 1000101, "name": "消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1210000002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1650010000": [
+      {"itemId": 1000101, "name": "消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1650010001": [
+      {"itemId": 1000101, "name": "消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1650010002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "1306000000": [
+      {"itemId": 1300600, "name": "墓碑消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "1306000001": [
+      {"itemId": 1300600, "name": "墓碑消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "1306000002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
+    ],
+    "5310000": [
+      {"itemId": 1310600, "name": "石棺消耗品池", "weight": 1000, "quantity": 1, "kind": "pool"}
+    ],
+    "5310001": [
+      {"itemId": 1310600, "name": "石棺消耗品池", "weight": 100, "quantity": 1, "kind": "pool", "luck": true},
+      {"itemId": 0, "name": "空抽", "weight": 900, "quantity": 1, "kind": "empty"}
+    ],
+    "5310002": [
+      {"itemId": 8005, "name": "细绳", "weight": 5, "quantity": 1, "kind": "item", "excludedTerrain": "crater"},
+      {"itemId": 0, "name": "空抽", "weight": 14000, "quantity": 1, "kind": "empty"}
     ]
   },
   "itemPools": {
+    "1310600": {"totalWeight": 1000, "itemWeights": {"390": 250, "640": 250, "930": 200, "1450": 200, "3350": 100}},
+    "1300600": {"totalWeight": 1000, "itemWeights": {"390": 150, "391": 150, "650": 300, "1210": 100, "3080": 300}},
     "2004151": {"totalWeight": 1000, "itemWeights": {}, "cursedWeight": 25},
     "2004152": {"totalWeight": 1000, "itemWeights": {}, "cursedWeight": 25},
     "2004153": {"totalWeight": 1000, "itemWeights": {}, "cursedWeight": 25},
