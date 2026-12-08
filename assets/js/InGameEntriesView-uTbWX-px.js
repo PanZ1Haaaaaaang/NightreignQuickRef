@@ -1,1 +1,0 @@
-import{t as r}from"./EntryDetailView-CXHru7ZA.js";import{t}from"./react-vendor-Bjh50RZr.js";var a=t(),e=t=>(0,a.jsx)(r,{...t,scope:"局内"});export{e as default};

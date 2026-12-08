@@ -1,0 +1,1 @@
+import{t as a}from"./react-vendor-Bjh50RZr.js";var s=a(),t=({src:a,size:t=18,className:i,alt:e="",loading:l})=>a?(0,s.jsx)("img",{src:a,alt:e,width:t,height:t,className:i,loading:l,decoding:"lazy"===l?"async":void 0,style:{objectFit:"contain",flexShrink:0}}):null;export{t};

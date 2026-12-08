@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-DcNxTHDL.js";import{Gt as t}from"./antd-vendor-COq82b9N.js";import{s as e}from"./index-CldMoEAZ.js";var s=r(t(),1),n=(r=!0)=>{const[t,n]=(0,s.useState)();return(0,s.useEffect)(()=>{if(!r)return;let t=!1;return e().then(r=>{t||n(r)}),()=>{t=!0}},[r]),t},o=(r=!0)=>n(r)?.level15;export{n,o as t};
