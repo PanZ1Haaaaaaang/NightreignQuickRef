@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import FilterBar from '@/components/common/FilterBar';
+import GoodsLabel from '@/components/common/GoodsLabel';
 import Panel from '@/components/common/Panel';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import scholarJson from '@/data/zh-CN/scholar-item-knowledge.json';
@@ -10,13 +11,6 @@ import styles from './scholarKnowledge.module.css';
 
 const DATA = scholarJson as unknown as ScholarKnowledgeData;
 const CATEGORY_OPTIONS = DATA.categories.map(({ name, key }) => ({ label: name, value: key }));
-
-const GOODS_IMAGES = import.meta.glob('../../../assets/Goods/*.png', {
-  eager: true,
-  import: 'default',
-}) as Record<string, string>;
-
-const goodsImageOf = (name?: string) => (name ? GOODS_IMAGES[`../../../assets/Goods/${name}.png`] : undefined);
 
 const ScholarKnowledge: React.FC = () => {
   const [category, setCategory] = useState<string>(DATA.categories[0]?.key ?? '');
@@ -40,21 +34,15 @@ const ScholarKnowledge: React.FC = () => {
       dataIndex: 'name',
       key: 'name',
       width: '18%',
-      render: (name: string, record) => {
-        const src = goodsImageOf(record.image);
-        return (
-          <span className={styles.itemCell}>
-            <span className={styles.thumb}>
-              {src ? <img src={src} alt="" /> : <span className={styles.thumbFallback}>图</span>}
-            </span>
-            <span className={styles.itemName}>
-              {name}
-              {record.usePoints ? <em className={styles.itemMeta}>{record.usePoints}</em> : null}
-              {record.upgrade ? <em className={styles.itemMeta}>{record.upgrade}</em> : null}
-            </span>
+      render: (name: string, record) => (
+        <GoodsLabel image={record.image} showPlaceholder>
+          <span className={styles.itemName}>
+            {name}
+            {record.usePoints ? <em className={styles.itemMeta}>{record.usePoints}</em> : null}
+            {record.upgrade ? <em className={styles.itemMeta}>{record.upgrade}</em> : null}
           </span>
-        );
-      },
+        </GoodsLabel>
+      ),
     },
     {
       title: (

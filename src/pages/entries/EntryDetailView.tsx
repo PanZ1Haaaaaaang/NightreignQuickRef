@@ -3,16 +3,17 @@ import type { PageTabProps } from '@/config/navigationConfig';
 import { Input, Select, Tabs, Tag, Spin, Button, Checkbox, Space, Tooltip } from 'antd';
 import { message } from '@/utils/feedback';
 import type { TableColumnsType, TableProps } from 'antd';
-import type { EntryData } from '@/types';
+import type { EntryData, ItemEffect } from '@/types';
 import { typeColorMap } from '@/types';
 import DataManager from '@/utils/dataManager';
-import type { EnhancementCategory, ItemEffect } from '@/utils/dataManager';
+import type { EnhancementCategory } from '@/utils/dataManager';
 import { debounce } from 'lodash';
 import { SearchOutlined } from '@ant-design/icons';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import EntryStatusIcon from '@/components/common/EntryStatusIcon';
+import GoodsLabel from '@/components/common/GoodsLabel';
 import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { DEEP_NIGHT_IN_GAME_TYPE_ORDER } from '@/config/entryTypeConfig';
@@ -859,6 +860,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
       key: 'name',
       width: '15%',
       align: 'center',
+      render: (name: string, { image }) => <GoodsLabel image={image}>{name}</GoodsLabel>,
       sorter: (a, b) => {
         const nameA = a.name || '';
         const nameB = b.name || '';
@@ -1147,6 +1149,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
       <div className="footer-text">
         <div>基础道具效果与单格数量按 Smithbox 导出的参数核对。道具升阶见「角色数据」中的「学者携物知识」。</div>
         <div>投掷物等的攻击力沿用参数基数 ×0.6 向下取整的展示口径。实战扣血还受目标防御与减伤影响。</div>
+        <div>怨魂墓碑与辉剑结晶的缩略图根据游戏截图去底处理。辉剑结晶以大空洞的浅蓝晶簇示意。</div>
       </div>
     );
 

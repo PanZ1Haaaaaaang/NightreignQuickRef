@@ -1,6 +1,6 @@
 // 数据管理器 - 按页面分组按需加载 JSON
 import { message } from './feedback';
-import type { CharacterDetailData, DodgeFrameData, EntryData } from '@/types';
+import type { CharacterDetailData, DodgeFrameData, EntryData, ItemEffect } from '@/types';
 import { loadNightfarerLevels } from '@/features/nightfarers/levels';
 import { loadPotentialEntries } from '@/features/entries/potentialEntries';
 import { loadTalismanEntries } from '@/features/entries/talismanEntries';
@@ -48,15 +48,6 @@ export interface MagicMove {
   mixedMagicEffect: string; // 混合魔法效果
   // 兼容中文键名
   [key: string]: string;
-}
-
-// 道具效果数据接口
-export interface ItemEffect {
-  name: string;
-  effect: string;
-  singleGridQty: string;
-  type: string;
-  region?: string;
 }
 
 // 缓存数据类型

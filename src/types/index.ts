@@ -669,6 +669,16 @@ export interface NightfarerSkillData {
   rows: NightfarerSkillRow[];
 }
 
+export interface ItemEffect {
+  name: string;
+  effect: string;
+  singleGridQty: string;
+  type: string;
+  region?: string;
+  /** 对应 src/assets/Goods 下的图片文件名，不含扩展名。 */
+  image?: string;
+}
+
 // ===== 学者携物知识（src/data/zh-CN/scholar-item-knowledge.json） =====
 
 export interface ScholarItem {

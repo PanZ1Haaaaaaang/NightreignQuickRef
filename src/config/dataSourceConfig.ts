@@ -244,6 +244,26 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         icon: 'link',
       },
       {
+        title: 'Eldenpedia（艾尔登法环采集物图标）',
+        url: 'https://eldenring.wiki.gg/wiki/Crafting_Materials',
+        icon: 'link',
+      },
+      {
+        title: 'Eldenpedia（黑夜君临道具图标）',
+        url: 'https://eldenring.wiki.gg/wiki/Category:Images_-_Nightreign_Tool_icons',
+        icon: 'link',
+      },
+      {
+        title: 'Eldenpedia（怨魂墓碑场景）',
+        url: 'https://eldenring.wiki.gg/wiki/File:ERN_Material_Grave_Violet_2.png',
+        icon: 'link',
+      },
+      {
+        title: 'Gamerch（大空洞结晶场景）',
+        url: 'https://gamerch.com/nightreign/953345',
+        icon: 'link',
+      },
+      {
         title: 'Smithbox 2.2.6',
         url: 'https://github.com/vawser/Smithbox/releases#release-2.2.6',
         icon: 'link',

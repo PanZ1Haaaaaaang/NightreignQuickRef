@@ -1,54 +1,63 @@
 [
         {
             "name": "红露滴圣杯瓶",
+            "image": "Flask of Crimson Tears",
             "effect": "恢复血量上限的 60%。",
             "singleGridQty": "-",
             "type": "圣杯瓶"
         },
         {
             "name": "圣杯瓶（缓慢恢复）",
+            "image": "Flask of Crimson Tears",
             "effect": "立即恢复血量上限的 10%，可受圣杯瓶恢复量加成。之后每 0.1 秒恢复 1%，持续 8 秒。",
             "singleGridQty": "-",
             "type": "圣杯瓶"
         },
         {
             "name": "罗亚果实",
+            "image": "Rowa Fruit",
             "effect": "立即恢复血量上限的 10% + 100 点。",
             "singleGridQty": "-",
             "type": "采集"
         },
         {
             "name": "结晶木芽",
+            "image": "Crystal Bud",
             "effect": "立即恢复专注值上限的 20%。",
             "singleGridQty": "-",
             "type": "采集"
         },
         {
             "name": "金色萤火虫",
+            "image": "Gold Firefly",
             "effect": "击败敌人获得的卢恩 +10%，持续 120 秒。",
             "singleGridQty": "-",
             "type": "采集"
         },
         {
             "name": "火星蝶",
+            "image": "Smoldering Butterfly",
             "effect": "物理、火焰攻击力 +10%，持续 120 秒。",
             "singleGridQty": "-",
             "type": "采集"
         },
         {
             "name": "蜕生蝶",
+            "image": "Nascent Butterfly",
             "effect": "清除异常状态及累积值。接下来 120 秒内，七种异常的耐受上限 ×2。",
             "singleGridQty": "-",
             "type": "采集"
         },
         {
             "name": "怨魂墓碑",
+            "image": "Wraith Gravestone",
             "effect": "召来 3 个追踪怨魂，每个魔力攻击力 60，削韧 1。",
             "singleGridQty": "-",
             "type": "采集"
         },
         {
             "name": "罗亚原种果实",
+            "image": "Rimed Rowa Fruit",
             "effect": "立即恢复血量上限的 15% + 150 点。",
             "singleGridQty": "-",
             "type": "采集",
@@ -56,6 +65,7 @@
         },
         {
             "name": "银色泪滴空壳",
+            "image": "Silver Tear Husk",
             "effect": "受到的物理和属性伤害 ×0.8，持续 120 秒。",
             "singleGridQty": "-",
             "type": "采集",
@@ -63,6 +73,7 @@
         },
         {
             "name": "圣血木芽",
+            "image": "Sacramental Bud",
             "effect": "解除腐败并清空腐败累积，同时恢复血量上限的 10%。",
             "singleGridQty": "-",
             "type": "采集",
@@ -70,6 +81,7 @@
         },
         {
             "name": "红肉蘑菇（暂译）",
+            "image": "Redflesh Mushroom",
             "effect": "立即恢复血量上限的 25% + 200 点。",
             "singleGridQty": "-",
             "type": "采集",
@@ -77,6 +89,7 @@
         },
         {
             "name": "辉剑结晶（暂译）",
+            "image": "Little Crystal",
             "effect": "生成 3 把魔力辉剑，每把魔力攻击力 60，削韧 1。",
             "singleGridQty": "-",
             "type": "采集",
@@ -84,6 +97,7 @@
         },
         {
             "name": "艾奥尼亚蝶",
+            "image": "Aeonian Butterfly",
             "effect": "物理攻击力 +10%，施加的腐败累积量 ×1.3，持续 120 秒。",
             "singleGridQty": "-",
             "type": "采集",
@@ -91,6 +105,7 @@
         },
         {
             "name": "蜜血木芽",
+            "image": "Nectarblood Burgeon",
             "effect": "每 2 秒恢复专注值上限的 2% + 2 点，施加的睡眠累积量 ×1.5，持续 60 秒。",
             "singleGridQty": "-",
             "type": "采集",
@@ -98,546 +113,637 @@
         },
         {
             "name": "星光碎片",
+            "image": "Starlight Shards",
             "effect": "立即恢复专注值上限的 60%。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "腌制白银鸟爪",
+            "image": "Silver-Pickled Fowl Foot",
             "effect": "观察力 +30，持续 60 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "腌制黄金鸟爪",
+            "image": "Gold-Pickled Fowl Foot",
             "effect": "击败敌人获得的卢恩 +10%，持续 60 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "煮熟虾子",
+            "image": "Boiled Prawn",
             "effect": "受到的物理伤害 ×0.85，持续 60 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "煮熟螃蟹",
+            "image": "Boiled Crab",
             "effect": "受到的物理伤害 ×0.8，持续 60 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "腌制龟颈肉",
+            "image": "Pickled Turtle Neck",
             "effect": "每秒精力恢复量 +10 点，持续 60 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "勇者肉块",
+            "image": "Exalted Flesh",
             "effect": "物理攻击力 +20%，持续 30 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "石剑钥匙",
+            "image": "Stonesword Key",
             "effect": "解开小恶魔像的封印，使用后消耗。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "细绳",
+            "image": "Cord End",
             "effect": "持有时可进入特定地点。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "小型随身包",
+            "image": "Small Pouch",
             "effect": "道具栏 +1 格，初始 4 格，上限 8 格。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "锻造石【１】",
+            "image": "Smithing Stone [1]",
             "effect": "在锻造台强化常见武器。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "锻造石【２】",
+            "image": "Smithing Stone [2]",
             "effect": "在锻造台强化少见武器。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "中毒苔药",
+            "image": "Neutralizing Boluses",
             "effect": "解除中毒并清空累积。本次出击的中毒耐受 +4，最多 +40。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "出血苔药",
+            "image": "Stanching Boluses",
             "effect": "清空出血累积。本次出击的出血耐受 +4，最多 +40。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "冻伤苔药",
+            "image": "Thawfrost Boluses",
             "effect": "解除冻伤并清空累积。本次出击的冻伤耐受 +4，最多 +40。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "催眠苔药",
+            "image": "Stimulating Boluses",
             "effect": "解除睡眠并清空累积。本次出击的睡眠耐受 +3，最多 +30。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "腐败苔药",
+            "image": "Preserving Boluses",
             "effect": "解除腐败并清空累积。本次出击的腐败耐受 +4，最多 +40。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "死亡苔药",
+            "image": "Rejuvenating Boluses",
             "effect": "清空骤死累积。本次出击的骤死耐受 +3，最多 +30。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "发狂苔药",
+            "image": "Clarifying Boluses",
             "effect": "解除发狂并清空累积。本次出击的发狂耐受 +3，最多 +30。",
             "singleGridQty": "2",
             "type": "苔药"
         },
         {
             "name": "红结晶露滴",
+            "image": "Crimson Crystal Tear",
             "effect": "立即恢复血量上限的 70%。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "漫红结晶露滴",
+            "image": "Crimsonspill Crystal Tear",
             "effect": "血量上限 +20%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "涌红结晶露滴",
+            "image": "Crimsonburst Crystal Tear",
             "effect": "每秒恢复 7 点血量，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "蓝结晶露滴",
+            "image": "Cerulean Crystal Tear",
             "effect": "回满专注值。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "漫绿结晶露滴",
+            "image": "Greenspill Crystal Tear",
             "effect": "精力上限 +15%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "涌绿结晶露滴",
+            "image": "Greenburst Crystal Tear",
             "effect": "每秒精力恢复量 +15 点，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "珍珠硬露滴",
+            "image": "Opaline Hardtear",
             "effect": "受到的物理和属性伤害 ×0.85，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "斑斓硬露滴",
+            "image": "Speckled Hardtear",
             "effect": "清除异常状态及累积值，七种异常耐受各 +90，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "细枝破露滴",
+            "image": "Twiggy Cracked Tear",
             "effect": "120 秒内死亡时保留卢恩和等级。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "铅化硬露滴",
+            "image": "Leaden Hardtear",
             "effect": "10 秒内免除1/2/3/5/8号冲击力造成的硬直。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "带火破露滴",
+            "image": "Flame-Shrouding Cracked Tear",
             "effect": "火焰攻击力 +20%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "带魔力破露滴",
+            "image": "Magic-Shrouding Cracked Tear",
             "effect": "魔力攻击力 +20%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "带雷破露滴",
+            "image": "Lightning-Shrouding Cracked Tear",
             "effect": "雷电攻击力 +20%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "带圣破露滴",
+            "image": "Holy-Shrouding Cracked Tear",
             "effect": "神圣攻击力 +20%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "岩刺破露滴",
+            "image": "Stonebarb Cracked Tear",
             "effect": "削韧和攻击造成的格挡耗精 +30%，持续 30 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "大刺破露滴",
+            "image": "Spiked Cracked Tear",
             "effect": "蓄力攻击伤害 +15%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "连刺破露滴",
+            "image": "Thorny Cracked Tear",
             "effect": "持续 120 秒。连续攻击的累积值达到 17/30/45/60 时，攻击力阶段性提升 9%/13%/20%/20%。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "风结晶露滴",
+            "image": "Windy Crystal Tear",
             "effect": "强化翻滚与闪避，通常增加 6 帧无敌，女爵闪身增加 2 帧（60 FPS）。受到的伤害 +10%，持续 120 秒。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "红泡状露滴",
+            "image": "Crimson Bubbletear",
             "effect": "120 秒内陷入低血量时自动恢复血量上限的 30%，触发后消耗。血量阈值参数为 21%。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "红漩泡状露滴",
+            "image": "Crimsonwhorl Bubbletear",
             "effect": "15 秒内将受到的属性伤害转化为回血。魔力、火焰、雷电、神圣伤害 ×0.01，受击触发后恢复血量上限的 5%。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "珍珠泡状露滴",
+            "image": "Opaline Bubbletear",
             "effect": "120 秒内下一次受击的伤害 ×0.1，触发后消耗。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "蓝秘密露滴",
+            "image": "Cerulean Hidden Tear",
             "effect": "15 秒内战技、魔法、祷告和道具的专注值消耗归零。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "爆裂结晶露滴",
+            "image": "Ruptured Crystal Tear",
             "effect": "延迟爆炸，自身扣除 300 点血量。爆炸神圣攻击力 900，冲击力7（击退），削韧 10。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "净血结晶露滴",
+            "image": "Purifying Crystal Tear",
             "effect": "净化鲜血君王的倒数诅咒。三次仪式扣血切换为血量上限的 5% / 5% / 10%。",
             "singleGridQty": "1",
             "type": "露滴"
         },
         {
             "name": "火焰壶",
+            "image": "Fire Pot",
             "effect": "爆炸火焰攻击力 138，冲击力7（击退），削韧 3。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "魔力壶",
+            "image": "Magic Pot",
             "effect": "爆炸魔力攻击力 193，冲击力7（击退），削韧 3。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "雷电壶",
+            "image": "Lightning Pot",
             "effect": "壶体和爆炸的雷电攻击力均为 156，冲击力7（击退），削韧 3。水面或沼泽可触发追加雷电，攻击力 44，削韧 3。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "圣水壶",
+            "image": "Holy Water Pot",
             "effect": "爆炸神圣攻击力 100，冲击力7（击退），削韧 3。对死诞者伤害更高，可阻止被击败的死诞者复活。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "毒壶",
+            "image": "Poison Pot",
             "effect": "爆炸累积 112 点中毒，5 秒毒雾每次命中累积 10 点。中毒持续 40 秒，每 1.3 秒扣除血量上限的 0.1% + 10 点。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "粪便壶",
+            "image": "Fetid Pot",
             "effect": "投掷时自身累积 200 点剧毒。壶体普通攻击力 60，爆炸累积 154 点剧毒。5 秒毒雾每次命中普通攻击力 3，并累积 12 点剧毒。剧毒持续 40 秒，每 1.3 秒扣除血量上限的 0.12% + 12 点。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "腐败壶",
+            "image": "Rot Pot",
             "effect": "爆炸累积 112 点腐败，削韧 3。5 秒毒雾每次命中普通攻击力 3，累积 10 点腐败。腐败持续 40 秒，每 1.3 秒扣除血量上限的 0.15% + 15 点。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "苍蝇壶",
+            "image": "Swarm Pot",
             "effect": "壶体命中普通攻击力 60，累积 80 点出血。后续血蝇普通攻击力 69，每次命中累积 25 点出血，喷发持续 2 秒。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "结冰壶",
+            "image": "Freezing Pot",
             "effect": "爆炸魔力攻击力 71，累积 112 点冻伤，冲击力7（击退），削韧 3。5 秒冻雾每次命中魔力攻击力 3，并累积 10 点冻伤。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "催眠壶",
+            "image": "Sleep Pot",
             "effect": "生成持续 5 秒的烟雾，每次命中累积 25 点睡眠。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "火山壶",
+            "image": "Volcano Pot",
             "effect": "热气持续 5 秒，每次命中火焰攻击力 15，削韧 0。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "怨魂壶",
+            "image": "Rancor Pot",
             "effect": "爆炸魔力攻击力 45，冲击力7（击退），削韧 1。另生成 4 个怨魂，每个魔力攻击力 27，削韧 1。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "诱敌壶",
+            "image": "Alluring Pot",
             "effect": "生成持续 4 秒的诱饵，吸引人形敌人。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "引兽壶",
+            "image": "Beastlure Pot",
             "effect": "生成持续 4 秒的诱饵，吸引野兽。",
             "singleGridQty": "2",
             "type": "壶"
         },
         {
             "name": "兽骨毒飞刀",
+            "image": "Poisonbone Dart",
             "effect": "突刺攻击力 30，累积 58 点中毒，削韧 1。",
             "singleGridQty": "8",
             "type": "飞刀"
         },
         {
             "name": "结晶飞刀",
+            "image": "Crystal Dart",
             "effect": "突刺攻击力 39 + 魔力攻击力 26，削韧 1。连续命中可使小恶魔、归树看门犬等敌人混乱。",
             "singleGridQty": "8",
             "type": "飞刀"
         },
         {
             "name": "投掷匕首",
+            "image": "Throwing Dagger",
             "effect": "突刺攻击力 40，削韧 1。",
             "singleGridQty": "8",
             "type": "飞刀"
         },
         {
             "name": "廓尔喀弯刀",
+            "image": "Kukri",
             "effect": "突刺攻击力 52，累积 70 点出血，削韧 3。",
             "singleGridQty": "8",
             "type": "飞刀"
         },
         {
             "name": "扇形暗器",
+            "image": "Fan Daggers",
             "effect": "扇形投出 5 枚暗器，每枚突刺攻击力 22，削韧 0.5。",
             "singleGridQty": "8",
             "type": "飞刀"
         },
         {
             "name": "崩裂辉石",
+            "image": "Glintstone Scrap",
             "effect": "释放 3 枚魔力弹，每枚魔力攻击力 49，削韧 2。",
             "singleGridQty": "3",
             "type": "石"
         },
         {
             "name": "大块崩裂辉石",
+            "image": "Large Glintstone Scrap",
             "effect": "释放 7 枚魔力弹，每枚魔力攻击力 39，削韧 2。",
             "singleGridQty": "2",
             "type": "石"
         },
         {
             "name": "杜鹃辉石",
+            "image": "Cuckoo Glintstone",
             "effect": "爆炸魔力攻击力 84，削韧 10。生成 5 枚追踪弹，每枚魔力攻击力 49，削韧 2。",
             "singleGridQty": "2",
             "type": "石"
         },
         {
             "name": "扇形重力石",
+            "image": "Gravity Stone Fan",
             "effect": "打击攻击力 106 + 魔力攻击力 36，削韧 10。",
             "singleGridQty": "2",
             "type": "石"
         },
         {
             "name": "块状重力石",
+            "image": "Gravity Stone Chunk",
             "effect": "爆炸打击攻击力 156 + 魔力攻击力 42，冲击力9（击飞），削韧 10。",
             "singleGridQty": "2",
             "type": "石"
         },
         {
             "name": "温热石",
+            "image": "Warming Stone",
             "effect": "在地上产生持续 30 秒的治疗区域，范围内自己及队友每秒恢复 25 点血量。",
             "singleGridQty": "2",
             "type": "石"
         },
         {
             "name": "魅惑树枝",
+            "image": "Bewitching Branch",
             "effect": "暂时魅惑可生效的敌人为己方作战，持续 180 秒。",
             "singleGridQty": "2",
             "type": "道具"
         },
         {
             "name": "火花香",
+            "image": "Spark Aromatic",
             "effect": "火焰攻击力 444，削韧 5。",
             "singleGridQty": "2",
             "type": "香"
         },
         {
             "name": "毒发喷雾",
+            "image": "Poison Spraymist",
             "effect": "喷雾命中累积 8 点剧毒，后续小团毒雾另有 3 点普通攻击力。剧毒持续 40 秒，每 1.3 秒扣除血量上限的 0.12% + 12 点。",
             "singleGridQty": "2",
             "type": "香"
         },
         {
             "name": "铁壶香药",
+            "image": "Ironjar Aromatic",
             "effect": "受到的物理伤害 ×0.8、雷电伤害 ×1.6，七种异常耐受各 +45，弹刀力 90。弱化受击反应，移动变慢，持续 40 秒。",
             "singleGridQty": "2",
             "type": "香"
         },
         {
             "name": "振奋香",
+            "image": "Uplifting Aromatic",
             "effect": "自身及范围内队友获得物理攻击力 +10%，并获得一次受击伤害 ×0.1 的护盾，持续 40 秒。",
             "singleGridQty": "2",
             "type": "香"
         },
         {
             "name": "酸蚀喷雾",
+            "image": "Acid Spraymist",
             "effect": "受影响敌人的物理攻击力 -15%，持续 60 秒。",
             "singleGridQty": "2",
             "type": "香"
         },
         {
             "name": "狂热香药",
+            "image": "Bloodboil Aromatic",
             "effect": "物理攻击力 +35%，受到的物理和属性伤害 ×1.35，精力上限 +20%，每秒精力恢复量 +5 点，持续 60 秒。",
             "singleGridQty": "2",
             "type": "香"
         },
         {
             "name": "召咒魂铃",
+            "image": "Wraith Calling Bell",
             "effect": "召出追踪咒魂，魔力攻击力 153，削韧 3。消耗 6 点专注值，可重复使用。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "恶兆幼子像",
+            "image": "Omen Bairn",
             "effect": "爆炸神圣攻击力 63，冲击力7（击退），削韧 15。追踪咒魂每枚神圣攻击力 42，削韧 1。消耗 24 点专注值，可重复使用。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "王室恶兆幼子像",
+            "image": "Regal Omen Bairn",
             "effect": "爆炸神圣攻击力 69，冲击力7（击退），削韧 15。追踪咒魂每枚神圣攻击力 36，削韧 1。消耗 50 点专注值，可重复使用。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "稚幼祖灵头部",
+            "image": "Ancestral Infant's Head",
             "effect": "喷出灵魂水雾，每次命中魔力攻击力 33，削韧 0。消耗 17 点专注值，可重复使用。",
             "singleGridQty": "1",
             "type": "道具"
         },
         {
             "name": "火油脂",
+            "image": "Fire Grease",
             "effect": "武器附加 火焰攻击力 21（参数基数 35），持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "雷油脂",
+            "image": "Lightning Grease",
             "effect": "武器附加 雷电攻击力 21（参数基数 35），持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "魔力油脂",
+            "image": "Magic Grease",
             "effect": "武器附加 魔力攻击力 21（参数基数 35），持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "圣油脂",
+            "image": "Holy Grease",
             "effect": "武器附加 神圣攻击力 21（参数基数 35），持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "出血油脂",
+            "image": "Blood Grease",
             "effect": "武器附加 30 点出血累积，持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "催眠油脂",
+            "image": "Soporific Grease",
             "effect": "武器附加 30 点睡眠累积，持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "中毒油脂",
+            "image": "Poison Grease",
             "effect": "武器附加 30 点中毒累积，持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "结冰油脂",
+            "image": "Freezing Grease",
             "effect": "武器附加 30 点冻伤累积，持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "腐败油脂",
+            "image": "Rot Grease",
             "effect": "武器附加 30 点腐败累积，持续 30 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "伤龙油脂",
+            "image": "Dragonwound Grease",
             "effect": "物理攻击力 +10%，对古龙额外增伤 20%，对龙额外增伤 30%，持续 60 秒。",
             "singleGridQty": "2",
             "type": "油脂"
         },
         {
             "name": "坚盾油脂",
+            "image": "Shield Grease",
             "effect": "盾牌受到的物理和属性伤害倍率 ×0.8，防御强度 ×1.13，持续 60 秒。",
             "singleGridQty": "3",
             "type": "油脂"
         },
         {
             "name": "徘徊赐福",
+            "image": "Wending Grace",
             "effect": "持有时可在落败后自动复活一次。复活后 5 秒内，每 0.5 秒恢复血量上限的 5% + 1 点。",
             "singleGridQty": "1",
             "type": "道具"
