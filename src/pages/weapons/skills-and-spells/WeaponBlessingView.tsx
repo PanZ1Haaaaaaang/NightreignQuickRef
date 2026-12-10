@@ -55,7 +55,7 @@ export default function WeaponBlessingView({ initialKeyword }: { initialKeyword:
         locale={{ emptyText: '没有匹配的武器或庇佑' }}
       />
       <p className={styles.blessingSource}>
-        庇佑数值沿用原表，待逐项核对现版参数。{' '}
+        数据参考 Smithbox 解包与社区资料。基值和倍率采用参数口径，实际命中与触发条件见各项说明。{' '}
         <a href={WEAPON_BLESSING_REFERENCE.url} target="_blank" rel="noreferrer">
           {WEAPON_BLESSING_REFERENCE.title}
         </a>
