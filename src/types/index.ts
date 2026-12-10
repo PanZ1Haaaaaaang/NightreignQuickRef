@@ -528,10 +528,11 @@ export interface WeaponPanelCatalog extends WeaponPanelParameters {
 
 export interface WeaponSkillHit {
   name: string;
-  variant: 'projectile' | 'reference' | 'alternate' | 'sequence';
+  variant: 'projectile' | 'reference' | 'alternate' | 'sequence' | 'direct';
   behaviorId: number;
   attackId: number;
   bulletId?: number;
+  bulletChain?: readonly number[];
   motion: Partial<Record<WeaponScalingDamageType, number>>;
   base: Partial<Record<WeaponScalingDamageType, number>>;
   correctionId: number;
@@ -565,9 +566,16 @@ export interface WeaponSkillCatalog {
         name: string;
         fp: number;
         followupFp: number;
+        followupLabel?: string;
         hits?: readonly WeaponSkillHit[];
         note?: string;
         fullHit?: { label: string; attackIds: readonly number[] };
+        enchantment?: {
+          damageType: WeaponScalingDamageType;
+          attack: number;
+          duration: number;
+          effectIds: readonly number[];
+        };
         buff?: {
           behaviorId: number;
           bulletId: number;

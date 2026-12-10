@@ -158,5 +158,9 @@ export function calculateWeaponSkillHit(
       },
     ];
   });
-  return { parts, referenceTotal: parts.reduce((sum, part) => sum + part.reference, 0) };
+  return {
+    parts,
+    effectiveCorrectionId: correctionId,
+    referenceTotal: parts.reduce((sum, part) => sum + part.reference, 0),
+  };
 }

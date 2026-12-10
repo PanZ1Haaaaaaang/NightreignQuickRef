@@ -66,39 +66,51 @@ const hitColumns: TableColumnsType<HitRow> = [
 function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinforceId: number; baseAtkRate: number }) {
   return (
     <div className={styles.skillCalculation}>
-      {row.parts.map((part) => (
-        <div key={part.damageType}>
-          <strong>{damageName(part.damageType)}</strong>
-          {part.motion > 0 && (
+      {row.parts.map((part) => {
+        const scaling = part.scaling.filter(({ weight }) => weight !== 0);
+        return (
+          <div key={part.damageType}>
+            <strong>{damageName(part.damageType)}</strong>
+            {part.motion > 0 && (
+              <p>
+                A 类　武器分项 {format(part.weaponAttack)} × {part.motion}% = {format(part.weaponContribution)}
+              </p>
+            )}
+            {part.hitBase > 0 && (
+              <>
+                <p>
+                  B 类　{part.hitBase} × {format(baseAtkRate)} + 补正 {format(part.bonus)} ={' '}
+                  {format(part.base + part.bonus)}
+                </p>
+                <p>
+                  {scaling.length
+                    ? `${part.curveId} 号曲线 · ${scaling
+                        .map(
+                          ({ stat, points, weight, growth }) =>
+                            `${stat} ${points}（${format(weight)}% × ${format(growth)}%）`,
+                        )
+                        .join(' / ')}`
+                    : '该分项无能力补正'}
+                </p>
+              </>
+            )}
             <p>
-              A 类　武器分项 {format(part.weaponAttack)} × {part.motion}% = {format(part.weaponContribution)}
+              参考分项 {format(part.weaponContribution + part.base + part.bonus)} × {WEAPON_REFERENCE_PANEL_RATE} ={' '}
+              {format(part.reference)}
             </p>
-          )}
-          {part.hitBase > 0 && (
-            <>
-              <p>
-                B 类　{part.hitBase} × {format(baseAtkRate)} + 补正 {format(part.bonus)} ={' '}
-                {format(part.base + part.bonus)}
-              </p>
-              <p>
-                {part.scaling.length
-                  ? `${part.curveId} 号曲线 · ${part.scaling
-                      .map(
-                        ({ stat, points, weight, growth }) =>
-                          `${stat} ${points}（${format(weight)}% × ${format(growth)}%）`,
-                      )
-                      .join(' / ')}`
-                  : '该分项无能力补正'}
-              </p>
-            </>
-          )}
-        </div>
-      ))}
+          </div>
+        );
+      })}
       {row.weaponStatusRate !== undefined && <p>武器异常累积倍率 {row.weaponStatusRate}%</p>}
       <p className={styles.notes}>
         强化行 {reinforceId} · 行为 {row.behaviorId}
-        {row.bulletId !== undefined && ` · 弹体 ${row.bulletId}`} · 攻击行 {row.attackId}
-        {row.correctionId >= 0 && ` · 补正覆盖 ${row.correctionId}`}
+        {row.bulletChain
+          ? ` · 弹体 ${row.bulletChain.join(' → ')}`
+          : row.bulletId !== undefined && ` · 弹体 ${row.bulletId}`}{' '}
+        · 攻击行 {row.attackId}
+        {row.correctionId >= 0
+          ? ` · 补正覆盖 ${row.correctionId}`
+          : row.parts.some(({ hitBase }) => hitBase > 0) && ` · 沿用武器补正 ${row.effectiveCorrectionId}`}
       </p>
     </div>
   );
@@ -161,6 +173,7 @@ export default function WeaponSkillPreview({
     ...calculateWeaponSkillHit(parameters, CATALOG.attackElementCorrections, weaponId, panel, stats, hit),
   }));
   const dot = skill.hits?.find((hit) => hit.damageOverTime)?.damageOverTime;
+  const enchantment = skill.enchantment;
   const fullHit = skill.fullHit;
   const fullHitValue = fullHit
     ? rows
@@ -190,7 +203,7 @@ export default function WeaponSkillPreview({
         {(skill.hits || skill.buff) && skill.fp >= 0 && (
           <span className={styles.points}>
             消耗专注值 {skill.fp}
-            {skill.followupFp > 0 && ` · 续发 ${skill.followupFp}`}
+            {skill.followupFp > 0 && ` · ${skill.followupLabel ?? '续发'} ${skill.followupFp}`}
           </span>
         )}
       </div>
@@ -227,6 +240,13 @@ export default function WeaponSkillPreview({
             </div>
           )}
           <div className={styles.notes}>
+            {enchantment && (
+              <p>
+                专注值足够时，接重击附魔增加 {enchantment.attack} 点{damageName(enchantment.damageType)}攻击参数，按 ×
+                {WEAPON_REFERENCE_PANEL_RATE} 口径为 +{format(enchantment.attack * WEAPON_REFERENCE_PANEL_RATE)}， 持续{' '}
+                {enchantment.duration} 秒。特殊效果 {enchantment.effectIds.join(' / ')}。
+              </p>
+            )}
             {dot && (
               <p>
                 剑气附加持续扣血，每 {dot.motionInterval} 秒扣除目标最大生命值的 {format(dot.changeHpRate)}% +{' '}
