@@ -245,9 +245,9 @@ export default function WeaponSkillPreview({
           <div className={styles.notes}>
             {enchantment && (
               <p>
-                专注值足够时，接重击附魔增加 {enchantment.attack} 点{damageName(enchantment.damageType)}攻击参数，按 ×
-                {WEAPON_REFERENCE_PANEL_RATE} 口径为 +{format(enchantment.attack * WEAPON_REFERENCE_PANEL_RATE)}， 持续{' '}
-                {enchantment.duration} 秒。特殊效果 {enchantment.effectIds.join(' / ')}。
+                附魔增加 {enchantment.attack} 点{damageName(enchantment.damageType)}攻击参数，参考换算为 +
+                {format(enchantment.attack * WEAPON_REFERENCE_PANEL_RATE)}，持续 {enchantment.duration} 秒。特殊效果{' '}
+                {enchantment.effectIds.join(' / ')}。
               </p>
             )}
             {dot && (
