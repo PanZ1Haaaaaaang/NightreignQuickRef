@@ -1,0 +1,247 @@
+import { useState } from 'react';
+import { Empty, Select, Table, Tag } from 'antd';
+import type { TableColumnsType } from 'antd';
+import { DAMAGE_LABELS } from '@/assets/icons/damage';
+import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import skillData from '@/data/zh-CN/weapon-skill-preview.json';
+import {
+  calculateWeaponPanel,
+  calculateWeaponSkillHit,
+  WEAPON_REFERENCE_PANEL_RATE,
+} from '@/features/weapons/weaponPanel';
+import { getWeaponSkillOptions } from '@/features/weapons/weaponSkillOptions';
+import type { WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit } from '@/types';
+import styles from './weaponPanelView.module.css';
+
+const CATALOG: WeaponSkillCatalog = skillData as WeaponSkillCatalog;
+const format = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format;
+
+type HitResult = ReturnType<typeof calculateWeaponSkillHit>;
+type HitRow = WeaponSkillHit & HitResult;
+
+function damageName(type: HitResult['parts'][number]['damageType']) {
+  return type === 'physical' ? '物理' : DAMAGE_LABELS[type];
+}
+
+const hitColumns: TableColumnsType<HitRow> = [
+  {
+    title: '命中段',
+    key: 'name',
+    width: 96,
+    render: (_, row) => {
+      const motion = [...new Set(row.parts.map((part) => part.motion).filter(Boolean))];
+      const ratio = motion.length === 1 ? ` · ${motion[0]}%` : '';
+      return (
+        <span className={styles.skillHitName}>
+          {row.name}
+          {row.variant === 'reference' && <Tag>旧表{ratio}</Tag>}
+          {row.variant === 'alternate' && <Tag>候选{ratio}</Tag>}
+        </span>
+      );
+    },
+  },
+  {
+    title: '分项',
+    key: 'parts',
+    render: (_, row) => (
+      <div className={styles.skillDamage}>
+        {row.parts.map((part) => (
+          <span className={styles.damageLabel} key={part.damageType}>
+            <DamageTypeIcon type={part.damageType === 'physical' ? 'standard' : part.damageType} size={16} />
+            {damageName(part.damageType)} {format(part.reference)}
+          </span>
+        ))}
+      </div>
+    ),
+  },
+  {
+    title: '参考合计',
+    dataIndex: 'referenceTotal',
+    width: 76,
+    align: 'right',
+    render: (value: number) => <strong>{format(value)}</strong>,
+  },
+];
+
+function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinforceId: number; baseAtkRate: number }) {
+  return (
+    <div className={styles.skillCalculation}>
+      {row.parts.map((part) => (
+        <div key={part.damageType}>
+          <strong>{damageName(part.damageType)}</strong>
+          {part.motion > 0 && (
+            <p>
+              A 类　武器分项 {format(part.weaponAttack)} × {part.motion}% = {format(part.weaponContribution)}
+            </p>
+          )}
+          {part.hitBase > 0 && (
+            <>
+              <p>
+                B 类　{part.hitBase} × {format(baseAtkRate)} + 补正 {format(part.bonus)} ={' '}
+                {format(part.base + part.bonus)}
+              </p>
+              <p>
+                {part.scaling.length
+                  ? `${part.curveId} 号曲线 · ${part.scaling
+                      .map(
+                        ({ stat, points, weight, growth }) =>
+                          `${stat} ${points}（${format(weight)}% × ${format(growth)}%）`,
+                      )
+                      .join(' / ')}`
+                  : '该分项无能力补正'}
+              </p>
+            </>
+          )}
+        </div>
+      ))}
+      {row.weaponStatusRate !== undefined && <p>武器异常累积倍率 {row.weaponStatusRate}%</p>}
+      <p className={styles.notes}>
+        强化行 {reinforceId} · 行为 {row.behaviorId}
+        {row.bulletId !== undefined && ` · 弹体 ${row.bulletId}`} · 攻击行 {row.attackId}
+        {row.correctionId >= 0 && ` · 补正覆盖 ${row.correctionId}`}
+      </p>
+    </div>
+  );
+}
+
+function SkillBuff({ buff }: { buff: NonNullable<WeaponSkillCatalog['skills'][number]['buff']> }) {
+  return (
+    <>
+      <dl className={styles.skillBuff}>
+        <div>
+          <dt>攻击力</dt>
+          <dd>+{format((buff.attackRate - 1) * 100)}%</dd>
+        </div>
+        <div>
+          <dt>所受伤害</dt>
+          <dd>−{format((1 - buff.damageTakenRate) * 100)}%</dd>
+        </div>
+        <div>
+          <dt>持续</dt>
+          <dd>{buff.duration} 秒</dd>
+        </div>
+      </dl>
+      <p className={styles.notes}>
+        纯增益 · 行为 {buff.behaviorId} · 弹体 {buff.bulletId} · 特殊效果 {buff.effectId}
+      </p>
+    </>
+  );
+}
+
+interface WeaponSkillPreviewProps {
+  parameters: WeaponPanelParameters;
+  weaponId: number;
+  level: number;
+  cursed: boolean;
+  panel: ReturnType<typeof calculateWeaponPanel>;
+  stats: Parameters<typeof calculateWeaponPanel>[3];
+}
+
+export default function WeaponSkillPreview({
+  parameters,
+  weaponId,
+  level,
+  cursed,
+  panel,
+  stats,
+}: WeaponSkillPreviewProps) {
+  const [selection, setSelection] = useState<number>();
+  const options = getWeaponSkillOptions(CATALOG, weaponId, level, cursed);
+  const previewArt = CATALOG.weapons[weaponId]?.previewArt;
+  const value =
+    options.find((option) => option.value === selection)?.value ??
+    options.find((option) => option.value === previewArt)?.value ??
+    options.find((option) => CATALOG.skills[option.value].hits || CATALOG.skills[option.value].buff)?.value ??
+    options[0]?.value;
+  const skill = CATALOG.skills[value];
+  if (!skill) return <Empty description="这把武器的战技参数尚待核验" />;
+
+  const rows = (skill.hits ?? []).map((hit) => ({
+    ...hit,
+    ...calculateWeaponSkillHit(parameters, CATALOG.attackElementCorrections, weaponId, panel, stats, hit),
+  }));
+  const dot = skill.hits?.find((hit) => hit.damageOverTime)?.damageOverTime;
+  const fullHit = skill.fullHit;
+  const fullHitValue = fullHit
+    ? rows
+        .filter(({ attackId }) => fullHit.attackIds.includes(attackId))
+        .reduce((sum, hit) => sum + hit.referenceTotal, 0)
+    : undefined;
+  return (
+    <div className={styles.skillPreview}>
+      <div className={styles.skillToolbar}>
+        {options.length > 1 ? (
+          <div className={styles.field}>
+            <label htmlFor="weapon-skill-choice">战技候选</label>
+            <Select
+              id="weapon-skill-choice"
+              value={value}
+              options={options}
+              onChange={setSelection}
+              showSearch={{ optionFilterProp: 'label' }}
+            />
+          </div>
+        ) : (
+          <div className={styles.weaponTitle}>
+            <strong>{skill.name}</strong>
+            <Tag>固定战技</Tag>
+          </div>
+        )}
+        {(skill.hits || skill.buff) && skill.fp >= 0 && (
+          <span className={styles.points}>
+            消耗专注值 {skill.fp}
+            {skill.followupFp > 0 && ` · 续发 ${skill.followupFp}`}
+          </span>
+        )}
+      </div>
+      {skill.buff ? (
+        <>
+          <SkillBuff buff={skill.buff} />
+          <p className={styles.notes}>{skill.note}</p>
+        </>
+      ) : rows.length > 0 ? (
+        <>
+          <Table
+            key={value}
+            rowKey="attackId"
+            size="small"
+            tableLayout="fixed"
+            pagination={false}
+            columns={hitColumns}
+            dataSource={rows}
+            expandable={{
+              columnWidth: 32,
+              expandedRowRender: (row) => (
+                <HitCalculation
+                  row={row}
+                  reinforceId={panel.reinforceId}
+                  baseAtkRate={parameters.reinforcements[panel.reinforceId].baseAtkRate}
+                />
+              ),
+            }}
+            scroll={{ x: 300 }}
+          />
+          {fullHit && fullHitValue !== undefined && (
+            <div className={styles.skillSequenceTotal}>
+              {fullHit.label}参考合计 <strong>{format(fullHitValue)}</strong>
+            </div>
+          )}
+          <div className={styles.notes}>
+            {dot && (
+              <p>
+                剑气附加持续扣血，每 {dot.motionInterval} 秒扣除目标最大生命值的 {format(dot.changeHpRate)}% +{' '}
+                {dot.changeHpPoint}，持续 {dot.effectEndurance} 秒。连续命中的刷新与叠加待实测。
+              </p>
+            )}
+            {skill.note && <p>{skill.note}</p>}
+            <p>
+              参考攻击力按各命中段单独试算，使用 ×{WEAPON_REFERENCE_PANEL_RATE} 口径。目标减伤、取整及实战扣血待核验。
+            </p>
+          </div>
+        </>
+      ) : (
+        <p className={styles.notes}>该战技已在当前装备来源的候选中找到，命中段与数值待核验。</p>
+      )}
+    </div>
+  );
+}

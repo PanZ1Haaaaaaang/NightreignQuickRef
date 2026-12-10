@@ -1,4 +1,10 @@
-import type { NightfarerStats, WeaponPanelParameters, WeaponPanelStat, WeaponScalingDamageType } from '@/types';
+import type {
+  NightfarerStats,
+  WeaponPanelParameters,
+  WeaponPanelStat,
+  WeaponScalingDamageType,
+  WeaponSkillHit,
+} from '@/types';
 
 // EquipParamWeapon / AttackElementCorrectParam 中的 Dark 在游戏里显示为神圣。
 const DAMAGE_FIELDS = [
@@ -25,6 +31,9 @@ const CURVE_SEGMENTS = [
 ] as const;
 export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
 
+type AttackStats = Readonly<Pick<NightfarerStats, WeaponPanelStat>>;
+type ParamDamage = (typeof DAMAGE_FIELDS)[number][1];
+
 function curvePercent(curve: WeaponPanelParameters['curves'][number], points: number): number {
   if (points <= curve.stageMaxVal0) return curve.stageMaxGrowVal0;
   for (const [left, right] of CURVE_SEGMENTS) {
@@ -40,12 +49,36 @@ function curvePercent(curve: WeaponPanelParameters['curves'][number], points: nu
   return curve.stageMaxGrowVal4;
 }
 
+function attackScaling(
+  weapon: WeaponPanelParameters['weapons'][number],
+  reinforce: WeaponPanelParameters['reinforcements'][number],
+  correction: WeaponPanelParameters['attackElementCorrections'][number],
+  curve: WeaponPanelParameters['curves'][number],
+  damage: ParamDamage,
+  stats: AttackStats,
+) {
+  return STAT_FIELDS.filter(([, , key]) => correction[`is${key}Correct_by${damage}`] === 1).map(
+    ([stat, weaponStat, paramStat]) => {
+      const points = stats[stat];
+      if (!Number.isFinite(points)) throw new RangeError(`无效的能力值 ${stat}`);
+      const override = correction[`overwrite${paramStat}CorrectRate_by${damage}`];
+      const rawWeight = override === -1 ? weapon[`correct${weaponStat}`] : override;
+      const weight = rawWeight * reinforce[`correct${weaponStat}Rate`];
+      const influenceRate = correction[`Influence${paramStat}CorrectRate_by${damage}`];
+      const growth = curvePercent(curve, points);
+      // 已核面板及本批战技使用完整补正。本批战技所用覆盖行的影响率均为 100%。
+      const multiplier = (weight / 100) * (growth / 100);
+      return { stat, points, weight, growth, influenceRate, multiplier };
+    },
+  );
+}
+
 /** 用实际质变行计算武器攻击力。强化等级相对于该武器的基础品质。 */
 export function calculateWeaponPanel(
   parameters: WeaponPanelParameters,
   weaponId: number,
   level: number,
-  stats: Readonly<Pick<NightfarerStats, WeaponPanelStat>>,
+  stats: AttackStats,
 ) {
   const weapon = parameters.weapons[weaponId];
   if (!weapon) throw new RangeError(`找不到 EquipParamWeapon ${weaponId}`);
@@ -67,20 +100,7 @@ export function calculateWeaponPanel(
 
     const curve = parameters.curves[curveId];
     if (!curve) throw new RangeError(`找不到 CalcCorrectGraph ${curveId}`);
-    const scaling = STAT_FIELDS.filter(([, , key]) => correction[`is${key}Correct_by${paramDamage}`] === 1).map(
-      ([stat, weaponStat, paramStat]) => {
-        const points = stats[stat];
-        if (!Number.isFinite(points)) throw new RangeError(`无效的能力值 ${stat}`);
-        const override = correction[`overwrite${paramStat}CorrectRate_by${paramDamage}`];
-        const rawWeight = override === -1 ? weapon[`correct${weaponStat}`] : override;
-        const weight = rawWeight * reinforce[`correct${weaponStat}Rate`];
-        const influenceRate = correction[`Influence${paramStat}CorrectRate_by${paramDamage}`];
-        const growth = curvePercent(curve, points);
-        // 卡利亚权杖的旧面板对照使用完整补正。影响率另留作实战核验。
-        const multiplier = (weight / 100) * (growth / 100);
-        return { stat, points, weight, growth, influenceRate, multiplier };
-      },
-    );
+    const scaling = attackScaling(weapon, reinforce, correction, curve, paramDamage, stats);
     const bonus = base * scaling.reduce((total, stat) => total + stat.multiplier, 0);
 
     return { damageType, rawBase, curveId, base, bonus, total: base + bonus, scaling };
@@ -93,4 +113,50 @@ export function calculateWeaponPanel(
     // 旧面板的回归口径。动作倍率、等级限制及实际扣血需另外结算。
     referenceTotal: Math.floor(rawTotal * WEAPON_REFERENCE_PANEL_RATE),
   };
+}
+
+/** 计算单一命中参数行的 A / B 贡献，保留各属性和取整前数值。 */
+export function calculateWeaponSkillHit(
+  parameters: WeaponPanelParameters,
+  corrections: WeaponPanelParameters['attackElementCorrections'],
+  weaponId: number,
+  panel: ReturnType<typeof calculateWeaponPanel>,
+  stats: AttackStats,
+  hit: WeaponSkillHit,
+) {
+  const weapon = parameters.weapons[weaponId];
+  const reinforce = parameters.reinforcements[panel.reinforceId];
+  const correctionId = hit.correctionId < 0 ? weapon.attackElementCorrectId : hit.correctionId;
+  const correction = corrections[correctionId] ?? parameters.attackElementCorrections[correctionId];
+  const parts = DAMAGE_FIELDS.flatMap(([damageType, paramDamage], index) => {
+    const part = panel.parts[index];
+    const motion = hit.motion[damageType] ?? 0;
+    const hitBase = hit.base[damageType] ?? 0;
+    const weaponContribution = part.total * (motion / 100);
+    if (!weaponContribution && !hitBase) return [];
+
+    const curve = parameters.curves[part.curveId];
+    if (hitBase && (!curve || !correction)) {
+      throw new RangeError(`命中行 ${hit.attackId} 缺少战技基础攻击补正参数`);
+    }
+    const scaling = hitBase ? attackScaling(weapon, reinforce, correction, curve, paramDamage, stats) : [];
+    const base = hitBase * reinforce.baseAtkRate;
+    const bonus = base * scaling.reduce((total, stat) => total + stat.multiplier, 0);
+    const total = weaponContribution + base + bonus;
+    return [
+      {
+        damageType,
+        curveId: part.curveId,
+        motion,
+        weaponAttack: part.total,
+        weaponContribution,
+        hitBase,
+        base,
+        bonus,
+        scaling,
+        reference: total * WEAPON_REFERENCE_PANEL_RATE,
+      },
+    ];
+  });
+  return { parts, referenceTotal: parts.reduce((sum, part) => sum + part.reference, 0) };
 }

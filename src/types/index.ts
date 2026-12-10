@@ -470,7 +470,7 @@ type WeaponPanelWeaponParam = Record<
 > & { reinforceTypeId: number; attackElementCorrectId: number };
 
 type WeaponPanelReinforceParam = Record<
-  `${ReinforceParamDamage}AtkRate` | `correct${WeaponParamStat}Rate` | 'maxReinforceLevel',
+  `${ReinforceParamDamage}AtkRate` | `correct${WeaponParamStat}Rate` | 'maxReinforceLevel' | 'baseAtkRate',
   number
 >;
 
@@ -524,6 +524,63 @@ export interface WeaponPanelCatalog extends WeaponPanelParameters {
   meta: { regulation: string; familyCount: number; variantCount: number; source: string };
   families: Readonly<Record<number, readonly number[]>>;
   weapons: Readonly<Record<number, WeaponPanelCatalogRow>>;
+}
+
+export interface WeaponSkillHit {
+  name: string;
+  variant: 'projectile' | 'reference' | 'alternate' | 'sequence';
+  behaviorId: number;
+  attackId: number;
+  bulletId?: number;
+  motion: Partial<Record<WeaponScalingDamageType, number>>;
+  base: Partial<Record<WeaponScalingDamageType, number>>;
+  correctionId: number;
+  weaponStatusRate?: number;
+  damageOverTime?: {
+    effectId: number;
+    changeHpRate: number;
+    changeHpPoint: number;
+    effectEndurance: number;
+    motionInterval: number;
+  };
+}
+
+export interface WeaponSkillCatalog {
+  meta: { regulation: string };
+  weapons: Readonly<
+    Record<
+      number,
+      {
+        directArt: number | null;
+        previewArt?: number;
+        pools: readonly { tableId: number; level: number; cursed: boolean; instanceIds: readonly number[] }[];
+      }
+    >
+  >;
+  pools: Readonly<Record<number, readonly number[]>>;
+  skills: Readonly<
+    Record<
+      number,
+      {
+        name: string;
+        fp: number;
+        followupFp: number;
+        hits?: readonly WeaponSkillHit[];
+        note?: string;
+        fullHit?: { label: string; attackIds: readonly number[] };
+        buff?: {
+          behaviorId: number;
+          bulletId: number;
+          attackId: number;
+          effectId: number;
+          duration: number;
+          attackRate: number;
+          damageTakenRate: number;
+        };
+      }
+    >
+  >;
+  attackElementCorrections: WeaponPanelParameters['attackElementCorrections'];
 }
 
 interface WeaponScalingDamageLayout {

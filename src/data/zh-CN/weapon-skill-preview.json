@@ -1,0 +1,1070 @@
+{
+  "meta": {
+    "regulation": "1.03.5"
+  },
+  "weapons": {
+    "3020000": {
+      "directArt": 106,
+      "previewArt": 210,
+      "pools": [
+        {
+          "tableId": 30000000,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020000
+          ]
+        },
+        {
+          "tableId": 30000050,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020050,
+            3020060,
+            3020070
+          ]
+        }
+      ]
+    },
+    "3020500": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30000500,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020500
+          ]
+        }
+      ]
+    },
+    "3020600": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30000600,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020600
+          ]
+        }
+      ]
+    },
+    "3020700": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30000700,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020700
+          ]
+        }
+      ]
+    },
+    "3020800": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30000800,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020800
+          ]
+        }
+      ]
+    },
+    "3020900": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30000900,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3020900
+          ]
+        }
+      ]
+    },
+    "3021000": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30001000,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3021000
+          ]
+        }
+      ]
+    },
+    "3021100": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 30001100,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            3021100
+          ]
+        }
+      ]
+    },
+    "3210000": {
+      "directArt": null,
+      "pools": [
+        {
+          "tableId": 1167,
+          "level": 0,
+          "cursed": false,
+          "instanceIds": [
+            551009,
+            651009,
+            3210000,
+            3210060,
+            3210070
+          ]
+        },
+        {
+          "tableId": 1167,
+          "level": 0,
+          "cursed": true,
+          "instanceIds": [
+            3215000,
+            3215060,
+            3215070
+          ]
+        }
+      ]
+    }
+  },
+  "pools": {
+    "1167": [
+      1167
+    ],
+    "30000000": [
+      100,
+      101,
+      102,
+      103,
+      106,
+      107,
+      108,
+      109,
+      110,
+      112,
+      116,
+      123,
+      124,
+      200,
+      201,
+      203,
+      204,
+      207,
+      209,
+      210,
+      214,
+      216,
+      217,
+      218,
+      219,
+      220,
+      227,
+      228,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      509,
+      600,
+      601,
+      603,
+      604,
+      605,
+      606,
+      607,
+      650,
+      651,
+      652,
+      653,
+      654,
+      700,
+      800,
+      801,
+      802,
+      850
+    ],
+    "30000050": [
+      100,
+      101,
+      102,
+      103,
+      106,
+      107,
+      109,
+      110,
+      112,
+      116,
+      123,
+      124,
+      210,
+      220,
+      502,
+      503,
+      506,
+      509,
+      600,
+      601,
+      607,
+      650,
+      651,
+      652,
+      653,
+      654,
+      700,
+      800,
+      801,
+      802
+    ],
+    "30000500": [
+      207,
+      214,
+      505
+    ],
+    "30000600": [
+      216,
+      217,
+      504
+    ],
+    "30000700": [
+      201,
+      507,
+      603,
+      604,
+      605
+    ],
+    "30000800": [
+      200,
+      203,
+      209,
+      218,
+      219
+    ],
+    "30000900": [
+      227,
+      501
+    ],
+    "30001000": [
+      228
+    ],
+    "30001100": [
+      108,
+      204,
+      606
+    ]
+  },
+  "skills": {
+    "100": {
+      "name": "狮子斩",
+      "fp": 20,
+      "followupFp": -1
+    },
+    "101": {
+      "name": "贯穿",
+      "fp": 9,
+      "followupFp": -1
+    },
+    "102": {
+      "name": "突刺",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "103": {
+      "name": "回旋斩",
+      "fp": 6,
+      "followupFp": 12
+    },
+    "106": {
+      "name": "箭步（上砍）",
+      "fp": 5,
+      "followupFp": 8
+    },
+    "107": {
+      "name": "箭步（回旋斩）",
+      "fp": 5,
+      "followupFp": 8
+    },
+    "108": {
+      "name": "鲜血征收",
+      "fp": 14,
+      "followupFp": -1
+    },
+    "109": {
+      "name": "连击",
+      "fp": 7,
+      "followupFp": -1,
+      "note": "同一次施放依次刺击四次。各段的武器异常倍率可展开查看，备用低倍率动作待实测。",
+      "hits": [
+        {
+          "name": "第 1 刺",
+          "variant": "sequence",
+          "behaviorId": 300000530,
+          "attackId": 300000530,
+          "motion": {
+            "physical": 99,
+            "magic": 99,
+            "fire": 99,
+            "lightning": 99,
+            "holy": 99
+          },
+          "base": {},
+          "correctionId": -1,
+          "weaponStatusRate": 100
+        },
+        {
+          "name": "第 2 刺",
+          "variant": "sequence",
+          "behaviorId": 300000531,
+          "attackId": 300000531,
+          "motion": {
+            "physical": 57,
+            "magic": 57,
+            "fire": 57,
+            "lightning": 57,
+            "holy": 57
+          },
+          "base": {},
+          "correctionId": -1,
+          "weaponStatusRate": 50
+        },
+        {
+          "name": "第 3 刺",
+          "variant": "sequence",
+          "behaviorId": 300000532,
+          "attackId": 300000532,
+          "motion": {
+            "physical": 57,
+            "magic": 57,
+            "fire": 57,
+            "lightning": 57,
+            "holy": 57
+          },
+          "base": {},
+          "correctionId": -1,
+          "weaponStatusRate": 50
+        },
+        {
+          "name": "第 4 刺",
+          "variant": "sequence",
+          "behaviorId": 300000533,
+          "attackId": 300000533,
+          "motion": {
+            "physical": 115,
+            "magic": 115,
+            "fire": 115,
+            "lightning": 115,
+            "holy": 115
+          },
+          "base": {},
+          "correctionId": -1,
+          "weaponStatusRate": 100
+        }
+      ],
+      "fullHit": {
+        "label": "四刺全中",
+        "attackIds": [
+          300000530,
+          300000531,
+          300000532,
+          300000533
+        ]
+      }
+    },
+    "110": {
+      "name": "盲击",
+      "fp": 2,
+      "followupFp": 15
+    },
+    "112": {
+      "name": "二连斩",
+      "fp": 6,
+      "followupFp": 3
+    },
+    "116": {
+      "name": "狩猎巨人",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "123": {
+      "name": "唤起风暴",
+      "fp": 9,
+      "followupFp": 11
+    },
+    "124": {
+      "name": "剑舞",
+      "fp": 6,
+      "followupFp": 6
+    },
+    "200": {
+      "name": "辉剑圆阵",
+      "fp": 10,
+      "followupFp": 4
+    },
+    "201": {
+      "name": "神圣刀刃",
+      "fp": 19,
+      "followupFp": -1
+    },
+    "203": {
+      "name": "辉石魔砾",
+      "fp": 8,
+      "followupFp": 4
+    },
+    "204": {
+      "name": "鲜血斩击",
+      "fp": 6,
+      "followupFp": -1
+    },
+    "207": {
+      "name": "熔岩火浆",
+      "fp": 14,
+      "followupFp": -1
+    },
+    "209": {
+      "name": "重力",
+      "fp": 13,
+      "followupFp": -1
+    },
+    "210": {
+      "name": "风暴刃",
+      "fp": 10,
+      "followupFp": 6,
+      "note": "旧表使用 65% / 66% / 67%。另有 105% / 106% / 107%，现版铁制大剑各段的触发与叠中条件待实测。",
+      "hits": [
+        {
+          "name": "剑气",
+          "variant": "projectile",
+          "behaviorId": 300000410,
+          "attackId": 300000410,
+          "motion": {
+            "physical": 0,
+            "magic": 0,
+            "fire": 0,
+            "lightning": 0,
+            "holy": 0
+          },
+          "base": {
+            "physical": 150,
+            "magic": 0,
+            "fire": 0,
+            "lightning": 0,
+            "holy": 0
+          },
+          "correctionId": 51030,
+          "bulletId": 2060
+        },
+        {
+          "name": "剑身",
+          "variant": "reference",
+          "behaviorId": 300000407,
+          "attackId": 300000407,
+          "motion": {
+            "physical": 65,
+            "magic": 65,
+            "fire": 65,
+            "lightning": 65,
+            "holy": 65
+          },
+          "base": {},
+          "correctionId": -1
+        },
+        {
+          "name": "剑身",
+          "variant": "reference",
+          "behaviorId": 300000408,
+          "attackId": 300000408,
+          "motion": {
+            "physical": 66,
+            "magic": 66,
+            "fire": 66,
+            "lightning": 66,
+            "holy": 66
+          },
+          "base": {},
+          "correctionId": -1
+        },
+        {
+          "name": "剑身",
+          "variant": "reference",
+          "behaviorId": 300000409,
+          "attackId": 300000409,
+          "motion": {
+            "physical": 67,
+            "magic": 67,
+            "fire": 67,
+            "lightning": 67,
+            "holy": 67
+          },
+          "base": {},
+          "correctionId": -1
+        },
+        {
+          "name": "剑身",
+          "variant": "alternate",
+          "behaviorId": 300000411,
+          "attackId": 300000411,
+          "motion": {
+            "physical": 105,
+            "magic": 105,
+            "fire": 105,
+            "lightning": 105,
+            "holy": 105
+          },
+          "base": {},
+          "correctionId": -1
+        },
+        {
+          "name": "剑身",
+          "variant": "alternate",
+          "behaviorId": 300000412,
+          "attackId": 300000412,
+          "motion": {
+            "physical": 106,
+            "magic": 106,
+            "fire": 106,
+            "lightning": 106,
+            "holy": 106
+          },
+          "base": {},
+          "correctionId": -1
+        },
+        {
+          "name": "剑身",
+          "variant": "alternate",
+          "behaviorId": 300000413,
+          "attackId": 300000413,
+          "motion": {
+            "physical": 107,
+            "magic": 107,
+            "fire": 107,
+            "lightning": 107,
+            "holy": 107
+          },
+          "base": {},
+          "correctionId": -1
+        }
+      ]
+    },
+    "214": {
+      "name": "炎击",
+      "fp": 4,
+      "followupFp": 10
+    },
+    "216": {
+      "name": "落雷",
+      "fp": 10,
+      "followupFp": 10
+    },
+    "217": {
+      "name": "雷击斩",
+      "fp": 10,
+      "followupFp": -1
+    },
+    "218": {
+      "name": "伟哉卡利亚",
+      "fp": 26,
+      "followupFp": -1
+    },
+    "219": {
+      "name": "卡利亚大剑",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "220": {
+      "name": "真空斩",
+      "fp": 14,
+      "followupFp": -1
+    },
+    "227": {
+      "name": "寒气冻雾",
+      "fp": 14,
+      "followupFp": -1
+    },
+    "228": {
+      "name": "毒雾",
+      "fp": 14,
+      "followupFp": -1
+    },
+    "501": {
+      "name": "冻霜踏地",
+      "fp": 10,
+      "followupFp": -1
+    },
+    "502": {
+      "name": "风暴足",
+      "fp": 6,
+      "followupFp": -1
+    },
+    "503": {
+      "name": "踢击",
+      "fp": 0,
+      "followupFp": -1
+    },
+    "504": {
+      "name": "雷电羊球",
+      "fp": 5,
+      "followupFp": 5
+    },
+    "505": {
+      "name": "红狮子火焰",
+      "fp": 14,
+      "followupFp": -1,
+      "note": "发射弹体与后继弹体共用一条攻击行。单次命中按所选武器的火焰补正曲线试算，实际命中待核验。",
+      "hits": [
+        {
+          "name": "火焰命中",
+          "variant": "projectile",
+          "behaviorId": 300000140,
+          "attackId": 30020930,
+          "motion": {
+            "physical": 0,
+            "magic": 0,
+            "fire": 0,
+            "lightning": 0,
+            "holy": 0
+          },
+          "base": {
+            "physical": 0,
+            "magic": 0,
+            "fire": 180,
+            "lightning": 0,
+            "holy": 0
+          },
+          "correctionId": 51040,
+          "bulletId": 2570
+        }
+      ]
+    },
+    "506": {
+      "name": "坠落震击",
+      "fp": 14,
+      "followupFp": -1
+    },
+    "507": {
+      "name": "黄金坠落震击",
+      "fp": 22,
+      "followupFp": -1
+    },
+    "509": {
+      "name": "荷莱·露的撼地",
+      "fp": 16,
+      "followupFp": 16
+    },
+    "600": {
+      "name": "决心",
+      "fp": 10,
+      "followupFp": -1
+    },
+    "601": {
+      "name": "侍王骑士的决心",
+      "fp": 15,
+      "followupFp": -1
+    },
+    "603": {
+      "name": "黄金树立誓",
+      "fp": 40,
+      "followupFp": -1,
+      "buff": {
+        "behaviorId": 300000100,
+        "bulletId": 2250,
+        "attackId": 30200921,
+        "effectId": 1730,
+        "duration": 45.0,
+        "attackRate": 1.115,
+        "damageTakenRate": 0.925
+      },
+      "note": "为施放者和范围内队友施加增益。表中的攻防倍率为战技效果本身。"
+    },
+    "604": {
+      "name": "圣律",
+      "fp": 18,
+      "followupFp": -1
+    },
+    "605": {
+      "name": "共享圣律",
+      "fp": 20,
+      "followupFp": -1
+    },
+    "606": {
+      "name": "切腹",
+      "fp": 4,
+      "followupFp": -1
+    },
+    "607": {
+      "name": "岩石剑",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "650": {
+      "name": "野蛮咆哮",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "651": {
+      "name": "战吼",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "652": {
+      "name": "野兽咆哮",
+      "fp": 10,
+      "followupFp": -1
+    },
+    "653": {
+      "name": "山妖咆哮",
+      "fp": 16,
+      "followupFp": 6
+    },
+    "654": {
+      "name": "夸耀咆哮",
+      "fp": 16,
+      "followupFp": -1
+    },
+    "700": {
+      "name": "忍耐",
+      "fp": 9,
+      "followupFp": -1
+    },
+    "800": {
+      "name": "碎步",
+      "fp": 3,
+      "followupFp": -1
+    },
+    "801": {
+      "name": "猎犬步法",
+      "fp": 5,
+      "followupFp": -1
+    },
+    "802": {
+      "name": "潜雾猛禽",
+      "fp": 6,
+      "followupFp": -1
+    },
+    "850": {
+      "name": "白影诱惑",
+      "fp": 15,
+      "followupFp": -1
+    },
+    "1167": {
+      "name": "尸蜡斩击",
+      "fp": 16,
+      "followupFp": -1,
+      "note": "旧表使用 75%。同一 TAE 另引用 115% 的剑身行，触发条件及与剑气叠中待实测。",
+      "hits": [
+        {
+          "name": "剑气",
+          "variant": "projectile",
+          "behaviorId": 300311900,
+          "attackId": 303401700,
+          "motion": {
+            "physical": 0,
+            "magic": 0,
+            "fire": 0,
+            "lightning": 0,
+            "holy": 0
+          },
+          "base": {
+            "physical": 0,
+            "magic": 0,
+            "fire": 0,
+            "lightning": 0,
+            "holy": 300
+          },
+          "correctionId": 50000,
+          "bulletId": 3060,
+          "damageOverTime": {
+            "effectId": 860,
+            "changeHpRate": 0.01,
+            "changeHpPoint": 5,
+            "effectEndurance": 2,
+            "motionInterval": 0.1
+          }
+        },
+        {
+          "name": "剑身",
+          "variant": "reference",
+          "behaviorId": 300311902,
+          "attackId": 303401702,
+          "motion": {
+            "physical": 75,
+            "magic": 75,
+            "fire": 75,
+            "lightning": 75,
+            "holy": 75
+          },
+          "base": {},
+          "correctionId": -1
+        },
+        {
+          "name": "剑身",
+          "variant": "alternate",
+          "behaviorId": 300311901,
+          "attackId": 303401701,
+          "motion": {
+            "physical": 115,
+            "magic": 115,
+            "fire": 115,
+            "lightning": 115,
+            "holy": 115
+          },
+          "base": {},
+          "correctionId": -1
+        }
+      ]
+    }
+  },
+  "attackElementCorrections": {
+    "51030": {
+      "isStrengthCorrect_byPhysics": 1,
+      "isDexterityCorrect_byPhysics": 1,
+      "isMagicCorrect_byPhysics": 0,
+      "isFaithCorrect_byPhysics": 0,
+      "isLuckCorrect_byPhysics": 0,
+      "isStrengthCorrect_byMagic": 1,
+      "isDexterityCorrect_byMagic": 1,
+      "isMagicCorrect_byMagic": 0,
+      "isFaithCorrect_byMagic": 0,
+      "isLuckCorrect_byMagic": 0,
+      "isStrengthCorrect_byFire": 1,
+      "isDexterityCorrect_byFire": 1,
+      "isMagicCorrect_byFire": 0,
+      "isFaithCorrect_byFire": 0,
+      "isLuckCorrect_byFire": 0,
+      "isStrengthCorrect_byThunder": 1,
+      "isDexterityCorrect_byThunder": 1,
+      "isMagicCorrect_byThunder": 0,
+      "isFaithCorrect_byThunder": 0,
+      "isLuckCorrect_byThunder": 0,
+      "isStrengthCorrect_byDark": 1,
+      "isDexterityCorrect_byDark": 1,
+      "isMagicCorrect_byDark": 0,
+      "isFaithCorrect_byDark": 0,
+      "isLuckCorrect_byDark": 0,
+      "overwriteStrengthCorrectRate_byPhysics": 15,
+      "overwriteDexterityCorrectRate_byPhysics": 15,
+      "overwriteMagicCorrectRate_byPhysics": -1,
+      "overwriteFaithCorrectRate_byPhysics": -1,
+      "overwriteLuckCorrectRate_byPhysics": -1,
+      "overwriteStrengthCorrectRate_byMagic": 15,
+      "overwriteDexterityCorrectRate_byMagic": 15,
+      "overwriteMagicCorrectRate_byMagic": -1,
+      "overwriteFaithCorrectRate_byMagic": -1,
+      "overwriteLuckCorrectRate_byMagic": -1,
+      "overwriteStrengthCorrectRate_byFire": 15,
+      "overwriteDexterityCorrectRate_byFire": 15,
+      "overwriteMagicCorrectRate_byFire": -1,
+      "overwriteFaithCorrectRate_byFire": -1,
+      "overwriteLuckCorrectRate_byFire": -1,
+      "overwriteStrengthCorrectRate_byThunder": 15,
+      "overwriteDexterityCorrectRate_byThunder": 15,
+      "overwriteMagicCorrectRate_byThunder": -1,
+      "overwriteFaithCorrectRate_byThunder": -1,
+      "overwriteLuckCorrectRate_byThunder": -1,
+      "overwriteStrengthCorrectRate_byDark": 15,
+      "overwriteDexterityCorrectRate_byDark": 15,
+      "overwriteMagicCorrectRate_byDark": -1,
+      "overwriteFaithCorrectRate_byDark": -1,
+      "overwriteLuckCorrectRate_byDark": -1,
+      "InfluenceStrengthCorrectRate_byPhysics": 100,
+      "InfluenceDexterityCorrectRate_byPhysics": 100,
+      "InfluenceMagicCorrectRate_byPhysics": 100,
+      "InfluenceFaithCorrectRate_byPhysics": 100,
+      "InfluenceLuckCorrectRate_byPhysics": 100,
+      "InfluenceStrengthCorrectRate_byMagic": 100,
+      "InfluenceDexterityCorrectRate_byMagic": 100,
+      "InfluenceMagicCorrectRate_byMagic": 100,
+      "InfluenceFaithCorrectRate_byMagic": 100,
+      "InfluenceLuckCorrectRate_byMagic": 100,
+      "InfluenceStrengthCorrectRate_byFire": 100,
+      "InfluenceDexterityCorrectRate_byFire": 100,
+      "InfluenceMagicCorrectRate_byFire": 100,
+      "InfluenceFaithCorrectRate_byFire": 100,
+      "InfluenceLuckCorrectRate_byFire": 100,
+      "InfluenceStrengthCorrectRate_byThunder": 100,
+      "InfluenceDexterityCorrectRate_byThunder": 100,
+      "InfluenceMagicCorrectRate_byThunder": 100,
+      "InfluenceFaithCorrectRate_byThunder": 100,
+      "InfluenceLuckCorrectRate_byThunder": 100,
+      "InfluenceStrengthCorrectRate_byDark": 100,
+      "InfluenceDexterityCorrectRate_byDark": 100,
+      "InfluenceMagicCorrectRate_byDark": 100,
+      "InfluenceFaithCorrectRate_byDark": 100,
+      "InfluenceLuckCorrectRate_byDark": 100
+    },
+    "51040": {
+      "isStrengthCorrect_byPhysics": 1,
+      "isDexterityCorrect_byPhysics": 0,
+      "isMagicCorrect_byPhysics": 0,
+      "isFaithCorrect_byPhysics": 0,
+      "isLuckCorrect_byPhysics": 0,
+      "isStrengthCorrect_byMagic": 1,
+      "isDexterityCorrect_byMagic": 0,
+      "isMagicCorrect_byMagic": 0,
+      "isFaithCorrect_byMagic": 0,
+      "isLuckCorrect_byMagic": 0,
+      "isStrengthCorrect_byFire": 1,
+      "isDexterityCorrect_byFire": 0,
+      "isMagicCorrect_byFire": 0,
+      "isFaithCorrect_byFire": 0,
+      "isLuckCorrect_byFire": 0,
+      "isStrengthCorrect_byThunder": 1,
+      "isDexterityCorrect_byThunder": 0,
+      "isMagicCorrect_byThunder": 0,
+      "isFaithCorrect_byThunder": 0,
+      "isLuckCorrect_byThunder": 0,
+      "isStrengthCorrect_byDark": 1,
+      "isDexterityCorrect_byDark": 0,
+      "isMagicCorrect_byDark": 0,
+      "isFaithCorrect_byDark": 0,
+      "isLuckCorrect_byDark": 0,
+      "overwriteStrengthCorrectRate_byPhysics": 25,
+      "overwriteDexterityCorrectRate_byPhysics": -1,
+      "overwriteMagicCorrectRate_byPhysics": -1,
+      "overwriteFaithCorrectRate_byPhysics": -1,
+      "overwriteLuckCorrectRate_byPhysics": -1,
+      "overwriteStrengthCorrectRate_byMagic": 25,
+      "overwriteDexterityCorrectRate_byMagic": -1,
+      "overwriteMagicCorrectRate_byMagic": -1,
+      "overwriteFaithCorrectRate_byMagic": -1,
+      "overwriteLuckCorrectRate_byMagic": -1,
+      "overwriteStrengthCorrectRate_byFire": 25,
+      "overwriteDexterityCorrectRate_byFire": -1,
+      "overwriteMagicCorrectRate_byFire": -1,
+      "overwriteFaithCorrectRate_byFire": -1,
+      "overwriteLuckCorrectRate_byFire": -1,
+      "overwriteStrengthCorrectRate_byThunder": 25,
+      "overwriteDexterityCorrectRate_byThunder": -1,
+      "overwriteMagicCorrectRate_byThunder": -1,
+      "overwriteFaithCorrectRate_byThunder": -1,
+      "overwriteLuckCorrectRate_byThunder": -1,
+      "overwriteStrengthCorrectRate_byDark": 25,
+      "overwriteDexterityCorrectRate_byDark": -1,
+      "overwriteMagicCorrectRate_byDark": -1,
+      "overwriteFaithCorrectRate_byDark": -1,
+      "overwriteLuckCorrectRate_byDark": -1,
+      "InfluenceStrengthCorrectRate_byPhysics": 100,
+      "InfluenceDexterityCorrectRate_byPhysics": 100,
+      "InfluenceMagicCorrectRate_byPhysics": 100,
+      "InfluenceFaithCorrectRate_byPhysics": 100,
+      "InfluenceLuckCorrectRate_byPhysics": 100,
+      "InfluenceStrengthCorrectRate_byMagic": 100,
+      "InfluenceDexterityCorrectRate_byMagic": 100,
+      "InfluenceMagicCorrectRate_byMagic": 100,
+      "InfluenceFaithCorrectRate_byMagic": 100,
+      "InfluenceLuckCorrectRate_byMagic": 100,
+      "InfluenceStrengthCorrectRate_byFire": 100,
+      "InfluenceDexterityCorrectRate_byFire": 100,
+      "InfluenceMagicCorrectRate_byFire": 100,
+      "InfluenceFaithCorrectRate_byFire": 100,
+      "InfluenceLuckCorrectRate_byFire": 100,
+      "InfluenceStrengthCorrectRate_byThunder": 100,
+      "InfluenceDexterityCorrectRate_byThunder": 100,
+      "InfluenceMagicCorrectRate_byThunder": 100,
+      "InfluenceFaithCorrectRate_byThunder": 100,
+      "InfluenceLuckCorrectRate_byThunder": 100,
+      "InfluenceStrengthCorrectRate_byDark": 100,
+      "InfluenceDexterityCorrectRate_byDark": 100,
+      "InfluenceMagicCorrectRate_byDark": 100,
+      "InfluenceFaithCorrectRate_byDark": 100,
+      "InfluenceLuckCorrectRate_byDark": 100
+    },
+    "50000": {
+      "isStrengthCorrect_byPhysics": 0,
+      "isDexterityCorrect_byPhysics": 0,
+      "isMagicCorrect_byPhysics": 0,
+      "isFaithCorrect_byPhysics": 0,
+      "isLuckCorrect_byPhysics": 0,
+      "isStrengthCorrect_byMagic": 0,
+      "isDexterityCorrect_byMagic": 0,
+      "isMagicCorrect_byMagic": 0,
+      "isFaithCorrect_byMagic": 0,
+      "isLuckCorrect_byMagic": 0,
+      "isStrengthCorrect_byFire": 0,
+      "isDexterityCorrect_byFire": 0,
+      "isMagicCorrect_byFire": 0,
+      "isFaithCorrect_byFire": 0,
+      "isLuckCorrect_byFire": 0,
+      "isStrengthCorrect_byThunder": 0,
+      "isDexterityCorrect_byThunder": 0,
+      "isMagicCorrect_byThunder": 0,
+      "isFaithCorrect_byThunder": 0,
+      "isLuckCorrect_byThunder": 0,
+      "isStrengthCorrect_byDark": 0,
+      "isDexterityCorrect_byDark": 0,
+      "isMagicCorrect_byDark": 0,
+      "isFaithCorrect_byDark": 0,
+      "isLuckCorrect_byDark": 0,
+      "overwriteStrengthCorrectRate_byPhysics": -1,
+      "overwriteDexterityCorrectRate_byPhysics": -1,
+      "overwriteMagicCorrectRate_byPhysics": -1,
+      "overwriteFaithCorrectRate_byPhysics": -1,
+      "overwriteLuckCorrectRate_byPhysics": -1,
+      "overwriteStrengthCorrectRate_byMagic": -1,
+      "overwriteDexterityCorrectRate_byMagic": -1,
+      "overwriteMagicCorrectRate_byMagic": -1,
+      "overwriteFaithCorrectRate_byMagic": -1,
+      "overwriteLuckCorrectRate_byMagic": -1,
+      "overwriteStrengthCorrectRate_byFire": -1,
+      "overwriteDexterityCorrectRate_byFire": -1,
+      "overwriteMagicCorrectRate_byFire": -1,
+      "overwriteFaithCorrectRate_byFire": -1,
+      "overwriteLuckCorrectRate_byFire": -1,
+      "overwriteStrengthCorrectRate_byThunder": -1,
+      "overwriteDexterityCorrectRate_byThunder": -1,
+      "overwriteMagicCorrectRate_byThunder": -1,
+      "overwriteFaithCorrectRate_byThunder": -1,
+      "overwriteLuckCorrectRate_byThunder": -1,
+      "overwriteStrengthCorrectRate_byDark": -1,
+      "overwriteDexterityCorrectRate_byDark": -1,
+      "overwriteMagicCorrectRate_byDark": -1,
+      "overwriteFaithCorrectRate_byDark": -1,
+      "overwriteLuckCorrectRate_byDark": -1,
+      "InfluenceStrengthCorrectRate_byPhysics": 100,
+      "InfluenceDexterityCorrectRate_byPhysics": 100,
+      "InfluenceMagicCorrectRate_byPhysics": 100,
+      "InfluenceFaithCorrectRate_byPhysics": 100,
+      "InfluenceLuckCorrectRate_byPhysics": 100,
+      "InfluenceStrengthCorrectRate_byMagic": 100,
+      "InfluenceDexterityCorrectRate_byMagic": 100,
+      "InfluenceMagicCorrectRate_byMagic": 100,
+      "InfluenceFaithCorrectRate_byMagic": 100,
+      "InfluenceLuckCorrectRate_byMagic": 100,
+      "InfluenceStrengthCorrectRate_byFire": 100,
+      "InfluenceDexterityCorrectRate_byFire": 100,
+      "InfluenceMagicCorrectRate_byFire": 100,
+      "InfluenceFaithCorrectRate_byFire": 100,
+      "InfluenceLuckCorrectRate_byFire": 100,
+      "InfluenceStrengthCorrectRate_byThunder": 100,
+      "InfluenceDexterityCorrectRate_byThunder": 100,
+      "InfluenceMagicCorrectRate_byThunder": 100,
+      "InfluenceFaithCorrectRate_byThunder": 100,
+      "InfluenceLuckCorrectRate_byThunder": 100,
+      "InfluenceStrengthCorrectRate_byDark": 100,
+      "InfluenceDexterityCorrectRate_byDark": 100,
+      "InfluenceMagicCorrectRate_byDark": 100,
+      "InfluenceFaithCorrectRate_byDark": 100,
+      "InfluenceLuckCorrectRate_byDark": 100
+    }
+  }
+}

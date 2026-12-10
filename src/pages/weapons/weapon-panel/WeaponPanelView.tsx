@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
@@ -12,6 +12,8 @@ import { calculateWeaponPanel, WEAPON_REFERENCE_PANEL_RATE } from '@/features/we
 import type { NightfarerName, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
 import DataManager from '@/utils/dataManager';
 import styles from './weaponPanelView.module.css';
+
+const WeaponSkillPreview = lazy(() => import('./WeaponSkillPreview'));
 
 type Weapon = WeaponPanelCatalog['weapons'][number];
 type PanelResult = ReturnType<typeof calculateWeaponPanel>;
@@ -413,6 +415,30 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
               ))}
             </dl>
           </Panel>
+          {panel && stats && (
+            <div id="weapon-skill-preview">
+              <Collapse
+                items={[
+                  {
+                    key: 'skill',
+                    label: '战技攻击力试算',
+                    children: (
+                      <Suspense fallback={<Spin size="small" />}>
+                        <WeaponSkillPreview
+                          parameters={data}
+                          weaponId={variant}
+                          level={quality.level}
+                          cursed={quality.color === 'red'}
+                          panel={panel}
+                          stats={stats}
+                        />
+                      </Suspense>
+                    ),
+                  },
+                ]}
+              />
+            </div>
+          )}
           <div id="weapon-strength-panel">
             <Collapse
               activeKey={compare ? ['compare'] : []}
