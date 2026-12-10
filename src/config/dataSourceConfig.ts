@@ -29,6 +29,12 @@ export const GUARD_BOOST_REFERENCE: DataSourceItem = {
   icon: 'link',
 };
 
+export const WEAPON_BLESSING_REFERENCE: DataSourceItem = {
+  title: '全传说武器庇佑效果',
+  url: 'https://tieba.baidu.com/p/9889921465?pid=152403477340&cid=#152403477340',
+  icon: 'baidu',
+};
+
 export const EXTRA_POWER_MAP: DataSourceItem = {
   title: 'ExtraPower 点位地图 by：Smillick',
   url: 'https://extrapower.smillick.org/',
@@ -80,11 +86,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://tieba.baidu.com/p/9935090782?pid=152476350171&cid=#152476350171',
         icon: 'baidu',
       },
-      {
-        title: '全传说武器庇佑效果',
-        url: 'https://tieba.baidu.com/p/9889921465?pid=152403477340&cid=#152403477340',
-        icon: 'baidu',
-      },
+      WEAPON_BLESSING_REFERENCE,
       {
         title: '黑夜君临1.02.2部分详细更新内容（包含深夜模式改动）',
         url: 'https://tieba.baidu.com/p/10026641416?pid=152611338073&cid=#152611338073',

@@ -18,7 +18,7 @@ import { navigationUrl, readNavigationTarget, type NavigationTarget } from './ut
 const RelicEntriesView = lazy(() => import('./pages/loadout/relic-entries/RelicEntriesView'));
 const InGameEntriesView = lazy(() => import('./pages/in-run/in-game-entries/InGameEntriesView'));
 const GameMechanicsView = lazy(() => import('./pages/match-rules/game-mechanics/GameMechanicsView'));
-const LegendaryWeaponView = lazy(() => import('./pages/weapons/legendary-weapons/LegendaryWeaponView'));
+const WeaponPanelView = lazy(() => import('./pages/weapons/weapon-panel/WeaponPanelView'));
 const WeaponMechanicsView = lazy(() => import('./pages/weapons/mechanics/WeaponMechanicsView'));
 const CharacterDataView = lazy(() => import('./pages/loadout/character-data/CharacterDataView'));
 const NightlordsView = lazy(() => import('./pages/run-content/nightlords/NightlordsView'));
@@ -50,7 +50,7 @@ const TAB_DATA_GROUPS: Record<string, DataGroup | undefined> = {
   角色数据: 'character',
   夜王数据: 'boss',
   强敌与事件: 'boss',
-  传说武器详情: 'weapon',
+  武器面板: 'weapon',
 };
 
 // 数据组 Promise 缓存：Suspense 需要跨渲染拿到同一个 Promise
@@ -99,7 +99,6 @@ function App() {
 
   const { page, section } = navigation.target;
   const activeTab = page.key;
-  const activeStep = section?.stepIndex ?? 0;
 
   const navigate = (target: NavigationTarget, scrollToSection = false) => {
     const url = navigationUrl(window.location.href, target);
@@ -120,11 +119,6 @@ function App() {
       const nextSection = page.sections.find((item) => item.tabKey === tabKey);
       if (nextSection) navigate({ page, section: nextSection });
     },
-  };
-
-  const handleStepChange = (stepIndex: number) => {
-    const nextSection = page.sections.find((item) => item.stepIndex === stepIndex);
-    if (nextSection) navigate({ page, section: nextSection });
   };
 
   useEffect(() => {
@@ -197,8 +191,10 @@ function App() {
         return <InGameEntriesView {...pageTabs} />;
       case '机制':
         return <WeaponMechanicsView {...pageTabs} />;
-      case '传说武器详情':
-        return <LegendaryWeaponView activeStep={activeStep} onStepChange={handleStepChange} />;
+      case '武器面板':
+        return (
+          <WeaponPanelView key={section?.anchorId} compareLegendary={section?.anchorId === 'weapon-strength-panel'} />
+        );
       case '角色数据':
         return <CharacterDataView {...pageTabs} />;
       case '游戏机制':

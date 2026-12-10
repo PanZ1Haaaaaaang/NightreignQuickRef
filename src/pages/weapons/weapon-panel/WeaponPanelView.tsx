@@ -1,0 +1,471 @@
+import { useMemo, useState } from 'react';
+import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
+import type { TableColumnsType } from 'antd';
+import CharacterAvatar from '@/components/common/CharacterAvatar';
+import CharacterStatLabel from '@/components/common/CharacterStatLabel';
+import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import PageShell from '@/components/common/PageShell';
+import Panel from '@/components/common/Panel';
+import { findCharacterLevel, readNightfarerStats } from '@/features/nightfarers/levels';
+import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
+import { calculateWeaponPanel, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
+import type { NightfarerName, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
+import DataManager from '@/utils/dataManager';
+import styles from './weaponPanelView.module.css';
+
+type Weapon = WeaponPanelCatalog['weapons'][number];
+type PanelResult = ReturnType<typeof calculateWeaponPanel>;
+type PanelPart = PanelResult['parts'][number];
+type ComparisonRow = { name: NightfarerName; panel: PanelResult };
+
+const WEAPON_CATEGORIES: Readonly<Record<number, string>> = {
+  1: '短剑',
+  3: '直剑',
+  5: '大剑',
+  7: '特大剑',
+  9: '曲剑',
+  11: '大曲剑',
+  13: '刀',
+  14: '双头剑',
+  15: '刺剑',
+  16: '重刺剑',
+  17: '斧',
+  19: '大斧',
+  21: '槌',
+  23: '大槌',
+  24: '连枷',
+  25: '矛',
+  28: '大矛',
+  29: '戟',
+  31: '镰刀',
+  35: '拳头',
+  37: '钩爪',
+  39: '软鞭',
+  41: '特大武器',
+  51: '弓',
+  53: '大弓',
+  55: '弩',
+  56: '弩炮',
+  57: '法杖',
+  61: '圣印记',
+  65: '小盾',
+  67: '中盾',
+  69: '大盾',
+  87: '火把',
+};
+
+const QUALITIES = [
+  { label: '白色', short: '白', color: 'default', value: 0 },
+  { label: '蓝色', short: '蓝', color: 'blue', value: 1 },
+  { label: '紫色', short: '紫', color: 'purple', value: 2 },
+  { label: '金色（传说武器）', short: '金', color: 'gold', value: 3 },
+] as const;
+const CURSED_QUALITY = { label: '红色（诅咒武器）', value: 4 };
+const AFFINITIES: Record<Weapon['affinity'], string> = {
+  none: '无质变',
+  fire: '火焰质变',
+  lightning: '雷电质变',
+  holy: '神圣质变',
+  magic: '魔力质变',
+  cold: '寒冷质变',
+  poison: '毒质变',
+  blood: '血质变',
+  occult: '神秘质变',
+  rot: '腐败质变',
+  sleep: '睡眠质变',
+  madness: '发狂质变',
+};
+
+const DAMAGE_ROWS = [
+  { key: 'physical', label: '物理', icon: 'standard', attack: 'attackBasePhysics', guard: 'physGuardCutRate' },
+  { key: 'magic', label: '魔力', icon: 'magic', attack: 'attackBaseMagic', guard: 'magGuardCutRate' },
+  { key: 'fire', label: '火焰', icon: 'fire', attack: 'attackBaseFire', guard: 'fireGuardCutRate' },
+  { key: 'lightning', label: '雷电', icon: 'lightning', attack: 'attackBaseThunder', guard: 'thunGuardCutRate' },
+  { key: 'holy', label: '神圣', icon: 'holy', attack: 'attackBaseDark', guard: 'darkGuardCutRate' },
+] as const;
+const SCALING_FIELDS = [
+  ['力气', 'correctStrength'],
+  ['灵巧', 'correctAgility'],
+  ['智力', 'correctMagic'],
+  ['信仰', 'correctFaith'],
+  ['感应', 'correctLuck'],
+] as const;
+const LEVEL_OPTIONS = Array.from({ length: 15 }, (_, index) => ({ label: `${index + 1} 级`, value: index + 1 }));
+const CATEGORY_OPTIONS = Object.entries(WEAPON_CATEGORIES).map(([value, label]) => ({ label, value: Number(value) }));
+const QUALITY_OPTIONS = [...QUALITIES, CURSED_QUALITY];
+const numberFormat = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+const format = (value: number) => numberFormat.format(value);
+const referencePart = (part: PanelPart) => part.total * WEAPON_REFERENCE_PANEL_RATE;
+
+function panelPart(panel: PanelResult, type: WeaponScalingDamageType) {
+  return panel.parts.find((part) => part.damageType === type);
+}
+
+function qualityOptions(weapon: Weapon, cursedOnly: boolean) {
+  const ordinary = cursedOnly
+    ? []
+    : weapon.levels.map((level) => {
+        const { short, color } = QUALITIES[Math.min(weapon.rarity + level, 3)];
+        return { value: `normal-${level}`, label: `${short} · +${level}`, level, color };
+      });
+  const cursed = [...new Set(weapon.cursedInstances.map(({ level }) => level))].map((level) => ({
+    value: `cursed-${level}`,
+    label: `红 · 诅咒 +${level}`,
+    level,
+    color: 'red',
+  }));
+  return [...ordinary, ...cursed];
+}
+
+type DamageRow = (typeof DAMAGE_ROWS)[number] & {
+  raw: number;
+  guardRate: number;
+  part?: PanelPart;
+};
+
+const damageColumns: TableColumnsType<DamageRow> = [
+  {
+    title: '属性',
+    key: 'damage',
+    width: 100,
+    render: (_, row) => (
+      <span className={styles.damageLabel}>
+        <DamageTypeIcon type={row.icon} size={16} />
+        {row.label}
+      </span>
+    ),
+  },
+  { title: '基础攻击力', dataIndex: 'raw', width: 104, align: 'right' },
+  {
+    title: '强化后基值',
+    key: 'reinforced',
+    width: 104,
+    align: 'right',
+    render: (_, { part }) => (part ? format(part.base) : '—'),
+  },
+  {
+    title: '能力补正加成',
+    key: 'bonus',
+    width: 116,
+    align: 'right',
+    render: (_, { part }) => (part ? format(part.bonus) : '—'),
+  },
+  {
+    title: '参考分项',
+    key: 'reference',
+    width: 96,
+    align: 'right',
+    render: (_, { part }) => (part ? <strong>{format(referencePart(part))}</strong> : '—'),
+  },
+  {
+    title: '基础防御减伤率',
+    dataIndex: 'guardRate',
+    width: 132,
+    align: 'right',
+    render: (value: number) => `${format(value)}%`,
+  },
+];
+
+const comparisonValue = (row: ComparisonRow, type: WeaponScalingDamageType) => {
+  const part = panelPart(row.panel, type);
+  return part ? referencePart(part) : 0;
+};
+const comparisonColumns: TableColumnsType<ComparisonRow> = [
+  {
+    title: '渡夜者',
+    key: 'name',
+    width: 112,
+    render: (_, row) => <CharacterAvatar name={row.name} />,
+  },
+  ...DAMAGE_ROWS.map(({ key, label, icon }) => ({
+    title: (
+      <span className={styles.damageLabel}>
+        <DamageTypeIcon type={icon} size={16} />
+        {label}
+      </span>
+    ),
+    key,
+    width: 93,
+    align: 'right' as const,
+    sorter: (a: ComparisonRow, b: ComparisonRow) => comparisonValue(a, key) - comparisonValue(b, key),
+    render: (_: unknown, row: ComparisonRow) => format(comparisonValue(row, key)),
+  })),
+  {
+    title: '参考合计',
+    key: 'total',
+    width: 112,
+    align: 'right',
+    sorter: (a, b) => a.panel.referenceTotal - b.panel.referenceTotal,
+    defaultSortOrder: 'descend',
+    render: (_, { panel }) => <strong>{format(panel.referenceTotal)}</strong>,
+  },
+];
+
+function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; compareLegendary: boolean }) {
+  const nightfarers = useNightfarerLevels();
+  const [category, setCategory] = useState<number>();
+  const [rarity, setRarity] = useState<number | undefined>(compareLegendary ? 3 : undefined);
+  const [selectedFamily, setSelectedFamily] = useState<number>();
+  const [selection, setSelection] = useState<{ family: number; variant?: number; quality?: string }>();
+  const [selectedCharacter, setSelectedCharacter] = useState<NightfarerName>('追踪者');
+  const [level, setLevel] = useState(15);
+  const [compare, setCompare] = useState(compareLegendary);
+  const families = useMemo(() => {
+    const ids = Object.keys(data.families).map(Number);
+    const nameCounts = new Map<string, number>();
+    for (const id of ids) {
+      const { name } = data.weapons[id];
+      nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
+    }
+    return ids.map((id) => {
+      const { name } = data.weapons[id];
+      return {
+        value: id,
+        label: nameCounts.get(name) === 1 ? name : `${name}（${id}）`,
+        hasCurse: data.families[id].some((variant) => data.weapons[variant].cursedInstances.length > 0),
+      };
+    });
+  }, [data]);
+  const cursedOnly = rarity === CURSED_QUALITY.value;
+  const familyOptions = families.filter(({ value, hasCurse }) => {
+    const weapon = data.weapons[value];
+    const matchesQuality = rarity === undefined || (cursedOnly ? hasCurse : weapon.rarity === rarity);
+    return (category === undefined || weapon.wepType === category) && matchesQuality;
+  });
+
+  const family = familyOptions.find(({ value }) => value === selectedFamily)?.value ?? familyOptions[0]?.value;
+  const variants =
+    family === undefined
+      ? []
+      : data.families[family].filter((id) => !cursedOnly || data.weapons[id].cursedInstances.length);
+  const currentSelection = selection?.family === family ? selection : undefined;
+  const variant = variants.find((id) => id === currentSelection?.variant) ?? variants[0];
+  const weapon = data.weapons[variant];
+  const qualities = weapon ? qualityOptions(weapon, cursedOnly) : [];
+  const quality = qualities.find(({ value }) => value === currentSelection?.quality) ?? qualities[0];
+  const availableNames = nightfarers ? (Object.keys(nightfarers.levels) as NightfarerName[]) : [];
+  const character = availableNames.includes(selectedCharacter)
+    ? selectedCharacter
+    : (availableNames[0] ?? selectedCharacter);
+  const stats = readNightfarerStats(findCharacterLevel(nightfarers?.levels[character], level));
+  const panel = stats && quality ? calculateWeaponPanel(data, variant, quality.level, stats) : undefined;
+  const comparison =
+    compare && quality
+      ? availableNames.flatMap((name) => {
+          const attributes = readNightfarerStats(findCharacterLevel(nightfarers?.levels[name], level));
+          return attributes ? [{ name, panel: calculateWeaponPanel(data, variant, quality.level, attributes) }] : [];
+        })
+      : [];
+
+  const blessingHref =
+    weapon?.rarity === 3
+      ? `?${new URLSearchParams({ page: 'skills-and-spells', section: 'weapon-blessing-effects', blessing: weapon.name })}`
+      : undefined;
+
+  return (
+    <PageShell className={styles.page}>
+      <Panel id="weapon-catalog" className={styles.catalog}>
+        <div className={styles.sectionHeading}>
+          <h2>武器图鉴</h2>
+          <span>
+            {familyOptions.length} / {data.meta.familyCount} 把武器
+          </span>
+        </div>
+        <div className={styles.catalogFilters}>
+          <div className={styles.field}>
+            <label htmlFor="weapon-category">武器类别</label>
+            <Select
+              id="weapon-category"
+              allowClear
+              placeholder="所有类别"
+              value={category}
+              options={CATEGORY_OPTIONS}
+              onChange={setCategory}
+            />
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="weapon-base-rarity">品质筛选</label>
+            <Select
+              id="weapon-base-rarity"
+              allowClear
+              placeholder="所有品质"
+              value={rarity}
+              options={QUALITY_OPTIONS}
+              onChange={setRarity}
+            />
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="weapon-choice">武器</label>
+            <Select
+              id="weapon-choice"
+              showSearch={{ optionFilterProp: 'label' }}
+              placeholder="搜索武器名称"
+              value={family}
+              options={familyOptions}
+              onChange={(id) => {
+                setSelectedFamily(id);
+                setSelection(undefined);
+              }}
+              notFoundContent="没有匹配的武器"
+            />
+          </div>
+        </div>
+      </Panel>
+
+      {weapon && family !== undefined && quality ? (
+        <>
+          <Panel className={styles.detail}>
+            <div className={styles.weaponHeading}>
+              <div>
+                <div className={styles.weaponTitle}>
+                  <h2>{weapon.name}</h2>
+                  <Tag color={quality.color} className={styles.qualityTag}>
+                    {quality.label}
+                  </Tag>
+                </div>
+                <div className={styles.category}>
+                  {WEAPON_CATEGORIES[weapon.wepType]}
+                  {blessingHref && (
+                    <Button href={blessingHref} type="link" size="small">
+                      查看庇佑
+                    </Button>
+                  )}
+                </div>
+              </div>
+              <div className={styles.total} aria-live="polite">
+                <span>参考面板</span>
+                {panel ? (
+                  <strong>{format(panel.referenceTotal)}</strong>
+                ) : nightfarers ? (
+                  <strong>—</strong>
+                ) : (
+                  <Spin size="small" />
+                )}
+              </div>
+            </div>
+
+            <div className={styles.configuration}>
+              <div className={styles.field}>
+                <label htmlFor="weapon-quality">当前品质</label>
+                <Select
+                  id="weapon-quality"
+                  options={qualities}
+                  value={quality.value}
+                  onChange={(value) => setSelection({ family, variant, quality: value })}
+                />
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="weapon-affinity">质变</label>
+                <Select
+                  id="weapon-affinity"
+                  value={variant}
+                  options={variants.map((value) => ({ value, label: AFFINITIES[data.weapons[value].affinity] }))}
+                  onChange={(value) => setSelection({ family, variant: value, quality: quality.value })}
+                />
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="weapon-nightfarer">渡夜者</label>
+                <Select
+                  id="weapon-nightfarer"
+                  value={character}
+                  options={availableNames.map((value) => ({ label: value, value }))}
+                  optionRender={({ data: option }) => <CharacterAvatar name={option.value} />}
+                  onChange={setSelectedCharacter}
+                  loading={!nightfarers}
+                />
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="weapon-character-level">等级</label>
+                <Select id="weapon-character-level" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
+              </div>
+            </div>
+
+            <div className={styles.sectionHeading}>
+              <h3>攻击与防御</h3>
+              <span>基础防御强度 {format(weapon.staminaGuardDef)}</span>
+            </div>
+            <Table
+              rowKey="key"
+              size="small"
+              columns={damageColumns}
+              dataSource={DAMAGE_ROWS.map((damage) => ({
+                ...damage,
+                raw: weapon[damage.attack],
+                guardRate: weapon[damage.guard],
+                part: panel && panelPart(panel, damage.key),
+              }))}
+              pagination={false}
+              scroll={{ x: 652 }}
+            />
+            <div className={styles.sectionHeading}>
+              <h3>基础补正</h3>
+              <span>所选质变的参数权重</span>
+            </div>
+            <dl className={styles.scaling}>
+              {SCALING_FIELDS.map(([stat, field]) => (
+                <div key={stat}>
+                  <dt>
+                    <CharacterStatLabel stat={stat} />
+                  </dt>
+                  <dd>{format(weapon[field])}</dd>
+                  {stats && <dd className={styles.points}>角色 {stats[stat]} 点</dd>}
+                </div>
+              ))}
+            </dl>
+          </Panel>
+          <div id="weapon-strength-panel">
+            <Collapse
+              activeKey={compare ? ['compare'] : []}
+              onChange={(keys) => setCompare(keys.includes('compare'))}
+              items={[
+                {
+                  key: 'compare',
+                  label: '对比全部渡夜者',
+                  children: (
+                    <Table
+                      rowKey="name"
+                      size="small"
+                      columns={comparisonColumns}
+                      dataSource={comparison}
+                      loading={!nightfarers}
+                      locale={{ emptyText: '没有可用的角色数据' }}
+                      rowClassName={(row) => (row.name === character ? styles.selectedCharacter : '')}
+                      pagination={false}
+                      scroll={{ x: 689 }}
+                    />
+                  ),
+                },
+              ]}
+            />
+          </div>
+        </>
+      ) : (
+        <Empty description="没有符合筛选条件的武器" />
+      )}
+
+      <div className={styles.notes}>
+        <p>
+          参考面板将强化后的各项基础攻击力与能力补正加成相加，乘 {WEAPON_REFERENCE_PANEL_RATE}{' '}
+          后对合计向下取整。分项保留两位小数。
+        </p>
+        <p>
+          试算使用渡夜者等级成长的能力点。动作倍率、外部增益与目标减伤另行结算。红色品质使用该诅咒实例的基础强化等级，词条效果另计。
+        </p>
+        <p>
+          数据来源为 Reg. {data.meta.regulation} 的 {data.meta.source}
+        </p>
+      </div>
+    </PageShell>
+  );
+}
+
+export default function WeaponPanelView({ compareLegendary }: { compareLegendary: boolean }) {
+  const data = DataManager.getInstance().getWeaponPanel();
+  if (!data)
+    return (
+      <PageShell>
+        <Empty description="武器参数加载失败，请刷新页面重试" />
+      </PageShell>
+    );
+  return <WeaponCatalog data={data} compareLegendary={compareLegendary} />;
+}

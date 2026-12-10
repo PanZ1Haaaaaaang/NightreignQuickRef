@@ -243,35 +243,6 @@ body[tomato-theme='dark'] .function-menu .ant-menu-submenu .ant-menu-item:hover 
   color: var(--color-title-secondary);
 }
 
-/* ===== 热力图表格特殊样式 ===== */
-.heatmap-table .ant-table-tbody > tr:hover > td {
-  background: transparent !important;
-}
-
-.heatmap-table .ant-table-cell {
-  transition: background-color 0.3s ease;
-  padding: 0;
-}
-
-.heatmap-table .ant-table-tbody > tr > td {
-  padding: 5px !important;
-  text-align: center !important;
-}
-
-.heatmap-table .ant-table-thead > tr > th {
-  text-align: center !important;
-  font-weight: normal !important;
-}
-
-.heatmap-table .ant-table-tbody > tr > td:first-child {
-  background-color: var(--ant-color-bg-container) !important;
-}
-
-[data-theme='dark'] .heatmap-table .ant-table-tbody > tr > td:first-child,
-[tomato-theme='dark'] .heatmap-table .ant-table-tbody > tr > td:first-child {
-  background-color: var(--ant-color-bg-container) !important;
-}
-
 .custom-card .ant-card-head {
   background: var(--table-header-bg);
   border-bottom: 2px solid var(--color-text-2);

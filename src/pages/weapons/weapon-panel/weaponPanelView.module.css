@@ -1,0 +1,177 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.page :global(.ant-table) {
+  min-width: 0;
+}
+
+.catalog,
+.detail {
+  display: grid;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.sectionHeading,
+.weaponHeading,
+.weaponTitle,
+.category,
+.damageLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sectionHeading,
+.weaponHeading {
+  justify-content: space-between;
+}
+
+.sectionHeading h2,
+.sectionHeading h3,
+.weaponTitle h2 {
+  margin: 0;
+}
+
+.sectionHeading h2,
+.sectionHeading h3 {
+  font-size: 1rem;
+}
+
+.weaponTitle h2 {
+  font-size: 1.45rem;
+}
+
+.sectionHeading span,
+.category,
+.total span,
+.field label,
+.points,
+.notes {
+  color: var(--color-text-2);
+  font-size: 0.875rem;
+}
+
+.catalogFilters,
+.configuration {
+  display: grid;
+  gap: 12px;
+}
+
+.catalogFilters {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr);
+}
+
+.configuration {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field :global(.ant-select) {
+  width: 100%;
+}
+
+.total {
+  display: grid;
+  justify-items: start;
+  padding: 8px 16px;
+  min-width: 104px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  background: var(--content-bg);
+}
+
+.total strong {
+  color: var(--color-text-1);
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.weaponHeading {
+  align-items: start;
+}
+
+.qualityTag {
+  margin-inline-end: 0;
+}
+
+.damageLabel {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.scaling {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.scaling > div {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  background: var(--content-bg);
+}
+
+.scaling dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.scaling dd:first-of-type {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.selectedCharacter > td:first-child {
+  font-weight: 700;
+}
+
+.notes {
+  display: grid;
+  gap: 4px;
+}
+
+.notes p {
+  margin: 0;
+}
+
+@media (max-width: 660px) {
+  .page {
+    width: 96%;
+    padding: 12px;
+  }
+
+  .catalog,
+  .detail {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .catalogFilters,
+  .configuration {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogFilters > :last-child {
+    grid-column: span 2;
+  }
+
+  .scaling {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -23,7 +23,7 @@ const CURVE_SEGMENTS = [
   [2, 3],
   [3, 4],
 ] as const;
-const REFERENCE_PANEL_RATE = 0.6;
+export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
 
 function curvePercent(curve: WeaponPanelParameters['curves'][number], points: number): number {
   if (points <= curve.stageMaxVal0) return curve.stageMaxGrowVal0;
@@ -91,6 +91,6 @@ export function calculateWeaponPanel(
     parts,
     rawTotal,
     // 旧面板的回归口径。动作倍率、等级限制及实际扣血需另外结算。
-    referenceTotal: Math.floor(rawTotal * REFERENCE_PANEL_RATE),
+    referenceTotal: Math.floor(rawTotal * WEAPON_REFERENCE_PANEL_RATE),
   };
 }

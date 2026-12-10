@@ -19,7 +19,7 @@ const WeaponMechanicsView: React.FC<PageTabProps> = ({ activeSubTab, onSubTabCha
         items={[
           {
             key: 'mechanics-weapon-scaling',
-            label: '⚖️ 武器补正适配度',
+            label: '⚖️ 武器质变',
             children: <WeaponScalingView />,
           },
           {

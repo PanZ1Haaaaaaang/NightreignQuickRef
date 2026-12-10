@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import type { PageTabProps } from '@/config/navigationConfig';
-import { Button, Checkbox, Input, Select, Table, Tabs, Tag, Tooltip } from 'antd';
+import { Button, Checkbox, Input, Select, Spin, Table, Tabs, Tag, Tooltip } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
@@ -16,6 +16,8 @@ import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import type { DamageType } from '@/types';
 import styles from './weaponSkillMagicView.module.css';
+
+const WeaponBlessingView = lazy(() => import('./WeaponBlessingView'));
 
 type Row = Record<string, string>;
 
@@ -672,6 +674,7 @@ const uniqueWeaponArtMergeRules: MergeRule[] = [
 ];
 
 const WeaponSkillMagicView: React.FC<PageTabProps> = ({ activeSubTab, onSubTabChange }) => {
+  const blessingFilter = new URLSearchParams(window.location.search).get('blessing') ?? '';
   return (
     <div className="content-wrapper">
       <Tabs
@@ -712,6 +715,17 @@ const WeaponSkillMagicView: React.FC<PageTabProps> = ({ activeSubTab, onSubTabCh
                   mergeRules={uniqueWeaponArtMergeRules}
                   damageFilter
                 />
+              </div>
+            ),
+          },
+          {
+            key: '庇佑效果',
+            label: '🌟 庇佑效果',
+            children: (
+              <div id="weapon-blessing-effects">
+                <Suspense fallback={<Spin />}>
+                  <WeaponBlessingView key={blessingFilter} initialKeyword={blessingFilter} />
+                </Suspense>
               </div>
             ),
           },

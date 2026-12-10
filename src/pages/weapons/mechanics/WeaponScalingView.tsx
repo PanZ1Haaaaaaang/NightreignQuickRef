@@ -663,6 +663,7 @@ const WeaponScalingView: React.FC = () => {
             <li key={note}>{note}</li>
           ))}
         </ul>
+        <a href="?page=weapon-panel">查看具体武器的质变面板</a>
       </div>
       <h4 className={styles.heading}>武器/战技适配度</h4>
       <p className={styles.hint}>

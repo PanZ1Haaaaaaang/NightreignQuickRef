@@ -1,6 +1,6 @@
 // 数据管理器 - 按页面分组按需加载 JSON
 import { message } from './feedback';
-import type { CharacterDetailData, DodgeFrameData, EntryData, ItemEffect } from '@/types';
+import type { CharacterDetailData, DodgeFrameData, EntryData, ItemEffect, WeaponPanelCatalog } from '@/types';
 import { loadNightfarerLevels } from '@/features/nightfarers/levels';
 import { loadPotentialEntries } from '@/features/entries/potentialEntries';
 import { loadTalismanEntries } from '@/features/entries/talismanEntries';
@@ -15,21 +15,6 @@ export interface EnhancementCategory {
     [key: string]: string[];
   };
   notes: string[];
-}
-
-export interface WeaponCharacter {
-  [weaponName: string]: {
-    [characterName: string]: number;
-  };
-}
-
-export interface WeaponEffect {
-  [weaponName: string]: {
-    类型: string;
-    特效: string;
-    描述: string;
-    削韧: string;
-  };
 }
 
 export interface CharacterState {
@@ -53,8 +38,7 @@ export interface MagicMove {
 // 缓存数据类型
 type CacheData =
   | EntryData[]
-  | WeaponCharacter
-  | WeaponEffect
+  | WeaponPanelCatalog
   | CharacterData
   | MagicMove[]
   | DodgeFrameData
@@ -99,11 +83,8 @@ const GROUP_FILES: Record<DataGroup, GroupFile[]> = {
     { key: 'dodgeFrames', load: () => import('@/data/zh-CN/dodge-frames.json') },
     { key: 'magicMoveList', load: () => import('@/data/zh-CN/recluse-mixed-magic.json') },
   ],
-  // 传说武器详情页
-  weapon: [
-    { key: 'weaponCharacter', load: () => import('@/data/zh-CN/legendary-weapon-attack-by-nightfarer.json') },
-    { key: 'weaponEffect', load: () => import('@/data/zh-CN/legendary-weapon-effects.json') },
-  ],
+  // 武器面板
+  weapon: [{ key: 'weaponPanel', load: () => import('@/data/zh-CN/weapon-panel.json') }],
   // 夜王Boss数据页
   boss: [{ key: 'inGameSpecialBuff', load: () => import('@/data/zh-CN/in-game-special-buffs.json') }],
 };
@@ -179,12 +160,8 @@ class DataManager {
     return (this.dataCache.get('inGamePotentialEntries') as EntryData[]) || [];
   }
 
-  public getWeaponCharacter(): WeaponCharacter[] {
-    return (this.dataCache.get('weaponCharacter') as WeaponCharacter[]) || [{}];
-  }
-
-  public getWeaponEffect(): WeaponEffect[] {
-    return (this.dataCache.get('weaponEffect') as WeaponEffect[]) || [{}];
+  public getWeaponPanel(): WeaponPanelCatalog | undefined {
+    return this.dataCache.get('weaponPanel') as WeaponPanelCatalog | undefined;
   }
 
   public getCharacterStates(): CharacterData[] {
