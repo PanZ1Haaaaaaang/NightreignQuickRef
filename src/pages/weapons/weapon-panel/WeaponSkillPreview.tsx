@@ -263,7 +263,9 @@ export default function WeaponSkillPreview({
           </div>
         </>
       ) : (
-        !skill.noSkill && <p className={styles.notes}>该武器可获得此战技，命中段与数值待核验。</p>
+        !skill.noSkill && (
+          <p className={styles.notes}>{skill.description ?? '该武器可获得此战技，命中段与数值待核验。'}</p>
+        )
       )}
     </div>
   );

@@ -569,6 +569,7 @@ export interface WeaponSkillCatalog {
         followupFp: number;
         noSkill?: boolean;
         sampleFamilyId?: number;
+        description?: string;
         followupLabel?: string;
         hits?: readonly WeaponSkillHit[];
         note?: string;
