@@ -490,6 +490,42 @@ export interface WeaponPanelParameters {
   >;
 }
 
+interface WeaponPanelCatalogRow extends WeaponPanelWeaponParam {
+  familyId: number;
+  affinity:
+    | 'none'
+    | 'fire'
+    | 'lightning'
+    | 'holy'
+    | 'magic'
+    | 'cold'
+    | 'poison'
+    | 'blood'
+    | 'occult'
+    | 'rot'
+    | 'sleep'
+    | 'madness';
+  name: string;
+  wepType: number;
+  rarity: 0 | 1 | 2 | 3;
+  iconId: number;
+  enableGuard: number;
+  physGuardCutRate: number;
+  magGuardCutRate: number;
+  fireGuardCutRate: number;
+  thunGuardCutRate: number;
+  darkGuardCutRate: number;
+  staminaGuardDef: number;
+  levels: readonly number[];
+  cursedInstances: readonly { instanceId: number; level: number }[];
+}
+
+export interface WeaponPanelCatalog extends WeaponPanelParameters {
+  meta: { regulation: string; familyCount: number; variantCount: number; source: string };
+  families: Readonly<Record<number, readonly number[]>>;
+  weapons: Readonly<Record<number, WeaponPanelCatalogRow>>;
+}
+
 interface WeaponScalingDamageLayout {
   base: Partial<Record<WeaponScalingDamageType, number>>;
   curves?: Partial<Record<WeaponScalingDamageType, WeaponScalingCurve>>;
