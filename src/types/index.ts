@@ -454,6 +454,42 @@ export type WeaponScalingCurve = 'physical' | 'elemental';
 export type WeaponScalingDamageType = 'physical' | 'magic' | 'fire' | 'lightning' | 'holy';
 export type WeaponScalingStat = 'str' | 'dex' | 'int' | 'faith' | 'arc';
 
+// ===== 武器面板（Smithbox 参数索引） =====
+
+export type WeaponPanelStat = Extract<NightfarerStat, '力气' | '灵巧' | '智力' | '信仰' | '感应'>;
+
+type WeaponParamDamage = 'Physics' | 'Magic' | 'Fire' | 'Thunder' | 'Dark';
+type ReinforceParamDamage = 'physics' | 'magic' | 'fire' | 'thunder' | 'dark';
+type WeaponParamStat = 'Strength' | 'Agility' | 'Magic' | 'Faith' | 'Luck';
+type ElementCorrectStat = Exclude<WeaponParamStat, 'Agility'> | 'Dexterity';
+type WeaponPanelCurveStage = 0 | 1 | 2 | 3 | 4;
+
+type WeaponPanelWeaponParam = Record<
+  `attackBase${WeaponParamDamage}` | `correctType_${WeaponParamDamage}` | `correct${WeaponParamStat}`,
+  number
+> & { reinforceTypeId: number; attackElementCorrectId: number };
+
+type WeaponPanelReinforceParam = Record<
+  `${ReinforceParamDamage}AtkRate` | `correct${WeaponParamStat}Rate` | 'maxReinforceLevel',
+  number
+>;
+
+type WeaponPanelElementCorrectParam = Record<
+  | `is${ElementCorrectStat}Correct_by${WeaponParamDamage}`
+  | `overwrite${ElementCorrectStat}CorrectRate_by${WeaponParamDamage}`
+  | `Influence${ElementCorrectStat}CorrectRate_by${WeaponParamDamage}`,
+  number
+>;
+
+export interface WeaponPanelParameters {
+  weapons: Readonly<Record<number, WeaponPanelWeaponParam>>;
+  reinforcements: Readonly<Record<number, WeaponPanelReinforceParam>>;
+  attackElementCorrections: Readonly<Record<number, WeaponPanelElementCorrectParam>>;
+  curves: Readonly<
+    Record<number, Record<`${'stageMaxVal' | 'stageMaxGrowVal' | 'adjPt_maxGrowVal'}${WeaponPanelCurveStage}`, number>>
+  >;
+}
+
 interface WeaponScalingDamageLayout {
   base: Partial<Record<WeaponScalingDamageType, number>>;
   curves?: Partial<Record<WeaponScalingDamageType, WeaponScalingCurve>>;
