@@ -552,6 +552,7 @@ export interface WeaponSkillCatalog {
     Record<
       number,
       {
+        baseArt: number;
         directArt: number | null;
         previewArt?: number;
         pools: readonly { tableId: number; level: number; cursed: boolean; instanceIds: readonly number[] }[];
@@ -566,6 +567,8 @@ export interface WeaponSkillCatalog {
         name: string;
         fp: number;
         followupFp: number;
+        noSkill?: boolean;
+        sampleFamilyId?: number;
         followupLabel?: string;
         hits?: readonly WeaponSkillHit[];
         note?: string;

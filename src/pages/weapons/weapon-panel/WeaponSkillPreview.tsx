@@ -143,6 +143,7 @@ function SkillBuff({ buff }: { buff: NonNullable<WeaponSkillCatalog['skills'][nu
 interface WeaponSkillPreviewProps {
   parameters: WeaponPanelParameters;
   weaponId: number;
+  familyId: number;
   level: number;
   cursed: boolean;
   panel: ReturnType<typeof calculateWeaponPanel>;
@@ -152,6 +153,7 @@ interface WeaponSkillPreviewProps {
 export default function WeaponSkillPreview({
   parameters,
   weaponId,
+  familyId,
   level,
   cursed,
   panel,
@@ -163,18 +165,19 @@ export default function WeaponSkillPreview({
   const value =
     options.find((option) => option.value === selection)?.value ??
     options.find((option) => option.value === previewArt)?.value ??
-    options.find((option) => CATALOG.skills[option.value].hits || CATALOG.skills[option.value].buff)?.value ??
+    options.find((option) => CATALOG.skills[option.value].sampleFamilyId === familyId)?.value ??
     options[0]?.value;
   const skill = CATALOG.skills[value];
-  if (!skill) return <Empty description="这把武器的战技参数尚待核验" />;
+  if (!skill) return <Empty description="当前品质暂无可核验的战技来源" />;
 
-  const rows = (skill.hits ?? []).map((hit) => ({
+  const sample = skill.sampleFamilyId === familyId ? skill : undefined;
+  const rows = (sample?.hits ?? []).map((hit) => ({
     ...hit,
     ...calculateWeaponSkillHit(parameters, CATALOG.attackElementCorrections, weaponId, panel, stats, hit),
   }));
-  const dot = skill.hits?.find((hit) => hit.damageOverTime)?.damageOverTime;
-  const enchantment = skill.enchantment;
-  const fullHit = skill.fullHit;
+  const dot = sample?.hits?.find((hit) => hit.damageOverTime)?.damageOverTime;
+  const enchantment = sample?.enchantment;
+  const fullHit = sample?.fullHit;
   const fullHitValue = fullHit
     ? rows
         .filter(({ attackId }) => fullHit.attackIds.includes(attackId))
@@ -197,19 +200,19 @@ export default function WeaponSkillPreview({
         ) : (
           <div className={styles.weaponTitle}>
             <strong>{skill.name}</strong>
-            <Tag>固定战技</Tag>
+            {!skill.noSkill && <Tag>固定战技</Tag>}
           </div>
         )}
-        {(skill.hits || skill.buff) && skill.fp >= 0 && (
+        {sample && skill.fp >= 0 && (
           <span className={styles.points}>
             消耗专注值 {skill.fp}
             {skill.followupFp > 0 && ` · ${skill.followupLabel ?? '续发'} ${skill.followupFp}`}
           </span>
         )}
       </div>
-      {skill.buff ? (
+      {sample?.buff ? (
         <>
-          <SkillBuff buff={skill.buff} />
+          <SkillBuff buff={sample.buff} />
           <p className={styles.notes}>{skill.note}</p>
         </>
       ) : rows.length > 0 ? (
@@ -260,7 +263,7 @@ export default function WeaponSkillPreview({
           </div>
         </>
       ) : (
-        <p className={styles.notes}>该战技已在当前装备来源的候选中找到，命中段与数值待核验。</p>
+        !skill.noSkill && <p className={styles.notes}>该武器可获得此战技，命中段与数值待核验。</p>
       )}
     </div>
   );
