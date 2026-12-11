@@ -101,7 +101,7 @@ function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinfo
           </div>
         );
       })}
-      {row.weaponStatusRate !== undefined && <p>武器异常累积倍率 {row.weaponStatusRate}%</p>}
+      {row.weaponStatusRate !== undefined && <p>武器异常量表累积倍率 {row.weaponStatusRate}%</p>}
       <p className={styles.notes}>
         强化行 {reinforceId} · 行为 {row.behaviorId}
         {row.bulletChain
