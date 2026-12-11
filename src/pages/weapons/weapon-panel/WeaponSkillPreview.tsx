@@ -253,7 +253,7 @@ export default function WeaponSkillPreview({
             )}
             {dot && (
               <p>
-                剑气附加持续扣血，每 {dot.motionInterval} 秒扣除目标最大生命值的 {format(dot.changeHpRate)}% +{' '}
+                持续扣血效果每 {dot.motionInterval} 秒扣除目标最大生命值的 {format(dot.changeHpRate)}% +{' '}
                 {dot.changeHpPoint}，持续 {dot.effectEndurance} 秒。连续命中的刷新与叠加待实测。
               </p>
             )}
