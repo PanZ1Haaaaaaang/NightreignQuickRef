@@ -467,7 +467,7 @@ type WeaponPanelCurveStage = 0 | 1 | 2 | 3 | 4;
 type WeaponPanelWeaponParam = Record<
   `attackBase${WeaponParamDamage}` | `correctType_${WeaponParamDamage}` | `correct${WeaponParamStat}`,
   number
-> & { reinforceTypeId: number; attackElementCorrectId: number };
+> & { reinforceTypeId: number; attackElementCorrectId: number; atkAttribute: number; atkAttribute2: number };
 
 type WeaponPanelReinforceParam = Record<
   `${ReinforceParamDamage}AtkRate` | `correct${WeaponParamStat}Rate` | 'maxReinforceLevel' | 'baseAtkRate',
@@ -531,6 +531,7 @@ export interface WeaponSkillHit {
   variant: 'projectile' | 'reference' | 'alternate' | 'sequence' | 'direct';
   behaviorId: number;
   attackId: number;
+  atkAttribute: number;
   bulletId?: number;
   bulletChain?: readonly number[];
   motion: Partial<Record<WeaponScalingDamageType, number>>;

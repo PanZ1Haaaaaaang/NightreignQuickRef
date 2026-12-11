@@ -10,7 +10,7 @@ import {
   WEAPON_REFERENCE_PANEL_RATE,
 } from '@/features/weapons/weaponPanel';
 import { getWeaponSkillOptions } from '@/features/weapons/weaponSkillOptions';
-import type { WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit } from '@/types';
+import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit } from '@/types';
 import styles from './weaponPanelView.module.css';
 
 const CATALOG: WeaponSkillCatalog = skillData as WeaponSkillCatalog;
@@ -19,8 +19,8 @@ const format = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).form
 type HitResult = ReturnType<typeof calculateWeaponSkillHit>;
 type HitRow = WeaponSkillHit & HitResult;
 
-function damageName(type: HitResult['parts'][number]['damageType']) {
-  return type === 'physical' ? '物理' : DAMAGE_LABELS[type];
+function damageName(type: DamageType | 'physical' | undefined) {
+  return type === undefined || type === 'physical' ? '物理' : DAMAGE_LABELS[type];
 }
 
 const hitColumns: TableColumnsType<HitRow> = [
@@ -47,8 +47,8 @@ const hitColumns: TableColumnsType<HitRow> = [
       <div className={styles.skillDamage}>
         {row.parts.map((part) => (
           <span className={styles.damageLabel} key={part.damageType}>
-            <DamageTypeIcon type={part.damageType === 'physical' ? 'standard' : part.damageType} size={16} />
-            {damageName(part.damageType)} {format(part.reference)}
+            {part.attackType && <DamageTypeIcon type={part.attackType} size={16} />}
+            {damageName(part.attackType)} {format(part.reference)}
           </span>
         ))}
       </div>
@@ -70,7 +70,7 @@ function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinfo
         const scaling = part.scaling.filter(({ weight }) => weight !== 0);
         return (
           <div key={part.damageType}>
-            <strong>{damageName(part.damageType)}</strong>
+            <strong>{damageName(part.attackType)}</strong>
             {part.motion > 0 && (
               <p>
                 A 类　武器分项 {format(part.weaponAttack)} × {part.motion}% = {format(part.weaponContribution)}

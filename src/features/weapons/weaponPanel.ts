@@ -1,10 +1,18 @@
 import type {
+  DamageType,
   NightfarerStats,
   WeaponPanelParameters,
   WeaponPanelStat,
   WeaponScalingDamageType,
   WeaponSkillHit,
 } from '@/types';
+
+const PHYSICAL_ATTACK_TYPES: Readonly<Partial<Record<number, DamageType>>> = {
+  0: 'slash',
+  1: 'strike',
+  2: 'pierce',
+  3: 'standard',
+};
 
 // EquipParamWeapon / AttackElementCorrectParam 中的 Dark 在游戏里显示为神圣。
 const DAMAGE_FIELDS = [
@@ -128,6 +136,9 @@ export function calculateWeaponSkillHit(
   const reinforce = parameters.reinforcements[panel.reinforceId];
   const correctionId = hit.correctionId < 0 ? weapon.attackElementCorrectId : hit.correctionId;
   const correction = corrections[correctionId] ?? parameters.attackElementCorrections[correctionId];
+  // 252 和 253 分别引用当前武器的第二和第一物理类别。
+  const attribute =
+    hit.atkAttribute === 252 ? weapon.atkAttribute2 : hit.atkAttribute === 253 ? weapon.atkAttribute : hit.atkAttribute;
   const parts = DAMAGE_FIELDS.flatMap(([damageType, paramDamage], index) => {
     const part = panel.parts[index];
     const motion = hit.motion[damageType] ?? 0;
@@ -146,6 +157,7 @@ export function calculateWeaponSkillHit(
     return [
       {
         damageType,
+        attackType: damageType === 'physical' ? PHYSICAL_ATTACK_TYPES[attribute] : damageType,
         curveId: part.curveId,
         motion,
         weaponAttack: part.total,
