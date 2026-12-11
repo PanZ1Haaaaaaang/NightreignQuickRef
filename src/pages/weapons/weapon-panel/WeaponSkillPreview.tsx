@@ -205,8 +205,9 @@ export default function WeaponSkillPreview({
         )}
         {sample && skill.fp >= 0 && (
           <span className={styles.points}>
-            消耗专注值 {skill.fp}
-            {skill.followupFp > 0 && ` · ${skill.followupLabel ?? '续发'} ${skill.followupFp}`}
+            消耗专注值{' '}
+            {skill.branchCosts?.map(({ label, cost }) => `${label} ${cost}`).join(' · ') ??
+              `${skill.fp}${skill.followupFp > 0 ? ` · ${skill.followupLabel ?? '续发'} ${skill.followupFp}` : ''}`}
           </span>
         )}
       </div>

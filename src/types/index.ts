@@ -567,6 +567,7 @@ export interface WeaponSkillCatalog {
         name: string;
         fp: number;
         followupFp: number;
+        branchCosts?: readonly { label: string; cost: number }[];
         noSkill?: boolean;
         sampleFamilyId?: number;
         description?: string;
