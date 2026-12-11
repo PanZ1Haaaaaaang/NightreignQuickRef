@@ -536,6 +536,7 @@ export interface WeaponSkillHit {
   bulletChain?: readonly number[];
   motion: Partial<Record<WeaponScalingDamageType, number>>;
   base: Partial<Record<WeaponScalingDamageType, number>>;
+  weaponAttackBonus?: Partial<Record<WeaponScalingDamageType, number>>;
   correctionId: number;
   weaponStatusRate?: number;
   damageOverTime?: {

@@ -143,7 +143,8 @@ export function calculateWeaponSkillHit(
     const part = panel.parts[index];
     const motion = hit.motion[damageType] ?? 0;
     const hitBase = hit.base[damageType] ?? 0;
-    const weaponContribution = part.total * (motion / 100);
+    const weaponAttack = part.total + (hit.weaponAttackBonus?.[damageType] ?? 0);
+    const weaponContribution = weaponAttack * (motion / 100);
     if (!weaponContribution && !hitBase) return [];
 
     const curve = parameters.curves[part.curveId];
@@ -160,7 +161,7 @@ export function calculateWeaponSkillHit(
         attackType: damageType === 'physical' ? PHYSICAL_ATTACK_TYPES[attribute] : damageType,
         curveId: part.curveId,
         motion,
-        weaponAttack: part.total,
+        weaponAttack,
         weaponContribution,
         hitBase,
         base,
