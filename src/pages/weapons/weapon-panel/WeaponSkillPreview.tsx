@@ -9,7 +9,7 @@ import {
   calculateWeaponSkillHit,
   WEAPON_REFERENCE_PANEL_RATE,
 } from '@/features/weapons/weaponPanel';
-import { getWeaponSkillOptions } from '@/features/weapons/weaponSkillOptions';
+import { getWeaponSkillOptions, getWeaponSkillSample } from '@/features/weapons/weaponSkillOptions';
 import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit } from '@/types';
 import styles from './weaponPanelView.module.css';
 
@@ -172,7 +172,7 @@ export default function WeaponSkillPreview({
   const skill = CATALOG.skills[value];
   if (!skill) return <Empty description="当前品质暂无可核验的战技来源" />;
 
-  const sample = skill.sampleFamilyId === familyId ? skill : undefined;
+  const sample = getWeaponSkillSample(skill, familyId);
   const rows = (sample?.hits ?? []).map((hit) => ({
     ...hit,
     ...calculateWeaponSkillHit(parameters, CATALOG.attackElementCorrections, weaponId, panel, stats, hit),
@@ -205,7 +205,7 @@ export default function WeaponSkillPreview({
             {!skill.noSkill && <Tag>固定战技</Tag>}
           </div>
         )}
-        {sample && skill.fp >= 0 && (
+        {!skill.noSkill && skill.fp >= 0 && (
           <span className={styles.points}>
             消耗专注值{' '}
             {skill.branchCosts?.map(({ label, cost }) => `${label} ${cost}`).join(' · ') ??
@@ -213,6 +213,7 @@ export default function WeaponSkillPreview({
           </span>
         )}
       </div>
+      {skill.description && <p className={styles.notes}>{skill.description}</p>}
       {sample?.buff ? (
         <>
           <SkillBuff buff={sample.buff} />
@@ -221,7 +222,7 @@ export default function WeaponSkillPreview({
       ) : rows.length > 0 ? (
         <>
           <Table
-            key={value}
+            key={`${value}-${familyId}`}
             rowKey="attackId"
             size="small"
             tableLayout="fixed"
@@ -266,9 +267,7 @@ export default function WeaponSkillPreview({
           </div>
         </>
       ) : (
-        !skill.noSkill && (
-          <p className={styles.notes}>{skill.description ?? '该武器可获得此战技，命中段与数值待核验。'}</p>
-        )
+        !skill.noSkill && <p className={styles.notes}>{sample?.note ?? '该武器可获得此战技，命中段与数值待核验。'}</p>
       )}
     </div>
   );

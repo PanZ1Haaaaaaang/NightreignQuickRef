@@ -573,6 +573,8 @@ export interface WeaponSkillCatalog {
         branchCosts?: readonly { label: string; cost: number }[];
         noSkill?: boolean;
         sampleFamilyId?: number;
+        shared?: boolean;
+        variants?: readonly { families: readonly number[]; hits: readonly WeaponSkillHit[] }[];
         description?: string;
         followupLabel?: string;
         hits?: readonly WeaponSkillHit[];

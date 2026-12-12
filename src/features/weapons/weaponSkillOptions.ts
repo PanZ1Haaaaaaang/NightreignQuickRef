@@ -1,5 +1,11 @@
 import type { WeaponSkillCatalog } from '@/types';
 
+export function getWeaponSkillSample(skill: WeaponSkillCatalog['skills'][number], familyId: number) {
+  const variant = skill.variants?.find(({ families }) => families.includes(familyId));
+  if (variant) return { ...skill, hits: variant.hits };
+  return skill.shared || skill.sampleFamilyId === familyId ? skill : undefined;
+}
+
 export function getWeaponSkillOptions(catalog: WeaponSkillCatalog, weaponId: number, level: number, cursed: boolean) {
   const weapon = catalog.weapons[weaponId];
   if (!weapon) return [];
