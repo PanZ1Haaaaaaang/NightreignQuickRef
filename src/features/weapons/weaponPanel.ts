@@ -148,10 +148,11 @@ export function calculateWeaponSkillHit(
     if (!weaponContribution && !hitBase) return [];
 
     const curve = parameters.curves[part.curveId];
-    if (hitBase && (!curve || !correction)) {
+    if (hitBase && !hit.baseOnly && (!curve || !correction)) {
       throw new RangeError(`命中行 ${hit.attackId} 缺少战技基础攻击补正参数`);
     }
-    const scaling = hitBase ? attackScaling(weapon, reinforce, correction, curve, paramDamage, stats) : [];
+    const scaling =
+      hitBase && !hit.baseOnly ? attackScaling(weapon, reinforce, correction, curve, paramDamage, stats) : [];
     const base = hitBase * reinforce.baseAtkRate;
     const bonus = base * scaling.reduce((total, stat) => total + stat.multiplier, 0);
     const total = weaponContribution + base + bonus;

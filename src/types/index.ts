@@ -538,6 +538,7 @@ export interface WeaponSkillHit {
   base: Partial<Record<WeaponScalingDamageType, number>>;
   weaponAttackBonus?: Partial<Record<WeaponScalingDamageType, number>>;
   correctionId: number;
+  baseOnly?: boolean;
   weaponStatusRate?: number;
   damageOverTime?: {
     effectId: number;

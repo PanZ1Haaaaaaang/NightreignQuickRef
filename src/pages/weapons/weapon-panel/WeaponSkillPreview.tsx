@@ -79,18 +79,20 @@ function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinfo
             {part.hitBase > 0 && (
               <>
                 <p>
-                  B 类　{part.hitBase} × {format(baseAtkRate)} + 补正 {format(part.bonus)} ={' '}
-                  {format(part.base + part.bonus)}
+                  B 类　{part.hitBase} × {format(baseAtkRate)}
+                  {!row.baseOnly && ` + 补正 ${format(part.bonus)}`} = {format(part.base + part.bonus)}
                 </p>
                 <p>
-                  {scaling.length
-                    ? `${part.curveId} 号曲线 · ${scaling
-                        .map(
-                          ({ stat, points, weight, growth }) =>
-                            `${stat} ${points}（${format(weight)}% × ${format(growth)}%）`,
-                        )
-                        .join(' / ')}`
-                    : '该分项无能力补正'}
+                  {row.baseOnly
+                    ? `缺少补正行 ${row.correctionId}，仅计算强化后的基值`
+                    : scaling.length
+                      ? `${part.curveId} 号曲线 · ${scaling
+                          .map(
+                            ({ stat, points, weight, growth }) =>
+                              `${stat} ${points}（${format(weight)}% × ${format(growth)}%）`,
+                          )
+                          .join(' / ')}`
+                      : '该分项无能力补正'}
                 </p>
               </>
             )}
