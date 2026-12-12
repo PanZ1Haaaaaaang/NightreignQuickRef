@@ -3,6 +3,7 @@ import { Empty, Select, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
 import {
   calculateWeaponPanel,
@@ -270,7 +271,7 @@ export default function WeaponSkillPreview({
                 {dot.changeHpPoint}，持续 {dot.effectEndurance} 秒。连续命中的刷新与叠加待实测。
               </p>
             )}
-            {skill.note && <p>{skill.note}</p>}
+            {sample?.note && <p>{renderImpulseText(sample.note)}</p>}
             <p>
               参考攻击力按各命中段单独试算，使用 ×{WEAPON_REFERENCE_PANEL_RATE} 口径。目标减伤、取整及实战扣血待核验。
             </p>

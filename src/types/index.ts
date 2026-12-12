@@ -549,6 +549,11 @@ export interface WeaponSkillHit {
   };
 }
 
+interface WeaponSkillSequence {
+  label: string;
+  attackIds: readonly number[];
+}
+
 export interface WeaponSkillCatalog {
   meta: { regulation: string };
   weapons: Readonly<
@@ -576,12 +581,16 @@ export interface WeaponSkillCatalog {
         shared?: boolean;
         metrics?: Readonly<Record<string, string>>;
         source?: string;
-        variants?: readonly { families: readonly number[]; hits: readonly WeaponSkillHit[] }[];
+        variants?: readonly {
+          families: readonly number[];
+          hits: readonly WeaponSkillHit[];
+          fullHit?: WeaponSkillSequence;
+        }[];
         description?: string;
         followupLabel?: string;
         hits?: readonly WeaponSkillHit[];
         note?: string;
-        fullHit?: { label: string; attackIds: readonly number[] };
+        fullHit?: WeaponSkillSequence;
         enchantment?: {
           damageType: WeaponScalingDamageType;
           attack: number;

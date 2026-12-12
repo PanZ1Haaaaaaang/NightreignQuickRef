@@ -2,7 +2,8 @@ import type { WeaponSkillCatalog } from '@/types';
 
 export function getWeaponSkillSample(skill: WeaponSkillCatalog['skills'][number], familyId: number) {
   const variant = skill.variants?.find(({ families }) => families.includes(familyId));
-  if (variant) return { ...skill, hits: variant.hits };
+  // 同名战技的不同动作组可以引用完全不同的攻击行，合计必须与分段一起切换。
+  if (variant) return { ...skill, hits: variant.hits, fullHit: variant.fullHit };
   return skill.shared || skill.sampleFamilyId === familyId ? skill : undefined;
 }
 
