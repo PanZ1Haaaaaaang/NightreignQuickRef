@@ -214,6 +214,16 @@ export default function WeaponSkillPreview({
         )}
       </div>
       {skill.description && <p className={styles.notes}>{skill.description}</p>}
+      {sample?.metrics && (
+        <dl className={styles.skillBuff}>
+          {Object.entries(sample.metrics).map(([label, result]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{result}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {sample?.buff ? (
         <>
           <SkillBuff buff={sample.buff} />
@@ -269,6 +279,7 @@ export default function WeaponSkillPreview({
       ) : (
         !skill.noSkill && <p className={styles.notes}>{sample?.note ?? '该武器可获得此战技，命中段与数值待核验。'}</p>
       )}
+      {sample?.source && <p className={styles.notes}>{sample.source}</p>}
     </div>
   );
 }

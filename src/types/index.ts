@@ -574,6 +574,8 @@ export interface WeaponSkillCatalog {
         noSkill?: boolean;
         sampleFamilyId?: number;
         shared?: boolean;
+        metrics?: Readonly<Record<string, string>>;
+        source?: string;
         variants?: readonly { families: readonly number[]; hits: readonly WeaponSkillHit[] }[];
         description?: string;
         followupLabel?: string;
