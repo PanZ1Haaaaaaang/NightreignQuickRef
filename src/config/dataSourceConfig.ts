@@ -271,6 +271,11 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         icon: 'link',
       },
       {
+        title: 'Eldenpedia（15 级魔法加成与祷告加成对照）',
+        url: 'https://eldenring.wiki.gg/wiki/Nightreign:Armament_Attack_Power_based_on_Character',
+        icon: 'link',
+      },
+      {
         title: '大空洞金武商店对应武器',
         url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=WnAl0U54uSJoMc6y&h_src=YXBwX3NoYXJl&link_id=aa6371e96491&new_post_share_style_v2=0',
         icon: 'link',

@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Button, Empty, Modal, Select, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
+import { STATUS_LABELS } from '@/assets/icons/status';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import StatusIcon from '@/components/common/StatusIcon';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
 import { calculateWeaponSkillHit, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
@@ -112,6 +114,11 @@ function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinfo
         );
       })}
       {row.weaponStatusRate !== undefined && <p>武器异常量表累积倍率 {row.weaponStatusRate}%</p>}
+      {row.weaponBuildup.map(({ status, total }) => (
+        <p key={status}>
+          <StatusIcon status={status} size={16} /> 武器自带部分累积 {format(total)} 点{STATUS_LABELS[status]}量表
+        </p>
+      ))}
       <p className={styles.notes}>
         强化行 {reinforceId} · 行为 {row.behaviorId}
         {row.bulletChain

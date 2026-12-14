@@ -42,6 +42,11 @@ export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
 type AttackStats = Readonly<Pick<NightfarerStats, WeaponPanelStat>>;
 type ParamDamage = (typeof DAMAGE_FIELDS)[number][1];
 
+/** MenuValueTableParam 100–105 按下限分档，零权重不显示字母。 */
+export function weaponScalingGrade(grades: WeaponPanelParameters['scalingGrades'], weight: number) {
+  return (['S', 'A', 'B', 'C', 'D', 'E'] as const).find((grade) => weight >= grades[grade]) ?? '—';
+}
+
 function curvePercent(curve: WeaponPanelParameters['curves'][number], points: number): number {
   if (points <= curve.stageMaxVal0) return curve.stageMaxGrowVal0;
   for (const [left, right] of CURVE_SEGMENTS) {
@@ -102,6 +107,39 @@ export function calculateWeaponGuardBoost(parameters: WeaponPanelParameters, wea
   return { base, rate, total: base * rate };
 }
 
+// 触媒的施法补正与敲击面板分开。风暴管束者的近战版手杖不使用触媒补正行。
+function spellScaling(
+  parameters: WeaponPanelParameters,
+  weapon: WeaponPanelParameters['weapons'][number],
+  reinforce: WeaponPanelParameters['reinforcements'][number],
+  stats: AttackStats,
+) {
+  const id = weapon.attackElementCorrectId;
+  if (id !== 20000 && id !== 30000) return null;
+  const damage = id === 20000 ? 'Magic' : 'Dark';
+  const curveId = weapon[`correctType_${damage}`];
+  const [scaling] = attackScaling(
+    weapon,
+    reinforce,
+    parameters.attackElementCorrections[id],
+    parameters.curves[curveId],
+    damage,
+    stats,
+  );
+  const rate = reinforce.correctSpellScalingRate;
+  // 影响率作用于基础 100 与能力加成之和。此处只求加成，未结算法术威力。
+  const raw = scaling.influenceRate * rate * (1 + scaling.multiplier);
+  return {
+    label: id === 20000 ? '魔法加成' : '祷告加成',
+    curveId,
+    ...scaling,
+    rate,
+    raw,
+    // 消除整数边界的浮点误差，例如智力 11 的辉石杖会算出 104.99999999999999。
+    total: Math.floor(raw + raw * Number.EPSILON),
+  };
+}
+
 /** 用实际质变行计算武器攻击力。 */
 export function calculateWeaponPanel(
   parameters: WeaponPanelParameters,
@@ -127,9 +165,16 @@ export function calculateWeaponPanel(
     return { damageType, rawBase, curveId, base, bonus, total: base + bonus, scaling };
   });
   const rawTotal = parts.reduce((total, part) => total + part.total, 0);
+  const buildup = (parameters.buildup[weaponId] ?? []).map(({ status, curveId, baseByLevel }) => {
+    const base = baseByLevel[level];
+    const growth = curvePercent(parameters.curves[curveId], stats.感应);
+    return { status, curveId, base, growth, total: base * (1 + growth / 100) };
+  });
   return {
     reinforceId,
     parts,
+    buildup,
+    spellScaling: spellScaling(parameters, weapon, reinforce, stats),
     rawTotal,
     // 旧面板的回归口径。动作倍率、等级限制及实际扣血需另外结算。
     referenceTotal: Math.floor(rawTotal * WEAPON_REFERENCE_PANEL_RATE),
@@ -185,8 +230,11 @@ export function calculateWeaponSkillHit(
       },
     ];
   });
+  const rate = hit.weaponStatusRate;
   return {
     parts,
+    // 这里只折算武器自带的量表。战技独立施加的效果由对应命中行另行处理。
+    weaponBuildup: rate ? panel.buildup.map(({ status, total }) => ({ status, total: (total * rate) / 100 })) : [],
     effectiveCorrectionId: correctionId,
     referenceTotal: parts.reduce((sum, part) => sum + part.reference, 0),
   };

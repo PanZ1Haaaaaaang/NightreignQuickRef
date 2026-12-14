@@ -477,6 +477,7 @@ type WeaponPanelReinforceParam = Record<
   | `correct${WeaponParamStat}Rate`
   | 'maxReinforceLevel'
   | 'baseAtkRate'
+  | 'correctSpellScalingRate'
   | 'staminaGuardDefRate',
   number
 >;
@@ -488,8 +489,17 @@ type WeaponPanelElementCorrectParam = Record<
   number
 >;
 
+interface WeaponBuildupParam {
+  status: StatusType;
+  curveId: number;
+  /** 按相对强化等级索引，已计入初始品质对应的效果偏移。 */
+  baseByLevel: readonly number[];
+}
+
 export interface WeaponPanelParameters {
   weapons: Readonly<Record<number, WeaponPanelWeaponParam>>;
+  scalingGrades: Readonly<Record<'S' | 'A' | 'B' | 'C' | 'D' | 'E', number>>;
+  buildup: Readonly<Partial<Record<number, readonly WeaponBuildupParam[]>>>;
   reinforcements: Readonly<Record<number, WeaponPanelReinforceParam>>;
   attackElementCorrections: Readonly<Record<number, WeaponPanelElementCorrectParam>>;
   curves: Readonly<

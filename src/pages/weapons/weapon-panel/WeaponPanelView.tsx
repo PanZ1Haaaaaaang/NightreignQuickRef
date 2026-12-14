@@ -2,15 +2,21 @@ import { lazy, Suspense, useMemo, useState } from 'react';
 import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { ExperimentOutlined } from '@ant-design/icons';
+import { STATUS_LABELS } from '@/assets/icons/status';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
+import StatusIcon from '@/components/common/StatusIcon';
 import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
 import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
-import { calculateWeaponGuardBoost, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
-import type { NightfarerName, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
+import {
+  calculateWeaponGuardBoost,
+  weaponScalingGrade,
+  WEAPON_REFERENCE_PANEL_RATE,
+} from '@/features/weapons/weaponPanel';
+import type { NightfarerName, StatusType, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
 import DataManager from '@/utils/dataManager';
 import {
   getCharacterPanels,
@@ -90,6 +96,7 @@ const LEVEL_OPTIONS = Array.from({ length: 15 }, (_, index) => ({ label: `${inde
 const CATEGORY_OPTIONS = Object.entries(WEAPON_CATEGORIES).map(([value, label]) => ({ label, value: Number(value) }));
 const QUALITY_OPTIONS = [...QUALITIES, CURSED_QUALITY];
 const numberFormat = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+const formatSpellValue = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 4 }).format;
 const format = (value: number) => numberFormat.format(value);
 const referencePart = (part: PanelPart) => part.total * WEAPON_REFERENCE_PANEL_RATE;
 
@@ -166,36 +173,72 @@ const comparisonValue = (row: ComparisonRow, type: WeaponScalingDamageType) => {
   const part = panelPart(row.panel, type);
   return part ? referencePart(part) : 0;
 };
-const comparisonColumns: TableColumnsType<ComparisonRow> = [
-  {
-    title: '渡夜者',
-    key: 'name',
-    width: 164,
-    render: renderComparisonName,
-  },
-  ...DAMAGE_ROWS.map(({ key, label, icon }) => ({
-    title: (
-      <span className={styles.damageLabel}>
-        <DamageTypeIcon type={icon} size={16} />
-        {label}
-      </span>
-    ),
-    key,
-    width: 93,
-    align: 'right' as const,
-    sorter: (a: ComparisonRow, b: ComparisonRow) => comparisonValue(a, key) - comparisonValue(b, key),
-    render: (_: unknown, row: ComparisonRow) => format(comparisonValue(row, key)),
-  })),
-  {
-    title: '参考合计',
+const comparisonDamageColumns: TableColumnsType<ComparisonRow> = DAMAGE_ROWS.map(({ key, label, icon }) => ({
+  title: (
+    <span className={styles.damageLabel}>
+      <DamageTypeIcon type={icon} size={16} />
+      {label}
+    </span>
+  ),
+  key,
+  width: 93,
+  align: 'right',
+  sorter: (a, b) => comparisonValue(a, key) - comparisonValue(b, key),
+  render: (_, row) => format(comparisonValue(row, key)),
+}));
+
+function buildupLabel(status: StatusType) {
+  return (
+    <span className={styles.damageLabel}>
+      <StatusIcon status={status} size={16} />
+      {STATUS_LABELS[status]}累积量表
+    </span>
+  );
+}
+
+function comparisonColumns(panel?: PanelResult): TableColumnsType<ComparisonRow> {
+  const columns: TableColumnsType<ComparisonRow> = [
+    {
+      title: '渡夜者',
+      key: 'name',
+      width: 164,
+      render: renderComparisonName,
+    },
+  ];
+  if (panel?.spellScaling) {
+    const value = (row: ComparisonRow) => row.panel.spellScaling?.total ?? 0;
+    columns.push({
+      title: panel.spellScaling.label,
+      key: 'spellScaling',
+      width: 112,
+      align: 'right',
+      sorter: (a, b) => value(a) - value(b),
+      defaultSortOrder: 'descend',
+      render: (_, row) => <strong>{value(row)}</strong>,
+    });
+  }
+  panel?.buildup.forEach(({ status }, index) => {
+    const value = (row: ComparisonRow) => row.panel.buildup[index].total;
+    columns.push({
+      title: buildupLabel(status),
+      key: status,
+      width: 160,
+      align: 'right',
+      sorter: (a, b) => value(a) - value(b),
+      render: (_, row) => format(value(row)),
+    });
+  });
+  columns.push(...comparisonDamageColumns, {
+    title: panel?.spellScaling ? '近战合计' : '参考合计',
     key: 'total',
     width: 112,
     align: 'right',
     sorter: (a, b) => a.panel.referenceTotal - b.panel.referenceTotal,
-    defaultSortOrder: 'descend',
+    defaultSortOrder: panel?.spellScaling ? undefined : 'descend',
     render: (_, { panel }) => <strong>{format(panel.referenceTotal)}</strong>,
-  },
-];
+  });
+  return columns;
+}
 
 function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; compareLegendary: boolean }) {
   const nightfarers = useNightfarerLevels();
@@ -248,6 +291,8 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const character = current?.name ?? selectedCharacter;
   const stats = current?.stats;
   const panel = current?.panel;
+  const spell = panel?.spellScaling;
+  const meters = panel?.buildup ?? [];
   const conversionCount = characters.filter(({ converted }) => converted).length;
 
   const blessingHref =
@@ -325,15 +370,23 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   )}
                 </div>
               </div>
-              <div className={styles.total} aria-live="polite">
-                <span>参考面板</span>
-                {panel ? (
-                  <strong>{format(panel.referenceTotal)}</strong>
-                ) : nightfarers ? (
-                  <strong>—</strong>
-                ) : (
-                  <Spin size="small" />
+              <div className={styles.totals} aria-live="polite">
+                {spell && (
+                  <div className={styles.total}>
+                    <span>{spell.label}</span>
+                    <strong>{spell.total}</strong>
+                  </div>
                 )}
+                <div className={styles.total}>
+                  <span>{spell ? '近战参考面板' : '参考面板'}</span>
+                  {panel ? (
+                    <strong>{format(panel.referenceTotal)}</strong>
+                  ) : nightfarers ? (
+                    <strong>—</strong>
+                  ) : (
+                    <Spin size="small" />
+                  )}
+                </div>
               </div>
             </div>
 
@@ -385,6 +438,15 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
               onChange={setSettings}
             />
 
+            {spell && (
+              <div className={styles.notes}>
+                <p>
+                  {spell.label}按{spell.stat} {spell.points} 点计算（{spell.curveId} 号曲线），基础 100 ×{' '}
+                  {spell.influenceRate}% × 触媒倍率 {spell.rate} ×（1 + {format(spell.multiplier * 100)}%） ≈{' '}
+                  {formatSpellValue(spell.raw)}，向下取整为 <strong>{spell.total}</strong>。
+                </p>
+              </div>
+            )}
             <div className={styles.sectionHeading}>
               <h3>攻击与防御</h3>
               <span>
@@ -432,7 +494,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
             />
             <div className={styles.sectionHeading}>
               <h3>基础补正</h3>
-              <span>所选质变的参数权重</span>
+              <span>补正等级与权重</span>
             </div>
             <dl className={styles.scaling}>
               {SCALING_FIELDS.map(([stat, field]) => (
@@ -440,11 +502,36 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   <dt>
                     <CharacterStatLabel stat={stat} />
                   </dt>
-                  <dd>{format(weapon[field])}</dd>
+                  <dd title={weapon[field] === 0 ? '无补正，权重 0' : undefined}>
+                    <span className={styles.grade}>{weaponScalingGrade(data.scalingGrades, weapon[field])}</span>
+                    {weapon[field] > 0 && format(weapon[field])}
+                  </dd>
                   {stats && <dd className={styles.points}>角色 {stats[stat]} 点</dd>}
                 </div>
               ))}
             </dl>
+            {meters.length > 0 && (
+              <>
+                <div className={styles.sectionHeading}>
+                  <h3>武器自带异常量表</h3>
+                  <span>感应 {stats?.感应} 点 · 按 100% 量表倍率试算</span>
+                </div>
+                <dl className={styles.meters}>
+                  {meters.map(({ status, curveId, base, growth, total }) => (
+                    <div key={status}>
+                      <dt>{buildupLabel(status)}</dt>
+                      <dd>
+                        <strong>{format(total)}</strong>
+                      </dd>
+                      <dd className={styles.points}>
+                        基础 {base} ×（1 + {format(growth)}%） · {curveId} 号曲线
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {spell && <div className={styles.notes}>仅计触媒自身攻击，施法时另计。</div>}
+              </>
+            )}
           </Panel>
           {blessingHref && panel && (
             <Collapse
@@ -500,16 +587,17 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   label: '对比全部渡夜者',
                   children: (
                     <Table
+                      key={[spell?.label, ...meters.map(({ status }) => status)].join('-')}
                       rowKey="name"
                       size="small"
-                      columns={comparisonColumns}
+                      columns={comparisonColumns(panel)}
                       showSorterTooltip={false}
                       dataSource={characters}
                       loading={!nightfarers}
                       locale={{ emptyText: '没有可用的角色数据' }}
                       rowClassName={(row) => (row.name === character ? styles.selectedCharacter : '')}
                       pagination={false}
-                      scroll={{ x: 741 }}
+                      scroll={{ x: 741 + (spell ? 112 : 0) + meters.length * 160 }}
                     />
                   ),
                 },
