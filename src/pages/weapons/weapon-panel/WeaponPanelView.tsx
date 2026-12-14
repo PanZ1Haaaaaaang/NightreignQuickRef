@@ -406,6 +406,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                 <Select
                   id="weapon-affinity"
                   value={variant}
+                  disabled={variants.length <= 1}
                   options={variants.map((value) => ({ value, label: AFFINITY_LABELS[data.weapons[value].affinity] }))}
                   onChange={(value) => setSelection({ family, variant: value, quality: quality.value })}
                 />
