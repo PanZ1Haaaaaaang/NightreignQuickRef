@@ -1,17 +1,14 @@
 import { useState } from 'react';
-import { Empty, Select, Table, Tag } from 'antd';
+import { Button, Empty, Modal, Select, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
-import {
-  calculateWeaponPanel,
-  calculateWeaponSkillHit,
-  WEAPON_REFERENCE_PANEL_RATE,
-} from '@/features/weapons/weaponPanel';
+import { calculateWeaponSkillHit, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import { getWeaponSkillOptions, getWeaponSkillSample } from '@/features/weapons/weaponSkillOptions';
 import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit } from '@/types';
+import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
 import styles from './weaponPanelView.module.css';
 
 const CATALOG: WeaponSkillCatalog = skillData as WeaponSkillCatalog;
@@ -24,7 +21,7 @@ function damageName(type: DamageType | 'physical' | undefined) {
   return type === undefined || type === 'physical' ? '物理' : DAMAGE_LABELS[type];
 }
 
-const hitColumns: TableColumnsType<HitRow> = [
+const hitColumns = (compare: (id: number) => void): TableColumnsType<HitRow> => [
   {
     title: '命中段',
     key: 'name',
@@ -58,9 +55,19 @@ const hitColumns: TableColumnsType<HitRow> = [
   {
     title: '参考合计',
     dataIndex: 'referenceTotal',
-    width: 76,
+    width: 86,
     align: 'right',
-    render: (value: number) => <strong>{format(value)}</strong>,
+    render: (value: number, row) => (
+      <Button
+        type="link"
+        size="small"
+        className={styles.compareHit}
+        aria-label={`对比${row.name}，当前参考合计 ${format(value)}`}
+        onClick={() => compare(row.attackId)}
+      >
+        <strong>{format(value)}</strong>
+      </Button>
+    ),
   },
 ];
 
@@ -149,8 +156,74 @@ interface WeaponSkillPreviewProps {
   familyId: number;
   level: number;
   cursed: boolean;
-  panel: ReturnType<typeof calculateWeaponPanel>;
-  stats: Parameters<typeof calculateWeaponPanel>[3];
+  current: ComparisonRow;
+  characters: ComparisonRow[];
+}
+
+function HitComparison({
+  hit,
+  skillName,
+  parameters,
+  weaponId,
+  current,
+  characters,
+  onClose,
+}: Pick<WeaponSkillPreviewProps, 'parameters' | 'weaponId' | 'current' | 'characters'> & {
+  hit: WeaponSkillHit;
+  skillName: string;
+  onClose: () => void;
+}) {
+  const data = characters.map(({ name, converted, panel, stats }) => {
+    const { parts, referenceTotal } = calculateWeaponSkillHit(
+      parameters,
+      CATALOG.attackElementCorrections,
+      weaponId,
+      panel,
+      stats,
+      hit,
+    );
+    const weapon = parts.reduce((sum, part) => sum + part.weaponContribution, 0) * WEAPON_REFERENCE_PANEL_RATE;
+    const independent = parts.reduce((sum, part) => sum + part.base + part.bonus, 0) * WEAPON_REFERENCE_PANEL_RATE;
+    return { name, converted, weapon, independent, referenceTotal };
+  });
+  return (
+    <Modal open title={`${skillName} · ${hit.name}`} footer={null} onCancel={onClose} width={630} zIndex={1100}>
+      <p className={styles.notes}>A 类取自武器面板，B 类为独立攻击。按同一武器配置和等级对比，保留各自的转职设置。</p>
+      {hit.baseOnly && <p className={styles.notes}>此段缺少补正行 {hit.correctionId}，独立攻击只计算强化基值。</p>}
+      <Table
+        className={styles.hitComparison}
+        rowKey="name"
+        size="small"
+        pagination={false}
+        showSorterTooltip={false}
+        dataSource={data}
+        rowClassName={(row) => (row.name === current.name ? styles.selectedCharacter : '')}
+        scroll={{ x: 'max-content' }}
+        columns={[
+          {
+            title: '渡夜者',
+            key: 'name',
+            render: renderComparisonName,
+          },
+          ...(
+            [
+              ['weapon', 'A 类'],
+              ['independent', 'B 类'],
+              ['referenceTotal', '合计'],
+            ] as const
+          ).map(([key, title]) => ({
+            title,
+            key,
+            dataIndex: key,
+            align: 'right' as const,
+            sorter: (a: (typeof data)[number], b: (typeof data)[number]) => a[key] - b[key],
+            defaultSortOrder: key === 'referenceTotal' ? ('descend' as const) : undefined,
+            render: (value: number) => (key === 'referenceTotal' ? <strong>{format(value)}</strong> : format(value)),
+          })),
+        ]}
+      />
+    </Modal>
+  );
 }
 
 export default function WeaponSkillPreview({
@@ -159,10 +232,12 @@ export default function WeaponSkillPreview({
   familyId,
   level,
   cursed,
-  panel,
-  stats,
+  current,
+  characters,
 }: WeaponSkillPreviewProps) {
+  const { panel, stats } = current;
   const [selection, setSelection] = useState<number>();
+  const [compareId, setCompareId] = useState<number>();
   const options = getWeaponSkillOptions(CATALOG, weaponId, level, cursed);
   const previewArt = CATALOG.weapons[weaponId]?.previewArt;
   const value =
@@ -174,6 +249,7 @@ export default function WeaponSkillPreview({
   if (!skill) return <Empty description="当前品质暂无可核验的战技来源" />;
 
   const sample = getWeaponSkillSample(skill, familyId);
+  const comparing = sample?.hits?.find((hit) => hit.attackId === compareId);
   const rows = (sample?.hits ?? []).map((hit) => ({
     ...hit,
     ...calculateWeaponSkillHit(parameters, CATALOG.attackElementCorrections, weaponId, panel, stats, hit),
@@ -232,13 +308,14 @@ export default function WeaponSkillPreview({
         </>
       ) : rows.length > 0 ? (
         <>
+          <div className={styles.notes}>点击参考合计，对比全部渡夜者在该命中段的攻击力。</div>
           <Table
             key={`${value}-${familyId}`}
             rowKey="attackId"
             size="small"
             tableLayout="fixed"
             pagination={false}
-            columns={hitColumns}
+            columns={hitColumns(setCompareId)}
             dataSource={rows}
             expandable={{
               columnWidth: 32,
@@ -252,6 +329,17 @@ export default function WeaponSkillPreview({
             }}
             scroll={{ x: 300 }}
           />
+          {comparing && (
+            <HitComparison
+              skillName={skill.name}
+              hit={comparing}
+              current={current}
+              characters={characters}
+              parameters={parameters}
+              weaponId={weaponId}
+              onClose={() => setCompareId(undefined)}
+            />
+          )}
           {fullHit && fullHitValue !== undefined && (
             <div className={styles.skillSequenceTotal}>
               {fullHit.label}参考合计 <strong>{format(fullHitValue)}</strong>

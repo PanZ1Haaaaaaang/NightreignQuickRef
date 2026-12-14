@@ -1,4 +1,4 @@
-/* ===== 武器补正适配度 ===== */
+/* ===== 武器质变 ===== */
 .wrap {
   display: flex;
   flex-direction: column;
@@ -16,8 +16,9 @@
 }
 
 .formulaCard {
+  position: relative;
   margin-bottom: 16px;
-  padding: 14px 16px;
+  padding: 14px 110px 14px 16px;
   border: 1px solid var(--panel-border);
   border-radius: 10px;
   background: var(--panel-bg);
@@ -37,38 +38,14 @@
   color: var(--color-text-2);
 }
 
-.formulaText:last-child {
-  margin-bottom: 0;
+.formulaCard a {
+  display: inline-block;
+  margin-top: 4px;
 }
 
 .hint {
   margin: 0 0 8px;
   font-size: 12px;
-  color: var(--color-text-2);
-}
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 12px;
-  padding: 12px 16px;
-  border-left: 3px solid rgba(120, 160, 255, 0.55);
-  border-radius: 8px;
-  background: rgba(120, 160, 255, 0.08);
-}
-
-.summaryText {
-  font-size: 13px;
   color: var(--color-text-2);
 }
 
@@ -78,35 +55,10 @@
   gap: 8px;
 }
 
-.value {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-weight: 600;
-  color: var(--theme-primary);
-}
-
-.note {
-  margin: 10px 0 0;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--color-text-2);
-}
-
 .source {
   margin-top: 16px;
   font-size: 12px;
   line-height: 1.75;
-  color: var(--color-text-2);
-}
-
-.optionRow {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.optionDesc {
-  font-size: 11px;
-  line-height: 1.4;
   color: var(--color-text-2);
 }
 
@@ -145,20 +97,10 @@
   margin-top: 3px;
 }
 
-.formulaCard {
-  position: relative;
-  padding-right: 110px;
-}
-
 .curveButton {
   position: absolute;
   top: 12px;
   right: 12px;
-}
-
-.statsCell {
-  font-size: 12px;
-  color: var(--color-text-2);
 }
 
 .affinityLines {
@@ -167,25 +109,13 @@
   color: var(--color-text-2);
 }
 
-.calcLink {
-  height: auto;
-  padding: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-weight: 600;
-}
+@media (max-width: 660px) {
+  .formulaCard {
+    padding-right: 16px;
+  }
 
-.calcTable :global(.ant-table) {
-  min-width: 0;
-}
-
-.calcFormula {
-  margin: 14px 0 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--panel-bg);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--color-text-1);
-  word-break: break-all;
+  .formulaTitle {
+    padding-right: 92px;
+    min-height: 26px;
+  }
 }

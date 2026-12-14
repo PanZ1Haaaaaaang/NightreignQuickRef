@@ -1,28 +1,32 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
+import { ExperimentOutlined } from '@ant-design/icons';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
-import { findCharacterLevel, readNightfarerStats } from '@/features/nightfarers/levels';
 import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
-import {
-  calculateWeaponGuardBoost,
-  calculateWeaponPanel,
-  WEAPON_REFERENCE_PANEL_RATE,
-} from '@/features/weapons/weaponPanel';
+import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
+import { calculateWeaponGuardBoost, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import type { NightfarerName, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
 import DataManager from '@/utils/dataManager';
+import {
+  getCharacterPanels,
+  renderComparisonName,
+  type CharacterSettings,
+  type ComparisonRow,
+} from './weaponCharacters';
+import WeaponCharacterDrawer from './WeaponCharacterDrawer';
 import styles from './weaponPanelView.module.css';
 
 const WeaponSkillPreview = lazy(() => import('./WeaponSkillPreview'));
+const WeaponBlessingPreview = lazy(() => import('./WeaponBlessingPreview'));
 
 type Weapon = WeaponPanelCatalog['weapons'][number];
-type PanelResult = ReturnType<typeof calculateWeaponPanel>;
+type PanelResult = ComparisonRow['panel'];
 type PanelPart = PanelResult['parts'][number];
-type ComparisonRow = { name: NightfarerName; panel: PanelResult };
 
 const WEAPON_CATEGORIES: Readonly<Record<number, string>> = {
   1: '短剑',
@@ -67,20 +71,6 @@ const QUALITIES = [
   { label: '金色（传说武器）', short: '金', color: 'gold', value: 3 },
 ] as const;
 const CURSED_QUALITY = { label: '红色（诅咒武器）', value: 4 };
-const AFFINITIES: Record<Weapon['affinity'], string> = {
-  none: '无质变',
-  fire: '火焰质变',
-  lightning: '雷电质变',
-  holy: '神圣质变',
-  magic: '魔力质变',
-  cold: '寒冷质变',
-  poison: '毒质变',
-  blood: '血质变',
-  occult: '神秘质变',
-  rot: '腐败质变',
-  sleep: '睡眠质变',
-  madness: '发狂质变',
-};
 
 const DAMAGE_ROWS = [
   { key: 'physical', label: '物理', icon: 'standard', attack: 'attackBasePhysics', guard: 'physGuardCutRate' },
@@ -180,8 +170,8 @@ const comparisonColumns: TableColumnsType<ComparisonRow> = [
   {
     title: '渡夜者',
     key: 'name',
-    width: 112,
-    render: (_, row) => <CharacterAvatar name={row.name} />,
+    width: 164,
+    render: renderComparisonName,
   },
   ...DAMAGE_ROWS.map(({ key, label, icon }) => ({
     title: (
@@ -216,6 +206,8 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const [selectedCharacter, setSelectedCharacter] = useState<NightfarerName>('追踪者');
   const [level, setLevel] = useState(15);
   const [compare, setCompare] = useState(compareLegendary);
+  const [settings, setSettings] = useState<CharacterSettings>({});
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const families = useMemo(() => {
     const ids = Object.keys(data.families).map(Number);
     const nameCounts = new Map<string, number>();
@@ -250,19 +242,13 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const qualities = weapon ? qualityOptions(weapon, cursedOnly) : [];
   const quality = qualities.find(({ value }) => value === currentSelection?.quality) ?? qualities[0];
   const guardBoost = quality && calculateWeaponGuardBoost(data, variant, quality.level);
-  const availableNames = nightfarers ? (Object.keys(nightfarers.levels) as NightfarerName[]) : [];
-  const character = availableNames.includes(selectedCharacter)
-    ? selectedCharacter
-    : (availableNames[0] ?? selectedCharacter);
-  const stats = readNightfarerStats(findCharacterLevel(nightfarers?.levels[character], level));
-  const panel = stats && quality ? calculateWeaponPanel(data, variant, quality.level, stats) : undefined;
-  const comparison =
-    compare && quality
-      ? availableNames.flatMap((name) => {
-          const attributes = readNightfarerStats(findCharacterLevel(nightfarers?.levels[name], level));
-          return attributes ? [{ name, panel: calculateWeaponPanel(data, variant, quality.level, attributes) }] : [];
-        })
-      : [];
+  const characters =
+    nightfarers && quality ? getCharacterPanels(data, variant, quality.level, nightfarers.levels, level, settings) : [];
+  const current = characters.find(({ name }) => name === selectedCharacter) ?? characters[0];
+  const character = current?.name ?? selectedCharacter;
+  const stats = current?.stats;
+  const panel = current?.panel;
+  const conversionCount = characters.filter(({ converted }) => converted).length;
 
   const blessingHref =
     weapon?.rarity === 3
@@ -366,16 +352,16 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                 <Select
                   id="weapon-affinity"
                   value={variant}
-                  options={variants.map((value) => ({ value, label: AFFINITIES[data.weapons[value].affinity] }))}
+                  options={variants.map((value) => ({ value, label: AFFINITY_LABELS[data.weapons[value].affinity] }))}
                   onChange={(value) => setSelection({ family, variant: value, quality: quality.value })}
                 />
               </div>
               <div className={styles.field}>
-                <label htmlFor="weapon-nightfarer">渡夜者</label>
+                <label htmlFor="weapon-nightfarer">渡夜者{current?.converted && '（已转职）'}</label>
                 <Select
                   id="weapon-nightfarer"
                   value={character}
-                  options={availableNames.map((value) => ({ label: value, value }))}
+                  options={characters.map(({ name }) => ({ label: name, value: name }))}
                   optionRender={({ data: option }) => <CharacterAvatar name={option.value} />}
                   onChange={setSelectedCharacter}
                   loading={!nightfarers}
@@ -385,7 +371,19 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                 <label htmlFor="weapon-character-level">等级</label>
                 <Select id="weapon-character-level" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
               </div>
+              <Button icon={<ExperimentOutlined />} disabled={!current} onClick={() => setSettingsOpen(true)}>
+                泪滴转职{conversionCount > 0 && `（${conversionCount}）`}
+              </Button>
             </div>
+            <WeaponCharacterDrawer
+              open={settingsOpen}
+              onClose={() => setSettingsOpen(false)}
+              level={level}
+              current={character}
+              characters={characters}
+              settings={settings}
+              onChange={setSettings}
+            />
 
             <div className={styles.sectionHeading}>
               <h3>攻击与防御</h3>
@@ -395,6 +393,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
               </span>
             </div>
             <Table
+              key={variant}
               rowKey="key"
               size="small"
               columns={damageColumns}
@@ -405,7 +404,31 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                 part: panel && panelPart(panel, damage.key),
               }))}
               pagination={false}
-              scroll={{ x: 652 }}
+              expandable={{
+                columnWidth: 32,
+                rowExpandable: ({ part }) => !!part?.base,
+                expandedRowRender: ({ part }) =>
+                  part && (
+                    <div className={styles.notes}>
+                      <p>
+                        {part.curveId} 号曲线 · 强化后基值 {format(part.base)}
+                      </p>
+                      {part.scaling
+                        .filter(({ weight }) => weight > 0)
+                        .map(({ stat, points, weight, growth, multiplier }) => (
+                          <p key={stat}>
+                            {stat} {points} 点　{format(part.base)} × 补正权重 {format(weight)}% × 成长值{' '}
+                            {format(growth)}% = {format(part.base * multiplier)}
+                          </p>
+                        ))}
+                      <p>
+                        参考分项（{format(part.base)} + {format(part.bonus)}）× {WEAPON_REFERENCE_PANEL_RATE} ={' '}
+                        {format(referencePart(part))}
+                      </p>
+                    </div>
+                  ),
+              }}
+              scroll={{ x: 684 }}
             />
             <div className={styles.sectionHeading}>
               <h3>基础补正</h3>
@@ -423,6 +446,25 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
               ))}
             </dl>
           </Panel>
+          {blessingHref && panel && (
+            <Collapse
+              items={[
+                {
+                  key: 'blessing',
+                  label: '传说武器庇佑',
+                  children: (
+                    <Suspense fallback={<Spin size="small" />}>
+                      <WeaponBlessingPreview
+                        key={weapon.familyId}
+                        weaponId={weapon.familyId}
+                        rawTotal={panel.rawTotal}
+                      />
+                    </Suspense>
+                  ),
+                },
+              ]}
+            />
+          )}
           {panel && stats && (
             <div id="weapon-skill-preview">
               <Collapse
@@ -438,8 +480,8 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                           familyId={weapon.familyId}
                           level={quality.level}
                           cursed={quality.color === 'red'}
-                          panel={panel}
-                          stats={stats}
+                          current={current}
+                          characters={characters}
                         />
                       </Suspense>
                     ),
@@ -461,12 +503,13 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                       rowKey="name"
                       size="small"
                       columns={comparisonColumns}
-                      dataSource={comparison}
+                      showSorterTooltip={false}
+                      dataSource={characters}
                       loading={!nightfarers}
                       locale={{ emptyText: '没有可用的角色数据' }}
                       rowClassName={(row) => (row.name === character ? styles.selectedCharacter : '')}
                       pagination={false}
-                      scroll={{ x: 689 }}
+                      scroll={{ x: 741 }}
                     />
                   ),
                 },
@@ -485,7 +528,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
         </p>
         <p>小盾、中盾、大盾和火把的防御强度随强化提升。此处按装备自身的强化倍率计算，未计持握、附魔和角色效果。</p>
         <p>
-          试算使用渡夜者等级成长的能力点。动作倍率、外部增益与目标减伤另行结算。红色品质使用该诅咒实例的基础强化等级，词条效果另计。
+          试算使用当前等级和转职配置的能力点。动作倍率、庇佑、外部增益与目标减伤另行结算。红色品质使用该诅咒实例的基础强化等级，词条效果另计。
         </p>
         <p>
           数据来源为 Reg. {data.meta.regulation} 的 {data.meta.source}

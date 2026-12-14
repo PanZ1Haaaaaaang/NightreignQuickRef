@@ -30,6 +30,10 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
     items: ['大盾数值待核对、双手举盾是否降低耗精'],
   },
   {
+    page: '机制',
+    items: ['武器处决'],
+  },
+  {
     page: '武器',
     items: ['全武器数值面板', '近战、战技词条归属'],
   },

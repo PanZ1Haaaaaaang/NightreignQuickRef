@@ -4,13 +4,9 @@ import type { TableColumnsType } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { WEAPON_BLESSING_REFERENCE } from '@/config/dataSourceConfig';
-import blessingData from '@/data/zh-CN/legendary-weapon-effects.json';
+import { weaponBlessings as rows } from '@/features/weapons/weaponBlessings';
 import styles from './weaponSkillMagicView.module.css';
 
-const rows = Object.entries(blessingData[0]).map(([name, effects]) => ({
-  name: name === '蒙葛特咒剑' ? '蒙葛特的咒剑' : name,
-  ...effects,
-}));
 type Blessing = (typeof rows)[number];
 
 const columns: TableColumnsType<Blessing> = [
@@ -23,6 +19,13 @@ const columns: TableColumnsType<Blessing> = [
     onFilter: (value, row) => row.类型 === value,
   },
   { title: '庇佑', dataIndex: '特效', width: 160 },
+  {
+    title: '作用',
+    dataIndex: '作用',
+    width: 112,
+    filters: [...new Set(rows.map((row) => row.作用))].map((value) => ({ text: value, value })),
+    onFilter: (value, row) => row.作用 === value,
+  },
   { title: '描述', dataIndex: '描述', render: renderImpulseText },
   { title: '削韧', dataIndex: '削韧', width: 200 },
 ];
@@ -30,13 +33,15 @@ const columns: TableColumnsType<Blessing> = [
 export default function WeaponBlessingView({ initialKeyword }: { initialKeyword: string }) {
   const [keyword, setKeyword] = useState(initialKeyword);
   const search = keyword.trim();
-  const results = rows.filter((row) => row.name.includes(search) || row.特效.includes(search));
+  const results = rows.filter(
+    (row) => row.name.includes(search) || row.特效.includes(search) || row.作用.includes(search),
+  );
 
   return (
     <>
       <Input
-        aria-label="搜索武器或庇佑"
-        placeholder="搜索武器或庇佑"
+        aria-label="搜索武器、庇佑或作用"
+        placeholder="搜索武器、庇佑或作用"
         prefix={<SearchOutlined />}
         value={keyword}
         onChange={(event) => setKeyword(event.target.value)}
@@ -47,11 +52,11 @@ export default function WeaponBlessingView({ initialKeyword }: { initialKeyword:
         className={styles.table}
         columns={columns}
         dataSource={results}
-        rowKey="name"
+        rowKey="weaponId"
         pagination={false}
         size="small"
         bordered
-        scroll={{ x: 880 }}
+        scroll={{ x: 1050 }}
         locale={{ emptyText: '没有匹配的武器或庇佑' }}
       />
       <p className={styles.blessingSource}>
