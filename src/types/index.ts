@@ -542,6 +542,41 @@ export interface WeaponPanelCatalog extends WeaponPanelParameters {
   weapons: Readonly<Record<number, WeaponPanelCatalogRow>>;
 }
 
+export interface WeaponSpellHit {
+  name: string;
+  base: Partial<Record<DamageType, number>>;
+  attackIds: readonly number[];
+}
+
+export interface WeaponSpellCatalog {
+  meta: { regulation: string };
+  weapons: Readonly<
+    Record<
+      number,
+      {
+        first: number;
+        directSecond: number | null;
+        pools: readonly { tableId: number; level: number; cursed: boolean }[];
+      }
+    >
+  >;
+  pools: Readonly<Record<number, readonly number[]>>;
+  spells: Readonly<
+    Record<
+      number,
+      {
+        name: string;
+        fp: number;
+        loopFp?: number;
+      } & (
+        | { hits: readonly WeaponSpellHit[] }
+        | { support: true }
+        | { mist: { effectId: number; hp: number; interval: number; duration: number } }
+      )
+    >
+  >;
+}
+
 export interface WeaponSkillHit {
   name: string;
   variant: 'projectile' | 'reference' | 'alternate' | 'sequence' | 'direct';

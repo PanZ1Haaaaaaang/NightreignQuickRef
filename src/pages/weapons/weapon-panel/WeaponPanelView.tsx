@@ -28,6 +28,7 @@ import WeaponCharacterDrawer from './WeaponCharacterDrawer';
 import styles from './weaponPanelView.module.css';
 
 const WeaponSkillPreview = lazy(() => import('./WeaponSkillPreview'));
+const WeaponSpellPreview = lazy(() => import('./WeaponSpellPreview'));
 const WeaponBlessingPreview = lazy(() => import('./WeaponBlessingPreview'));
 
 type Weapon = WeaponPanelCatalog['weapons'][number];
@@ -558,18 +559,29 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                 items={[
                   {
                     key: 'skill',
-                    label: '战技与攻击力试算',
+                    label: `${spell?.school ?? '战技'}与攻击力试算`,
                     children: (
                       <Suspense fallback={<Spin size="small" />}>
-                        <WeaponSkillPreview
-                          parameters={data}
-                          weaponId={variant}
-                          familyId={weapon.familyId}
-                          level={quality.level}
-                          cursed={quality.color === 'red'}
-                          current={current}
-                          characters={characters}
-                        />
+                        {spell ? (
+                          <WeaponSpellPreview
+                            key={variant}
+                            weaponId={variant}
+                            level={quality.level}
+                            cursed={quality.color === 'red'}
+                            current={current}
+                            characters={characters}
+                          />
+                        ) : (
+                          <WeaponSkillPreview
+                            parameters={data}
+                            weaponId={variant}
+                            familyId={weapon.familyId}
+                            level={quality.level}
+                            cursed={quality.color === 'red'}
+                            current={current}
+                            characters={characters}
+                          />
+                        )}
                       </Suspense>
                     ),
                   },

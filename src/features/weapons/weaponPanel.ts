@@ -5,6 +5,8 @@ import type {
   WeaponPanelStat,
   WeaponScalingDamageType,
   WeaponSkillHit,
+  WeaponSpellCatalog,
+  WeaponSpellHit,
 } from '@/types';
 
 const PHYSICAL_ATTACK_TYPES: Readonly<Partial<Record<number, DamageType>>> = {
@@ -38,6 +40,29 @@ const CURVE_SEGMENTS = [
   [3, 4],
 ] as const;
 export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
+
+export function getWeaponSpellSlots(catalog: WeaponSpellCatalog, weaponId: number, level: number, cursed: boolean) {
+  const weapon = catalog.weapons[weaponId];
+  if (!weapon) return;
+  const second = new Set<number>();
+  if (!cursed && weapon.directSecond !== null) second.add(weapon.directSecond);
+  // 普通触媒强化后保留原法术。诅咒触媒只查当前强化等级的诅咒实例。
+  for (const pool of weapon.pools) {
+    if (pool.cursed !== cursed || (cursed ? pool.level !== level : pool.level > level)) continue;
+    for (const id of catalog.pools[pool.tableId]) second.add(id);
+  }
+  return { first: weapon.first, second: [...second] };
+}
+
+/** 施法加成已包含触媒强化与能力补正，按站内法术公式只在命中段乘一次参考系数。 */
+export function calculateSpellHit(hit: WeaponSpellHit, scaling: number) {
+  const parts = (Object.entries(hit.base) as [DamageType, number][]).map(([type, base]) => ({
+    type,
+    base,
+    reference: (base * WEAPON_REFERENCE_PANEL_RATE * scaling) / 100,
+  }));
+  return { parts, referenceTotal: parts.reduce((sum, part) => sum + part.reference, 0) };
+}
 
 type AttackStats = Readonly<Pick<NightfarerStats, WeaponPanelStat>>;
 type ParamDamage = (typeof DAMAGE_FIELDS)[number][1];
@@ -129,8 +154,10 @@ function spellScaling(
   const rate = reinforce.correctSpellScalingRate;
   // 影响率作用于基础 100 与能力加成之和。此处只求加成，未结算法术威力。
   const raw = scaling.influenceRate * rate * (1 + scaling.multiplier);
+  const school = id === 20000 ? '魔法' : '祷告';
   return {
-    label: id === 20000 ? '魔法加成' : '祷告加成',
+    school,
+    label: `${school}加成`,
     curveId,
     ...scaling,
     rate,

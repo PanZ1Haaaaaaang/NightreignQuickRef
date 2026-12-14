@@ -26,6 +26,10 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
     items: ['暗痕、为王之证赚取'],
   },
   {
+    page: '夜王数据',
+    items: ['风暴管束者'],
+  },
+  {
     page: '机制',
     items: ['大盾数值待核对、双手举盾是否降低耗精'],
   },
