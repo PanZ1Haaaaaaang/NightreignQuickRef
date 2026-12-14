@@ -127,7 +127,7 @@ const BasePoolDrawer: React.FC<BasePoolDrawerProps> = ({ open, onClose, basePool
       />
 
       <div className={styles.basePoolNotes}>
-        <div>武器池 / 角色池是同一套武器，角色池只是「按角色分配」；「窄」池 = 战灰可换的武器。</div>
+        <div>武器池 / 角色池是同一套武器，角色池只是「按角色分配」；「窄」池 = 战技可换的武器。</div>
         <div>
           蓝武器池另有一套权重 <b>7910020</b>（45/45/10，矿洞 / 监牢变异），页面统一标 <b>7910021</b>（20/40/40）。
         </div>

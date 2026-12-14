@@ -30,7 +30,7 @@ export const KIND_CLASS: Record<string, string> = {
   redChar: styles.kindCharCursed,
   goldWeapon: styles.kindWending,
   goldChar: styles.kindWending,
-  // 窄池：「窄」= 战灰可换
+  // 窄池：「窄」= 战技可换
   narrowBlueWeapon: styles.kindWeapon,
   narrowBlueChar: styles.kindChar,
   narrowPurpleWeapon: styles.kindWeaponPurple,
