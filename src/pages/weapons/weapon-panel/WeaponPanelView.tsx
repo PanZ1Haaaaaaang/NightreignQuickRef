@@ -8,7 +8,11 @@ import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
 import { findCharacterLevel, readNightfarerStats } from '@/features/nightfarers/levels';
 import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
-import { calculateWeaponPanel, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
+import {
+  calculateWeaponGuardBoost,
+  calculateWeaponPanel,
+  WEAPON_REFERENCE_PANEL_RATE,
+} from '@/features/weapons/weaponPanel';
 import type { NightfarerName, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
 import DataManager from '@/utils/dataManager';
 import styles from './weaponPanelView.module.css';
@@ -245,6 +249,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const weapon = data.weapons[variant];
   const qualities = weapon ? qualityOptions(weapon, cursedOnly) : [];
   const quality = qualities.find(({ value }) => value === currentSelection?.quality) ?? qualities[0];
+  const guardBoost = quality && calculateWeaponGuardBoost(data, variant, quality.level);
   const availableNames = nightfarers ? (Object.keys(nightfarers.levels) as NightfarerName[]) : [];
   const character = availableNames.includes(selectedCharacter)
     ? selectedCharacter
@@ -384,7 +389,10 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
 
             <div className={styles.sectionHeading}>
               <h3>攻击与防御</h3>
-              <span>基础防御强度 {format(weapon.staminaGuardDef)}</span>
+              <span>
+                防御强度 <strong>{format(guardBoost.total)}</strong>
+                {guardBoost.rate !== 1 && `（基础 ${format(guardBoost.base)} × ${guardBoost.rate}）`}
+              </span>
             </div>
             <Table
               rowKey="key"
@@ -475,6 +483,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
           参考面板将强化后的各项基础攻击力与能力补正加成相加，乘 {WEAPON_REFERENCE_PANEL_RATE}{' '}
           后对合计向下取整。分项保留两位小数。
         </p>
+        <p>小盾、中盾、大盾和火把的防御强度随强化提升。此处按装备自身的强化倍率计算，未计持握、附魔和角色效果。</p>
         <p>
           试算使用渡夜者等级成长的能力点。动作倍率、外部增益与目标减伤另行结算。红色品质使用该诅咒实例的基础强化等级，词条效果另计。
         </p>

@@ -465,12 +465,19 @@ type ElementCorrectStat = Exclude<WeaponParamStat, 'Agility'> | 'Dexterity';
 type WeaponPanelCurveStage = 0 | 1 | 2 | 3 | 4;
 
 type WeaponPanelWeaponParam = Record<
-  `attackBase${WeaponParamDamage}` | `correctType_${WeaponParamDamage}` | `correct${WeaponParamStat}`,
+  | `attackBase${WeaponParamDamage}`
+  | `correctType_${WeaponParamDamage}`
+  | `correct${WeaponParamStat}`
+  | 'staminaGuardDef',
   number
 > & { reinforceTypeId: number; attackElementCorrectId: number; atkAttribute: number; atkAttribute2: number };
 
 type WeaponPanelReinforceParam = Record<
-  `${ReinforceParamDamage}AtkRate` | `correct${WeaponParamStat}Rate` | 'maxReinforceLevel' | 'baseAtkRate',
+  | `${ReinforceParamDamage}AtkRate`
+  | `correct${WeaponParamStat}Rate`
+  | 'maxReinforceLevel'
+  | 'baseAtkRate'
+  | 'staminaGuardDefRate',
   number
 >;
 
@@ -515,7 +522,6 @@ interface WeaponPanelCatalogRow extends WeaponPanelWeaponParam {
   fireGuardCutRate: number;
   thunGuardCutRate: number;
   darkGuardCutRate: number;
-  staminaGuardDef: number;
   levels: readonly number[];
   cursedInstances: readonly { instanceId: number; level: number }[];
 }

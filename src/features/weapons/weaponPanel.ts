@@ -81,13 +81,8 @@ function attackScaling(
   );
 }
 
-/** 用实际质变行计算武器攻击力。强化等级相对于该武器的基础品质。 */
-export function calculateWeaponPanel(
-  parameters: WeaponPanelParameters,
-  weaponId: number,
-  level: number,
-  stats: AttackStats,
-) {
+/** 强化等级相对于装备的初始品质，普通和诅咒实例均按实际强化行取值。 */
+function resolveReinforcement(parameters: WeaponPanelParameters, weaponId: number, level: number) {
   const weapon = parameters.weapons[weaponId];
   if (!weapon) throw new RangeError(`找不到 EquipParamWeapon ${weaponId}`);
 
@@ -96,7 +91,25 @@ export function calculateWeaponPanel(
   if (!Number.isInteger(level) || level < 0 || !reinforce || reinforce.maxReinforceLevel !== level) {
     throw new RangeError(`武器 ${weaponId} 无强化等级 +${level}`);
   }
+  return { weapon, reinforce, reinforceId };
+}
 
+/** 仅计算装备强化，保留取整前的防御强度。 */
+export function calculateWeaponGuardBoost(parameters: WeaponPanelParameters, weaponId: number, level: number) {
+  const { weapon, reinforce } = resolveReinforcement(parameters, weaponId, level);
+  const base = weapon.staminaGuardDef;
+  const rate = reinforce.staminaGuardDefRate;
+  return { base, rate, total: base * rate };
+}
+
+/** 用实际质变行计算武器攻击力。 */
+export function calculateWeaponPanel(
+  parameters: WeaponPanelParameters,
+  weaponId: number,
+  level: number,
+  stats: AttackStats,
+) {
+  const { weapon, reinforce, reinforceId } = resolveReinforcement(parameters, weaponId, level);
   const correction = parameters.attackElementCorrections[weapon.attackElementCorrectId];
   if (!correction) throw new RangeError(`找不到 AttackElementCorrectParam ${weapon.attackElementCorrectId}`);
 
