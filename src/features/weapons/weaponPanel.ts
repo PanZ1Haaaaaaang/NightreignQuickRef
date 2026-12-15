@@ -5,6 +5,7 @@ import type {
   WeaponPanelStat,
   WeaponScalingDamageType,
   WeaponSkillHit,
+  WeaponSource,
   WeaponSpellCatalog,
   WeaponSpellHit,
 } from '@/types';
@@ -41,13 +42,20 @@ const CURVE_SEGMENTS = [
 ] as const;
 export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
 
-export function getWeaponSpellSlots(catalog: WeaponSpellCatalog, weaponId: number, level: number, cursed: boolean) {
+export function getWeaponSpellSlots(
+  catalog: WeaponSpellCatalog,
+  weaponId: number,
+  level: number,
+  cursed: boolean,
+  source?: WeaponSource,
+) {
   const weapon = catalog.weapons[weaponId];
   if (!weapon) return;
   const second = new Set<number>();
-  if (!cursed && weapon.directSecond !== null) second.add(weapon.directSecond);
+  if (!cursed && (!source || source === 'initial') && weapon.directSecond !== null) second.add(weapon.directSecond);
   // 普通触媒强化后保留原法术。诅咒触媒只查当前强化等级的诅咒实例。
   for (const pool of weapon.pools) {
+    if (source === 'initial') continue;
     if (pool.cursed !== cursed || (cursed ? pool.level !== level : pool.level > level)) continue;
     for (const id of catalog.pools[pool.tableId]) second.add(id);
   }

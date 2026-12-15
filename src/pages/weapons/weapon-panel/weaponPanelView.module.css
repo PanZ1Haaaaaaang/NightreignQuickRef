@@ -72,6 +72,35 @@
   align-items: end;
 }
 
+.relicField {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--content-bg);
+}
+
+.sourceFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sourceFields .field {
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+
+.sourceFields .relicChoice {
+  flex: 2 1 320px;
+  max-width: 660px;
+}
+
+.relicField .notes {
+  margin: 0;
+}
+
 .characterSettings {
   display: grid;
   gap: 10px;
@@ -338,6 +367,11 @@
 }
 
 @media (max-width: 660px) {
+  .sourceFields .field {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
   .characterPoints {
     display: grid;
     grid-template-columns: repeat(3, auto);

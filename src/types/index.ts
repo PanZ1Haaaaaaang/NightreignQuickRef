@@ -542,6 +542,9 @@ export interface WeaponPanelCatalog extends WeaponPanelParameters {
   weapons: Readonly<Record<number, WeaponPanelCatalogRow>>;
 }
 
+/** 同一武器家族的出击装备、灾域掉落和永夜玛利斯战专用装备。 */
+export type WeaponSource = 'initial' | 'invader' | 'omen';
+
 export interface WeaponSpellHit {
   name: string;
   base: Partial<Record<DamageType, number>>;

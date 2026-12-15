@@ -6,7 +6,7 @@ import { renderImpulseText } from '@/components/common/renderImpulseText';
 import supportSpells from '@/data/zh-CN/support-spells.json';
 import catalog from '@/data/zh-CN/weapon-spell-preview.json';
 import { calculateSpellHit, getWeaponSpellSlots, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
-import type { WeaponSpellCatalog, WeaponSpellHit } from '@/types';
+import type { WeaponSource, WeaponSpellCatalog, WeaponSpellHit } from '@/types';
 import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
 import styles from './weaponPanelView.module.css';
 
@@ -22,8 +22,11 @@ type PreviewProps = {
   weaponId: number;
   level: number;
   cursed: boolean;
+  source?: WeaponSource;
   current: ComparisonRow;
   characters: ComparisonRow[];
+  forcedFirstSpellName?: string;
+  relicLabel?: string;
 };
 
 function SpellEffect({
@@ -100,19 +103,32 @@ function SpellEffect({
   );
 }
 
-export default function WeaponSpellPreview({ weaponId, level, cursed, current, characters }: PreviewProps) {
+export default function WeaponSpellPreview({
+  weaponId,
+  level,
+  cursed,
+  source,
+  current,
+  characters,
+  forcedFirstSpellName,
+  relicLabel,
+}: PreviewProps) {
   const [choice, setChoice] = useState<number>();
   const [comparison, setComparison] = useState<{ spell: Spell; hit: WeaponSpellHit }>();
   const scaling = current.panel.spellScaling;
-  const slots = getWeaponSpellSlots(CATALOG, weaponId, level, cursed);
+  const slots = getWeaponSpellSlots(CATALOG, weaponId, level, cursed, source);
+  const forcedFirstSpellId = forcedFirstSpellName
+    ? Object.keys(CATALOG.spells).find((id) => CATALOG.spells[Number(id)].name === forcedFirstSpellName)
+    : undefined;
   if (!slots?.second.length || !scaling) return <Empty description="暂无该品质的法术配置" />;
+  const first = forcedFirstSpellId !== undefined ? Number(forcedFirstSpellId) : slots.first;
   const second = choice !== undefined && slots.second.includes(choice) ? choice : slots.second[0];
   const selectable = slots.second.length > 1;
-  const hasHits = [slots.first, second].some((id) => 'hits' in CATALOG.spells[id]);
+  const hasHits = [first, second].some((id) => 'hits' in CATALOG.spells[id]);
   return (
     <div className={styles.skillPreview}>
       <div className={styles.spellSlots}>
-        {[slots.first, second].map((id, index) => {
+        {[first, second].map((id, index) => {
           const spell = CATALOG.spells[id];
           const canChoose = index === 1 && selectable;
           const label = index === 0 ? '第一栏' : '第二栏';
@@ -122,6 +138,7 @@ export default function WeaponSpellPreview({ weaponId, level, cursed, current, c
                 <Tag color={canChoose ? 'blue' : 'default'}>
                   {label} · {canChoose ? `${slots.second.length} 个候选` : '固定'}
                 </Tag>
+                {index === 0 && forcedFirstSpellId !== undefined && <Tag color="gold">遗物改写</Tag>}
                 <span>
                   消耗专注值 {spell.fp}
                   {spell.loopFp && ` · 持续消耗 ${spell.loopFp}`}
@@ -151,13 +168,16 @@ export default function WeaponSpellPreview({ weaponId, level, cursed, current, c
             各段单独试算，不保证全部命中。未计敌方防御、额外增伤和异常效果。点击数值可对比全部渡夜者。
           </p>
         )}
+        {forcedFirstSpellId !== undefined && (
+          <p>{relicLabel ? `已按出击遗物「${relicLabel}」` : '已按出击遗物'}替换第一栏；第二栏不受该词条影响。</p>
+        )}
         {selectable && (
           <p>
-            第二栏汇总{cursed ? '诅咒武器配置' : '当前品质与强化前配置'}
+            第二栏汇总{source === 'invader' ? '黑夜入侵者掉落配置' : cursed ? '诅咒武器配置' : '当前品质与强化前配置'}
             中的法术候选，仅供试算。实际法术以拿到的武器为准。
           </p>
         )}
-        {slots.first === second && <p>参数表中两栏包含同一法术，游戏内能否同时出现仍需验证。</p>}
+        {first === second && <p>当前两栏显示同一法术，游戏内能否同时出现仍需验证。</p>}
       </div>
       {comparison && (
         <Modal

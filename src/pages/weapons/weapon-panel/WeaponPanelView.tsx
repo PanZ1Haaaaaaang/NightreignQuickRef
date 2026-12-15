@@ -16,7 +16,13 @@ import {
   weaponScalingGrade,
   WEAPON_REFERENCE_PANEL_RATE,
 } from '@/features/weapons/weaponPanel';
-import type { NightfarerName, StatusType, WeaponPanelCatalog, WeaponScalingDamageType } from '@/types';
+import {
+  getWeaponRelicConfig,
+  getWeaponSources,
+  WEAPON_RELIC_KIND_LABELS,
+  WEAPON_RELIC_KINDS,
+} from '@/features/weapons/weaponRelics';
+import type { NightfarerName, StatusType, WeaponPanelCatalog, WeaponScalingDamageType, WeaponSource } from '@/types';
 import DataManager from '@/utils/dataManager';
 import {
   getCharacterPanels,
@@ -105,6 +111,11 @@ function panelPart(panel: PanelResult, type: WeaponScalingDamageType) {
   return panel.parts.find((part) => part.damageType === type);
 }
 
+function availableCurses(weapon: Weapon) {
+  const sources = getWeaponSources(weapon.familyId);
+  return !sources.length || sources.some((s) => s.value === 'invader') ? weapon.cursedInstances : [];
+}
+
 function qualityOptions(weapon: Weapon, cursedOnly: boolean) {
   const ordinary = cursedOnly
     ? []
@@ -112,7 +123,7 @@ function qualityOptions(weapon: Weapon, cursedOnly: boolean) {
         const { short, color } = QUALITIES[Math.min(weapon.rarity + level, 3)];
         return { value: `normal-${level}`, label: `${short} · +${level}`, level, color };
       });
-  const cursed = [...new Set(weapon.cursedInstances.map(({ level }) => level))].map((level) => ({
+  const cursed = [...new Set(availableCurses(weapon).map(({ level }) => level))].map((level) => ({
     value: `cursed-${level}`,
     label: `红 · 诅咒 +${level}`,
     level,
@@ -246,12 +257,18 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const [category, setCategory] = useState<number>();
   const [rarity, setRarity] = useState<number | undefined>(compareLegendary ? 3 : undefined);
   const [selectedFamily, setSelectedFamily] = useState<number>();
-  const [selection, setSelection] = useState<{ family: number; variant?: number; quality?: string }>();
+  const [selection, setSelection] = useState<{
+    family: number;
+    variant: number;
+    quality: string;
+    source?: WeaponSource;
+  }>();
   const [selectedCharacter, setSelectedCharacter] = useState<NightfarerName>('追踪者');
   const [level, setLevel] = useState(15);
   const [compare, setCompare] = useState(compareLegendary);
   const [settings, setSettings] = useState<CharacterSettings>({});
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [relicSelection, setRelicSelection] = useState<{ family: number; entryId: string }>();
   const families = useMemo(() => {
     const ids = Object.keys(data.families).map(Number);
     const nameCounts = new Map<string, number>();
@@ -264,7 +281,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
       return {
         value: id,
         label: nameCounts.get(name) === 1 ? name : `${name}（${id}）`,
-        hasCurse: data.families[id].some((variant) => data.weapons[variant].cursedInstances.length > 0),
+        hasCurse: data.families[id].some((variant) => availableCurses(data.weapons[variant]).length > 0),
       };
     });
   }, [data]);
@@ -279,12 +296,23 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const variants =
     family === undefined
       ? []
-      : data.families[family].filter((id) => !cursedOnly || data.weapons[id].cursedInstances.length);
+      : data.families[family].filter((id) => !cursedOnly || availableCurses(data.weapons[id]).length);
   const currentSelection = selection?.family === family ? selection : undefined;
   const variant = variants.find((id) => id === currentSelection?.variant) ?? variants[0];
   const weapon = data.weapons[variant];
-  const qualities = weapon ? qualityOptions(weapon, cursedOnly) : [];
+  const sources = weapon ? getWeaponSources(weapon.familyId) : [];
+  const qualities = weapon
+    ? qualityOptions(weapon, cursedOnly).filter(
+        (option) => !sources.length || sources.some((s) => s.minLevel <= option.level),
+      )
+    : [];
   const quality = qualities.find(({ value }) => value === currentSelection?.quality) ?? qualities[0];
+  // 红武只来自掉落。切回低于掉落等级的品质时，恢复出击装备。
+  const sourceFor = (option: typeof quality, preferred?: WeaponSource) => {
+    if (option.color === 'red') return sources.find((s) => s.value === 'invader');
+    return sources.find((s) => s.value === preferred && s.minLevel <= option.level) ?? sources[0];
+  };
+  const source = quality && sourceFor(quality, currentSelection?.source);
   const guardBoost = quality && calculateWeaponGuardBoost(data, variant, quality.level);
   const characters =
     nightfarers && quality ? getCharacterPanels(data, variant, quality.level, nightfarers.levels, level, settings) : [];
@@ -295,6 +323,22 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const spell = panel?.spellScaling;
   const meters = panel?.buildup ?? [];
   const conversionCount = characters.filter(({ converted }) => converted).length;
+  const relicConfig = family === undefined ? undefined : getWeaponRelicConfig(family, source?.value);
+  const selectedRelic = relicConfig?.options.find(
+    ({ entryId, enabled }) => enabled && entryId === relicSelection?.entryId && relicSelection?.family === family,
+  );
+  const relicGroups = relicConfig
+    ? WEAPON_RELIC_KINDS.map((kind) => ({
+        label: WEAPON_RELIC_KIND_LABELS[kind],
+        options: relicConfig.options
+          .filter((option) => option.kind === kind)
+          .map((option) => ({
+            value: option.entryId,
+            label: option.label,
+            disabled: !option.enabled,
+          })),
+      }))
+    : [];
 
   const blessingHref =
     weapon?.rarity === 3
@@ -361,6 +405,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   <Tag color={quality.color} className={styles.qualityTag}>
                     {quality.label}
                   </Tag>
+                  {source && <Tag>{source.label}</Tag>}
                 </div>
                 <div className={styles.category}>
                   {WEAPON_CATEGORIES[weapon.wepType]}
@@ -398,7 +443,11 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   id="weapon-quality"
                   options={qualities}
                   value={quality.value}
-                  onChange={(value) => setSelection({ family, variant, quality: value })}
+                  disabled={qualities.length === 1}
+                  onChange={(value, option) => {
+                    if (!option || Array.isArray(option)) return;
+                    setSelection({ family, variant, quality: value, source: sourceFor(option, source?.value)?.value });
+                  }}
                 />
               </div>
               <div className={styles.field}>
@@ -430,6 +479,69 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                 泪滴转职{conversionCount > 0 && `（${conversionCount}）`}
               </Button>
             </div>
+            {source && (sources.length > 1 || relicConfig) && (
+              <div className={styles.relicField}>
+                <div className={styles.sourceFields}>
+                  {sources.length > 1 && (
+                    <div className={styles.field}>
+                      <label htmlFor="weapon-source">武器来源</label>
+                      <Select
+                        id="weapon-source"
+                        value={source.value}
+                        options={sources}
+                        disabled={cursedOnly}
+                        onChange={(value) => {
+                          const next = sources.find((s) => s.value === value);
+                          if (!next) return;
+                          const nextQuality = qualities.find(
+                            (q) => q.color !== 'red' && q.level >= Math.max(quality.level, next.minLevel),
+                          );
+                          if (nextQuality) setSelection({ family, variant, quality: nextQuality.value, source: value });
+                        }}
+                      />
+                    </div>
+                  )}
+                  {relicConfig && (
+                    <div className={`${styles.field} ${styles.relicChoice}`}>
+                      <label htmlFor="weapon-relic">出击遗物 · 改写{WEAPON_RELIC_KIND_LABELS[relicConfig.kind]}</label>
+                      <Select
+                        id="weapon-relic"
+                        allowClear
+                        showSearch={{ optionFilterProp: 'label' }}
+                        placeholder={`选择可改写${WEAPON_RELIC_KIND_LABELS[relicConfig.kind]}的遗物词条`}
+                        value={selectedRelic?.entryId}
+                        options={relicGroups}
+                        onChange={(entryId) => {
+                          if (!entryId || family === undefined) {
+                            setRelicSelection(undefined);
+                            return;
+                          }
+                          setRelicSelection({ family, entryId });
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+                <p className={styles.notes}>
+                  {relicConfig && (
+                    <>
+                      {relicConfig.kind === 'skill'
+                        ? '出击时未选遗物则使用原战技，强化后保留出击时的战技。'
+                        : '遗物只改写第一栏，强化后保留出击时的两栏法术。'}
+                      灰色词条对这把武器无效。
+                    </>
+                  )}
+                  {source.value === 'invader' && (
+                    <>
+                      灾域据点的黑夜入侵者掉落潜在能力球，第一项为对应武器 +2，可能是红色诅咒版。出击遗物不生效。
+                      {quality.level === 3 && '当前为普通掉落版强化至 +3。'}
+                    </>
+                  )}
+                  {source.value === 'omen' &&
+                    '击败「征兆」后获得的金色 +3 武器固定使用「风暴管束者」，不受出击遗物影响。'}
+                </p>
+              </div>
+            )}
             <WeaponCharacterDrawer
               open={settingsOpen}
               onClose={() => setSettingsOpen(false)}
@@ -565,15 +677,22 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                       <Suspense fallback={<Spin size="small" />}>
                         {spell ? (
                           <WeaponSpellPreview
-                            key={variant}
+                            key={`${variant}-${source?.value}`}
+                            source={source?.value}
                             weaponId={variant}
                             level={quality.level}
                             cursed={quality.color === 'red'}
                             current={current}
                             characters={characters}
+                            forcedFirstSpellName={
+                              selectedRelic && relicConfig?.kind !== 'skill' ? selectedRelic.target : undefined
+                            }
+                            relicLabel={selectedRelic?.label}
                           />
                         ) : (
                           <WeaponSkillPreview
+                            key={source && `${variant}-${source.value}`}
+                            source={source?.value}
                             parameters={data}
                             weaponId={variant}
                             familyId={weapon.familyId}
@@ -581,6 +700,10 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                             cursed={quality.color === 'red'}
                             current={current}
                             characters={characters}
+                            forcedSkillName={
+                              selectedRelic && relicConfig?.kind === 'skill' ? selectedRelic.target : undefined
+                            }
+                            relicLabel={selectedRelic?.label}
                           />
                         )}
                       </Suspense>

@@ -9,7 +9,7 @@ import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
 import { calculateWeaponSkillHit, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import { getWeaponSkillOptions, getWeaponSkillSample } from '@/features/weapons/weaponSkillOptions';
-import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit } from '@/types';
+import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit, WeaponSource } from '@/types';
 import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
 import styles from './weaponPanelView.module.css';
 
@@ -163,8 +163,11 @@ interface WeaponSkillPreviewProps {
   familyId: number;
   level: number;
   cursed: boolean;
+  source?: WeaponSource;
   current: ComparisonRow;
   characters: ComparisonRow[];
+  forcedSkillName?: string;
+  relicLabel?: string;
 }
 
 function HitComparison({
@@ -239,19 +242,28 @@ export default function WeaponSkillPreview({
   familyId,
   level,
   cursed,
+  source,
   current,
   characters,
+  forcedSkillName,
+  relicLabel,
 }: WeaponSkillPreviewProps) {
   const { panel, stats } = current;
   const [selection, setSelection] = useState<number>();
   const [compareId, setCompareId] = useState<number>();
-  const options = getWeaponSkillOptions(CATALOG, weaponId, level, cursed);
+  const options = getWeaponSkillOptions(CATALOG, weaponId, level, cursed, source);
+  const forcedSkillId = forcedSkillName
+    ? Object.keys(CATALOG.skills).find((id) => CATALOG.skills[Number(id)].name === forcedSkillName)
+    : undefined;
+  const forced = forcedSkillId !== undefined;
   const previewArt = CATALOG.weapons[weaponId]?.previewArt;
   const value =
-    options.find((option) => option.value === selection)?.value ??
-    options.find((option) => option.value === previewArt)?.value ??
-    options.find((option) => CATALOG.skills[option.value].sampleFamilyId === familyId)?.value ??
-    options[0]?.value;
+    forcedSkillId !== undefined
+      ? Number(forcedSkillId)
+      : (options.find((option) => option.value === selection)?.value ??
+        options.find((option) => option.value === previewArt)?.value ??
+        options.find((option) => CATALOG.skills[option.value].sampleFamilyId === familyId)?.value ??
+        options[0]?.value);
   const skill = CATALOG.skills[value];
   if (!skill) return <Empty description="当前品质暂无可核验的战技来源" />;
 
@@ -272,7 +284,12 @@ export default function WeaponSkillPreview({
   return (
     <div className={styles.skillPreview}>
       <div className={styles.skillToolbar}>
-        {options.length > 1 ? (
+        {forced ? (
+          <div className={styles.weaponTitle}>
+            <strong>{skill.name}</strong>
+            {!skill.noSkill && <Tag color="gold">遗物改写</Tag>}
+          </div>
+        ) : options.length > 1 ? (
           <div className={styles.field}>
             <label htmlFor="weapon-skill-choice">战技候选</label>
             <Select
@@ -297,6 +314,9 @@ export default function WeaponSkillPreview({
           </span>
         )}
       </div>
+      {forced && (
+        <p className={styles.notes}>{relicLabel ? `已按出击遗物「${relicLabel}」` : '已按出击遗物'}改写战技。</p>
+      )}
       {skill.description && <p className={styles.notes}>{skill.description}</p>}
       {sample?.metrics && (
         <dl className={styles.skillBuff}>
