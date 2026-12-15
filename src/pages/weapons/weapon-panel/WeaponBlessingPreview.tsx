@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { InputNumber, Tag } from 'antd';
+import { BlessingHitBonuses } from '@/components/common/WeaponHitBonuses';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
+import { attackBonusHint } from '@/features/weapons/attackBonuses';
 import { blessingAttackPercent, weaponBlessings } from '@/features/weapons/weaponBlessings';
 import { WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import styles from './weaponPanelView.module.css';
@@ -22,6 +24,13 @@ export default function WeaponBlessingPreview({ weaponId, rawTotal }: { weaponId
         <p>{renderImpulseText(blessing.描述)}</p>
         {blessing.削韧 !== '-' && <p>削韧　{blessing.削韧}</p>}
       </div>
+      {blessing.hits.length > 0 && (
+        <>
+          <strong>各段适用词条</strong>
+          <BlessingHitBonuses hits={blessing.hits} note={blessing.bonusNote} />
+          <div className={styles.notes}>{attackBonusHint}展开各段查看参数。</div>
+        </>
+      )}
       {percent !== undefined && (
         <div className={styles.skillToolbar}>
           <label htmlFor="weapon-blessing-stacks">庇佑层数</label>

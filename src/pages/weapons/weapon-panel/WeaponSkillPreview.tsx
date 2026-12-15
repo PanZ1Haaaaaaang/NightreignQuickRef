@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Button, Empty, Modal, Select, Table, Tag } from 'antd';
+import { Button, Empty, Grid, Modal, Select, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import { STATUS_LABELS } from '@/assets/icons/status';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import StatusIcon from '@/components/common/StatusIcon';
+import { HitBonusDetails, HitBonusTags } from '@/components/common/WeaponHitBonuses';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
+import { attackBonusHint } from '@/features/weapons/attackBonuses';
 import { calculateWeaponSkillHit, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import type { WeaponRelicOption } from '@/features/weapons/weaponRelics';
 import { getWeaponSkillOptions, getWeaponSkillSample } from '@/features/weapons/weaponSkillOptions';
@@ -24,11 +26,11 @@ function damageName(type: DamageType | 'physical' | undefined) {
   return type === undefined || type === 'physical' ? '物理' : DAMAGE_LABELS[type];
 }
 
-const hitColumns = (compare: (id: number) => void): TableColumnsType<HitRow> => [
+const hitColumns = (compare: (id: number) => void, compact: boolean): TableColumnsType<HitRow> => [
   {
     title: '命中段',
     key: 'name',
-    width: 96,
+    width: compact ? 80 : 96,
     render: (_, row) => {
       const motion = [...new Set(row.parts.map((part) => part.motion).filter(Boolean))];
       const ratio = motion.length === 1 ? ` · ${motion[0]}%` : '';
@@ -42,7 +44,7 @@ const hitColumns = (compare: (id: number) => void): TableColumnsType<HitRow> => 
     },
   },
   {
-    title: '分项',
+    title: compact ? '分项与词条' : '分项',
     key: 'parts',
     render: (_, row) => (
       <div className={styles.skillDamage}>
@@ -52,8 +54,16 @@ const hitColumns = (compare: (id: number) => void): TableColumnsType<HitRow> => 
             {damageName(part.attackType)} {format(part.reference)}
           </span>
         ))}
+        {compact && <HitBonusTags subCategories={row.subCategories} />}
       </div>
     ),
+  },
+  {
+    title: '适用词条',
+    key: 'bonuses',
+    hidden: compact,
+    width: 186,
+    render: (_, row) => <HitBonusTags subCategories={row.subCategories} />,
   },
   {
     title: '参考合计',
@@ -114,6 +124,7 @@ function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinfo
           </div>
         );
       })}
+      <HitBonusDetails subCategories={row.subCategories} />
       {row.weaponStatusRate !== undefined && <p>武器异常量表累积倍率 {row.weaponStatusRate}%</p>}
       {row.weaponBuildup.map(({ status, total, relicTotal }) => (
         <p key={status}>
@@ -250,6 +261,7 @@ export default function WeaponSkillPreview({
   relic,
 }: WeaponSkillPreviewProps) {
   const { panel, stats } = current;
+  const { md } = Grid.useBreakpoint();
   const [selection, setSelection] = useState<number>();
   const [compareId, setCompareId] = useState<number>();
   const options = relic ? [] : getWeaponSkillOptions(CATALOG, weaponId, level, cursed, source);
@@ -329,14 +341,14 @@ export default function WeaponSkillPreview({
         </>
       ) : rows.length > 0 ? (
         <>
-          <div className={styles.notes}>点击参考合计，对比全部渡夜者在该命中段的攻击力。</div>
+          <div className={styles.notes}>展开命中段查看词条依据。点击参考合计，对比全部渡夜者的攻击力。</div>
           <Table
             key={`${value}-${familyId}`}
             rowKey="attackId"
             size="small"
             tableLayout="fixed"
             pagination={false}
-            columns={hitColumns(setCompareId)}
+            columns={hitColumns(setCompareId, !md)}
             dataSource={rows}
             expandable={{
               columnWidth: 32,
@@ -348,7 +360,7 @@ export default function WeaponSkillPreview({
                 />
               ),
             }}
-            scroll={{ x: 300 }}
+            scroll={{ x: md ? 540 : 300 }}
           />
           {comparing && (
             <HitComparison
@@ -367,6 +379,7 @@ export default function WeaponSkillPreview({
             </div>
           )}
           <div className={styles.notes}>
+            <p>{attackBonusHint}标签只针对直接命中，参考合计未计入词条加成。</p>
             {enchantment && (
               <p>
                 附魔增加 {enchantment.attack} 点{damageName(enchantment.damageType)}攻击参数，参考换算为 +

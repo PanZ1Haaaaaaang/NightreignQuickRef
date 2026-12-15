@@ -585,6 +585,7 @@ export interface WeaponSkillHit {
   variant: 'projectile' | 'reference' | 'alternate' | 'sequence' | 'direct';
   behaviorId: number;
   attackId: number;
+  subCategories: readonly number[];
   atkAttribute: number;
   bulletId?: number;
   bulletChain?: readonly number[];

@@ -1,0 +1,34 @@
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.tags :global(.ant-tag) {
+  min-width: 0;
+  margin-inline-end: 0;
+}
+
+.segments {
+  display: grid;
+  gap: 6px;
+}
+
+.segments summary {
+  cursor: pointer;
+}
+
+.segments summary::marker {
+  color: var(--color-text-2);
+}
+
+.segments summary > span {
+  margin-inline-start: 8px;
+}
+
+.note {
+  color: var(--color-text-2);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
