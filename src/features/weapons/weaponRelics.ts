@@ -161,10 +161,24 @@ const RELIC_OPTIONS = DEFINITIONS.map(({ targetName, ...definition }) => ({
 
 export type WeaponRelicOption = (typeof RELIC_OPTIONS)[number] & { enabled: boolean };
 
+// AttachEffectParam 互斥组 100，独立于战技改写的 200 组。只列出 SpEffectParam.stateInfo = 2101 的实装词条。
+const WEAPON_ADDITIONS = [
+  { value: '7120000', label: '出击时的武器，附加魔力属性攻击力', element: 'magic' },
+  { value: '7120100', label: '出击时的武器，附加火属性攻击力', element: 'fire' },
+  { value: '7120200', label: '出击时的武器，附加雷属性攻击力', element: 'lightning' },
+  { value: '7120300', label: '出击时的武器，附加圣属性攻击力', element: 'holy' },
+  { value: '7120400', label: '出击时的武器，附加异常状态冻伤', status: 'frostbite', base: 35 },
+  { value: '7120500', label: '出击时的武器，附加异常状态中毒', status: 'poison', base: 35 },
+  { value: '7120600', label: '出击时的武器，附加异常状态出血', status: 'bleed', base: 25 },
+] as const;
+
+export type WeaponRelicAddition = (typeof WEAPON_ADDITIONS)[number];
+
 export interface WeaponRelicConfig {
   owner: NightfarerName;
   kind: WeaponRelicKind;
   options: readonly WeaponRelicOption[];
+  additions: readonly WeaponRelicAddition[];
 }
 
 const INITIAL_WEAPON_RELICS: Readonly<Record<number, { owner: NightfarerName; kind: WeaponRelicKind }>> = {
@@ -204,6 +218,8 @@ export function getWeaponRelicConfig(
   if (!initial) return undefined;
   return {
     ...initial,
+    // 仅九把初始主武器可附加。隐士的手杖、复仇者的指头圣印记只能改写法术。
+    additions: initial.kind === 'skill' ? WEAPON_ADDITIONS : [],
     options: RELIC_OPTIONS.map((option) => ({
       ...option,
       enabled: option.kind === initial.kind && option.allowedCharacters.includes(initial.owner),

@@ -4,6 +4,7 @@ import { convertNightfarerStats, findTeardropAffixes, getTeardropAffixes } from 
 import { findCharacterLevel, readNightfarerStats } from '@/features/nightfarers/levels';
 import { getLipulaOption } from '@/features/nightfarers/lipula';
 import { calculateWeaponPanel } from '@/features/weapons/weaponPanel';
+import type { WeaponRelicAddition } from '@/features/weapons/weaponRelics';
 import type { CharacterDetailData, NightfarerName, WeaponPanelCatalog } from '@/types';
 import styles from './weaponPanelView.module.css';
 
@@ -25,6 +26,7 @@ export function getCharacterPanels(
   levels: CharacterDetailData,
   level: number,
   settings: CharacterSettings,
+  addition?: WeaponRelicAddition,
 ) {
   return (Object.keys(levels) as NightfarerName[]).flatMap((name) => {
     const base = readNightfarerStats(findCharacterLevel(levels[name], level));
@@ -35,6 +37,6 @@ export function getCharacterPanels(
     const trade = getLipulaOption(choice?.trade, level);
     const converted = affixes.length > 0 || !!trade;
     const stats = converted ? convertNightfarerStats(base, affixes, trade, level) : base;
-    return [{ name, stats, converted, panel: calculateWeaponPanel(data, weaponId, reinforcement, stats) }];
+    return [{ name, stats, converted, panel: calculateWeaponPanel(data, weaponId, reinforcement, stats, addition) }];
   });
 }

@@ -138,7 +138,21 @@ type DamageRow = (typeof DAMAGE_ROWS)[number] & {
   part?: PanelPart;
 };
 
-const damageColumns: TableColumnsType<DamageRow> = [
+function relicAdjustment({ relicRate, relicOffset, base }: PanelPart) {
+  if (relicOffset) return `${relicOffset > 0 ? '+' : '−'}${Math.abs(relicOffset)}`;
+  if (relicRate !== 1 && base) return `× ${format(relicRate * 100)}%`;
+  return '';
+}
+
+function referenceFormula(part: PanelPart) {
+  const sum = `${format(part.base)} + ${format(part.bonus)}`;
+  const adjustment = relicAdjustment(part);
+  const expression = part.relicOffset ? `（${sum} ${adjustment}）` : `（${sum}）${adjustment}`;
+  const adjusted = part.clamped ? `max（0，${expression}）` : expression;
+  return `参考分项${adjusted} × ${WEAPON_REFERENCE_PANEL_RATE} = ${format(referencePart(part))}`;
+}
+
+const damageColumns = (withAddition: boolean): TableColumnsType<DamageRow> => [
   {
     title: '属性',
     key: 'damage',
@@ -164,6 +178,14 @@ const damageColumns: TableColumnsType<DamageRow> = [
     width: 116,
     align: 'right',
     render: (_, { part }) => (part ? format(part.bonus) : '—'),
+  },
+  {
+    title: '遗物调整',
+    key: 'relic',
+    width: 96,
+    align: 'right',
+    hidden: !withAddition,
+    render: (_, { part }) => (part && relicAdjustment(part)) || '—',
   },
   {
     title: '参考分项',
@@ -269,6 +291,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   const [settings, setSettings] = useState<CharacterSettings>({});
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [relicSelection, setRelicSelection] = useState<{ family: number; entryId: string }>();
+  const [additionSelection, setAdditionSelection] = useState<{ family: number; entryId: string }>();
   const families = useMemo(() => {
     const ids = Object.keys(data.families).map(Number);
     const nameCounts = new Map<string, number>();
@@ -314,16 +337,23 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   };
   const source = quality && sourceFor(quality, currentSelection?.source);
   const guardBoost = quality && calculateWeaponGuardBoost(data, variant, quality.level);
+  const relicConfig = family === undefined ? undefined : getWeaponRelicConfig(family, source?.value);
+  const addition = relicConfig?.additions.find(
+    ({ value }) => value === additionSelection?.entryId && additionSelection.family === family,
+  );
   const characters =
-    nightfarers && quality ? getCharacterPanels(data, variant, quality.level, nightfarers.levels, level, settings) : [];
+    nightfarers && quality
+      ? getCharacterPanels(data, variant, quality.level, nightfarers.levels, level, settings, addition)
+      : [];
   const current = characters.find(({ name }) => name === selectedCharacter) ?? characters[0];
   const character = current?.name ?? selectedCharacter;
   const stats = current?.stats;
   const panel = current?.panel;
   const spell = panel?.spellScaling;
   const meters = panel?.buildup ?? [];
+  const physical = panel && panelPart(panel, 'physical');
+  const addedElement = panel?.parts.find(({ relicOffset }) => relicOffset > 0);
   const conversionCount = characters.filter(({ converted }) => converted).length;
-  const relicConfig = family === undefined ? undefined : getWeaponRelicConfig(family, source?.value);
   const selectedRelic = relicConfig?.options.find(
     ({ entryId, enabled }) => enabled && entryId === relicSelection?.entryId && relicSelection?.family === family,
   );
@@ -521,12 +551,26 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                       />
                     </div>
                   )}
+                  {relicConfig && relicConfig.additions.length > 0 && (
+                    <div className={`${styles.field} ${styles.relicChoice}`}>
+                      <label htmlFor="weapon-relic-addition">出击遗物 · 附加属性或异常</label>
+                      <Select
+                        id="weapon-relic-addition"
+                        allowClear
+                        showSearch={{ optionFilterProp: 'label' }}
+                        placeholder="选择一条附加属性或异常的遗物词条"
+                        value={addition?.value}
+                        options={[...relicConfig.additions]}
+                        onChange={(entryId) => setAdditionSelection(entryId ? { family, entryId } : undefined)}
+                      />
+                    </div>
+                  )}
                 </div>
                 <p className={styles.notes}>
                   {relicConfig && (
                     <>
                       {relicConfig.kind === 'skill'
-                        ? '出击时未选遗物则使用原战技，强化后保留出击时的战技。'
+                        ? '改写战技与附加效果可各选一条，强化后保留。'
                         : '遗物只改写第一栏，强化后保留出击时的两栏法术。'}
                       灰色词条对这把武器无效。
                     </>
@@ -540,6 +584,23 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   {source.value === 'omen' &&
                     '击败「征兆」后获得的金色 +3 武器固定使用「风暴管束者」，不受出击遗物影响。'}
                 </p>
+                {addition && 'status' in addition && (
+                  <p className={styles.notes}>
+                    武器攻击力降低 15%，基础{STATUS_LABELS[addition.status]}量表 +{addition.base}
+                    ，按当前感应计算累积量。
+                  </p>
+                )}
+                {physical && addedElement && (
+                  <p className={styles.notes}>
+                    参考面板的物理分项
+                    {physical.clamped
+                      ? '暂按最低 0 试算'
+                      : ` −${format(-physical.relicOffset * WEAPON_REFERENCE_PANEL_RATE)}`}
+                    ，{DAMAGE_ROWS.find(({ key }) => key === addedElement.damageType)?.label}分项 +
+                    {format(addedElement.relicOffset * WEAPON_REFERENCE_PANEL_RATE)}。
+                    {physical.clamped && '物理分项不足扣减，实际下限待实测。'}
+                  </p>
+                )}
               </div>
             )}
             <WeaponCharacterDrawer
@@ -569,10 +630,10 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
               </span>
             </div>
             <Table
-              key={variant}
+              key={`${variant}-${addition?.value ?? ''}`}
               rowKey="key"
               size="small"
-              columns={damageColumns}
+              columns={damageColumns(!!addition)}
               dataSource={DAMAGE_ROWS.map((damage) => ({
                 ...damage,
                 raw: weapon[damage.attack],
@@ -582,13 +643,15 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
               pagination={false}
               expandable={{
                 columnWidth: 32,
-                rowExpandable: ({ part }) => !!part?.base,
+                rowExpandable: ({ part }) => !!(part?.base || part?.relicOffset),
                 expandedRowRender: ({ part }) =>
                   part && (
                     <div className={styles.notes}>
-                      <p>
-                        {part.curveId} 号曲线 · 强化后基值 {format(part.base)}
-                      </p>
+                      {part.base > 0 && (
+                        <p>
+                          {part.curveId} 号曲线 · 强化后基值 {format(part.base)}
+                        </p>
+                      )}
                       {part.scaling
                         .filter(({ weight }) => weight > 0)
                         .map(({ stat, points, weight, growth, multiplier }) => (
@@ -597,14 +660,11 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                             {format(growth)}% = {format(part.base * multiplier)}
                           </p>
                         ))}
-                      <p>
-                        参考分项（{format(part.base)} + {format(part.bonus)}）× {WEAPON_REFERENCE_PANEL_RATE} ={' '}
-                        {format(referencePart(part))}
-                      </p>
+                      <p>{referenceFormula(part)}</p>
                     </div>
                   ),
               }}
-              scroll={{ x: 684 }}
+              scroll={{ x: addition ? 780 : 684 }}
             />
             <div className={styles.sectionHeading}>
               <h3>基础补正</h3>
@@ -627,18 +687,23 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
             {meters.length > 0 && (
               <>
                 <div className={styles.sectionHeading}>
-                  <h3>武器自带异常量表</h3>
+                  <h3>{addition && 'status' in addition ? '武器异常量表（含遗物附加）' : '武器自带异常量表'}</h3>
                   <span>感应 {stats?.感应} 点 · 按 100% 量表倍率试算</span>
                 </div>
                 <dl className={styles.meters}>
-                  {meters.map(({ status, curveId, base, growth, total }) => (
+                  {meters.map(({ status, curveId, base, relicBase, growth, total }) => (
                     <div key={status}>
                       <dt>{buildupLabel(status)}</dt>
                       <dd>
                         <strong>{format(total)}</strong>
                       </dd>
                       <dd className={styles.points}>
-                        基础 {base} ×（1 + {format(growth)}%） · {curveId} 号曲线
+                        {relicBase
+                          ? base
+                            ? `（自带 ${base} + 遗物 ${relicBase}）`
+                            : `遗物 ${relicBase}`
+                          : `基础 ${base}`}{' '}
+                        ×（1 + {format(growth)}%） · {curveId} 号曲线
                       </dd>
                     </div>
                   ))}
@@ -741,7 +806,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
 
       <div className={styles.notes}>
         <p>
-          参考面板将强化后的各项基础攻击力与能力补正加成相加，乘 {WEAPON_REFERENCE_PANEL_RATE}{' '}
+          参考面板将强化后的各项基础攻击力与能力补正加成相加，计入所选出击遗物的调整，乘 {WEAPON_REFERENCE_PANEL_RATE}{' '}
           后对合计向下取整。分项保留两位小数。
         </p>
         <p>小盾、中盾、大盾和火把的防御强度随强化提升。此处按装备自身的强化倍率计算，未计持握、附魔和角色效果。</p>

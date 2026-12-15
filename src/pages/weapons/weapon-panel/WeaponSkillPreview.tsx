@@ -115,9 +115,11 @@ function HitCalculation({ row, reinforceId, baseAtkRate }: { row: HitRow; reinfo
         );
       })}
       {row.weaponStatusRate !== undefined && <p>武器异常量表累积倍率 {row.weaponStatusRate}%</p>}
-      {row.weaponBuildup.map(({ status, total }) => (
+      {row.weaponBuildup.map(({ status, total, relicTotal }) => (
         <p key={status}>
-          <StatusIcon status={status} size={16} /> 武器自带部分累积 {format(total)} 点{STATUS_LABELS[status]}量表
+          <StatusIcon status={status} size={16} /> {relicTotal ? '武器部分' : '武器自带部分'}累积 {format(total)} 点
+          {STATUS_LABELS[status]}量表
+          {relicTotal && `（其中遗物附加 ${format(relicTotal)} 点）`}
         </p>
       ))}
       <p className={styles.notes}>

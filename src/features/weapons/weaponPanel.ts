@@ -9,6 +9,7 @@ import type {
   WeaponSpellCatalog,
   WeaponSpellHit,
 } from '@/types';
+import type { WeaponRelicAddition } from './weaponRelics';
 
 const PHYSICAL_ATTACK_TYPES: Readonly<Partial<Record<number, DamageType>>> = {
   0: 'slash',
@@ -41,6 +42,14 @@ const CURVE_SEGMENTS = [
   [3, 4],
 ] as const;
 export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
+
+// SpEffectParam 7120001–7120304。九把可附加的出击武器均从白色 +0 开始。
+const ELEMENTAL_RELIC_OFFSETS = [
+  { physical: -30, element: 33 },
+  { physical: -40, element: 44 },
+  { physical: -50, element: 55 },
+  { physical: -60, element: 66 },
+] as const;
 
 export function getWeaponSpellSlots(
   catalog: WeaponSpellCatalog,
@@ -181,29 +190,61 @@ export function calculateWeaponPanel(
   weaponId: number,
   level: number,
   stats: AttackStats,
+  addition?: WeaponRelicAddition,
 ) {
   const { weapon, reinforce, reinforceId } = resolveReinforcement(parameters, weaponId, level);
   const correction = parameters.attackElementCorrections[weapon.attackElementCorrectId];
   if (!correction) throw new RangeError(`找不到 AttackElementCorrectParam ${weapon.attackElementCorrectId}`);
 
+  const element = addition && 'element' in addition ? addition.element : undefined;
+  const ailment = addition && 'status' in addition ? addition : undefined;
+  const offsets = ELEMENTAL_RELIC_OFFSETS[level];
+  // 异常附加的五个 AttackPowerRate 均为 0.85，量表本身不打折。
+  const relicRate = ailment ? 0.85 : 1;
   const parts = DAMAGE_FIELDS.map(([damageType, paramDamage, reinforceField]) => {
     const rawBase = weapon[`attackBase${paramDamage}`];
     const base = rawBase * reinforce[reinforceField];
     const curveId = weapon[`correctType_${paramDamage}`];
-    if (rawBase === 0) return { damageType, rawBase, curveId, base, bonus: 0, total: 0, scaling: [] };
-
     const curve = parameters.curves[curveId];
-    if (!curve) throw new RangeError(`找不到 CalcCorrectGraph ${curveId}`);
-    const scaling = attackScaling(weapon, reinforce, correction, curve, paramDamage, stats);
+    if (rawBase && !curve) throw new RangeError(`找不到 CalcCorrectGraph ${curveId}`);
+    const scaling = rawBase ? attackScaling(weapon, reinforce, correction, curve, paramDamage, stats) : [];
     const bonus = base * scaling.reduce((total, stat) => total + stat.multiplier, 0);
-
-    return { damageType, rawBase, curveId, base, bonus, total: base + bonus, scaling };
+    // 固定增减量不再吃强化和能力补正。咒爪等低物理分项暂按最低 0 试算。
+    let relicOffset = 0;
+    if (element && damageType === 'physical') relicOffset = offsets.physical;
+    if (element === damageType) relicOffset = offsets.element;
+    const adjusted = (base + bonus) * relicRate + relicOffset;
+    return {
+      damageType,
+      rawBase,
+      curveId,
+      base,
+      bonus,
+      relicOffset,
+      relicRate,
+      clamped: adjusted < 0,
+      total: Math.max(0, adjusted),
+      scaling,
+    };
   });
   const rawTotal = parts.reduce((total, part) => total + part.total, 0);
-  const buildup = (parameters.buildup[weaponId] ?? []).map(({ status, curveId, baseByLevel }) => {
-    const base = baseByLevel[level];
+  const meters = (parameters.buildup[weaponId] ?? []).map(({ status, curveId, baseByLevel }) => ({
+    status,
+    curveId,
+    base: baseByLevel[level],
+    relicBase: 0,
+  }));
+  if (ailment) {
+    // 执行者的刀已有出血。相同量表合并基值，异种量表分开计算。
+    const existing = meters.find(({ status }) => status === ailment.status);
+    if (existing) existing.relicBase = ailment.base;
+    else meters.push({ status: ailment.status, curveId: 6, base: 0, relicBase: ailment.base });
+  }
+  const buildup = meters.map((meter) => {
+    const { curveId, base, relicBase } = meter;
     const growth = curvePercent(parameters.curves[curveId], stats.感应);
-    return { status, curveId, base, growth, total: base * (1 + growth / 100) };
+    const multiplier = 1 + growth / 100;
+    return { ...meter, growth, relicTotal: relicBase * multiplier, total: (base + relicBase) * multiplier };
   });
   return {
     reinforceId,
@@ -236,6 +277,7 @@ export function calculateWeaponSkillHit(
     const part = panel.parts[index];
     const motion = hit.motion[damageType] ?? 0;
     const hitBase = hit.base[damageType] ?? 0;
+    // 异常附加的 AttackPowerRate 只作用于武器面板分项；实测附魔的临时攻击力不折减。
     const weaponAttack = part.total + (hit.weaponAttackBonus?.[damageType] ?? 0);
     const weaponContribution = weaponAttack * (motion / 100);
     if (!weaponContribution && !hitBase) return [];
@@ -268,8 +310,14 @@ export function calculateWeaponSkillHit(
   const rate = hit.weaponStatusRate;
   return {
     parts,
-    // 这里只折算武器自带的量表。战技独立施加的效果由对应命中行另行处理。
-    weaponBuildup: rate ? panel.buildup.map(({ status, total }) => ({ status, total: (total * rate) / 100 })) : [],
+    // 武器量表含出击遗物附加，战技独立施加的效果由对应命中行另行处理。
+    weaponBuildup: rate
+      ? panel.buildup.map(({ status, total, relicTotal }) => ({
+          status,
+          total: (total * rate) / 100,
+          ...(relicTotal ? { relicTotal: (relicTotal * rate) / 100 } : {}),
+        }))
+      : [],
     effectiveCorrectionId: correctionId,
     referenceTotal: parts.reduce((sum, part) => sum + part.reference, 0),
   };
