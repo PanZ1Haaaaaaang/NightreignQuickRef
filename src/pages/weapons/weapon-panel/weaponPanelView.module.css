@@ -17,6 +17,7 @@
 }
 
 .sectionHeading,
+.catalogTitle,
 .weaponHeading,
 .weaponTitle,
 .category,
@@ -47,7 +48,8 @@
   font-size: 1.45rem;
 }
 
-.sectionHeading span,
+.sectionHeading > span,
+.catalogTitle span,
 .category,
 .total span,
 .field label,

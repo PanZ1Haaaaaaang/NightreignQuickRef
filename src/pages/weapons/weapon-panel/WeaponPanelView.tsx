@@ -3,6 +3,7 @@ import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { ExperimentOutlined } from '@ant-design/icons';
 import { STATUS_LABELS } from '@/assets/icons/status';
+import AttackBonusButton from '@/components/common/AttackBonusButton';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
@@ -379,10 +380,13 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
     <PageShell className={styles.page}>
       <Panel id="weapon-catalog" className={styles.catalog}>
         <div className={styles.sectionHeading}>
-          <h2>武器图鉴</h2>
-          <span>
-            {familyOptions.length} / {data.meta.familyCount} 把武器
-          </span>
+          <div className={styles.catalogTitle}>
+            <h2>武器图鉴</h2>
+            <span>
+              {familyOptions.length} / {data.meta.familyCount} 把武器
+            </span>
+          </div>
+          <AttackBonusButton />
         </div>
         <div className={styles.catalogFilters}>
           <div className={styles.field}>

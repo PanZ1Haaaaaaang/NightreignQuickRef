@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Input, Table } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
+import AttackBonusButton from '@/components/common/AttackBonusButton';
 import { BlessingHitBonuses } from '@/components/common/WeaponHitBonuses';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { WEAPON_BLESSING_REFERENCE } from '@/config/dataSourceConfig';
@@ -56,15 +57,18 @@ export default function WeaponBlessingView({ initialKeyword }: { initialKeyword:
 
   return (
     <>
-      <Input
-        aria-label="搜索武器、庇佑或作用"
-        placeholder="搜索武器、庇佑或作用"
-        prefix={<SearchOutlined />}
-        value={keyword}
-        onChange={(event) => setKeyword(event.target.value)}
-        allowClear
-        className={styles.blessingSearch}
-      />
+      <div className={styles.blessingToolbar}>
+        <Input
+          aria-label="搜索武器、庇佑或作用"
+          placeholder="搜索武器、庇佑或作用"
+          prefix={<SearchOutlined />}
+          value={keyword}
+          onChange={(event) => setKeyword(event.target.value)}
+          allowClear
+          className={styles.blessingSearch}
+        />
+        <AttackBonusButton />
+      </div>
       <Table
         className={styles.table}
         columns={columns}

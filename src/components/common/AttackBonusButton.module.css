@@ -1,0 +1,43 @@
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.content :global(.ant-table) {
+  min-width: 0;
+}
+
+.classification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.classification code {
+  padding: 0 6px;
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  background: var(--content-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.reference,
+.hint {
+  font-size: 0.875rem;
+  color: var(--color-text-2);
+}
+
+.reference {
+  margin-block: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .classification {
+    margin-top: 4px;
+  }
+}

@@ -72,9 +72,16 @@
     min-width: 0;
   }
 }
-.blessingSearch {
-  width: min(100%, 320px);
+.blessingToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 16px;
+}
+
+.blessingSearch {
+  flex: 1 1 172px;
+  max-width: 320px;
 }
 
 .blessingSource {
