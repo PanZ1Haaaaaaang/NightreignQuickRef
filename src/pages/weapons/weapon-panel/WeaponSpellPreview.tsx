@@ -6,6 +6,7 @@ import { renderImpulseText } from '@/components/common/renderImpulseText';
 import supportSpells from '@/data/zh-CN/support-spells.json';
 import catalog from '@/data/zh-CN/weapon-spell-preview.json';
 import { calculateSpellHit, getWeaponSpellSlots, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
+import type { WeaponRelicOption } from '@/features/weapons/weaponRelics';
 import type { WeaponSource, WeaponSpellCatalog, WeaponSpellHit } from '@/types';
 import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
 import styles from './weaponPanelView.module.css';
@@ -25,8 +26,7 @@ type PreviewProps = {
   source?: WeaponSource;
   current: ComparisonRow;
   characters: ComparisonRow[];
-  forcedFirstSpellName?: string;
-  relicLabel?: string;
+  relic?: WeaponRelicOption;
 };
 
 function SpellEffect({
@@ -110,18 +110,15 @@ export default function WeaponSpellPreview({
   source,
   current,
   characters,
-  forcedFirstSpellName,
-  relicLabel,
+  relic,
 }: PreviewProps) {
   const [choice, setChoice] = useState<number>();
   const [comparison, setComparison] = useState<{ spell: Spell; hit: WeaponSpellHit }>();
   const scaling = current.panel.spellScaling;
   const slots = getWeaponSpellSlots(CATALOG, weaponId, level, cursed, source);
-  const forcedFirstSpellId = forcedFirstSpellName
-    ? Object.keys(CATALOG.spells).find((id) => CATALOG.spells[Number(id)].name === forcedFirstSpellName)
-    : undefined;
   if (!slots?.second.length || !scaling) return <Empty description="暂无该品质的法术配置" />;
-  const first = forcedFirstSpellId !== undefined ? Number(forcedFirstSpellId) : slots.first;
+  const first = relic?.targetId ?? slots.first;
+  if (!CATALOG.spells[first]) return <Empty description="未找到遗物指定的法术" />;
   const second = choice !== undefined && slots.second.includes(choice) ? choice : slots.second[0];
   const selectable = slots.second.length > 1;
   const hasHits = [first, second].some((id) => 'hits' in CATALOG.spells[id]);
@@ -138,7 +135,7 @@ export default function WeaponSpellPreview({
                 <Tag color={canChoose ? 'blue' : 'default'}>
                   {label} · {canChoose ? `${slots.second.length} 个候选` : '固定'}
                 </Tag>
-                {index === 0 && forcedFirstSpellId !== undefined && <Tag color="gold">遗物改写</Tag>}
+                {index === 0 && relic && <Tag color="gold">遗物改写</Tag>}
                 <span>
                   消耗专注值 {spell.fp}
                   {spell.loopFp && ` · 持续消耗 ${spell.loopFp}`}
@@ -168,9 +165,7 @@ export default function WeaponSpellPreview({
             各段单独试算，不保证全部命中。未计敌方防御、额外增伤和异常效果。点击数值可对比全部渡夜者。
           </p>
         )}
-        {forcedFirstSpellId !== undefined && (
-          <p>{relicLabel ? `已按出击遗物「${relicLabel}」` : '已按出击遗物'}替换第一栏；第二栏不受该词条影响。</p>
-        )}
+        {relic && <p>已按出击遗物「{relic.label}」替换第一栏，第二栏不受该词条影响。</p>}
         {selectable && (
           <p>
             第二栏汇总{source === 'invader' ? '黑夜入侵者掉落配置' : cursed ? '诅咒武器配置' : '当前品质与强化前配置'}

@@ -684,10 +684,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                             cursed={quality.color === 'red'}
                             current={current}
                             characters={characters}
-                            forcedFirstSpellName={
-                              selectedRelic && relicConfig?.kind !== 'skill' ? selectedRelic.target : undefined
-                            }
-                            relicLabel={selectedRelic?.label}
+                            relic={selectedRelic?.kind !== 'skill' ? selectedRelic : undefined}
                           />
                         ) : (
                           <WeaponSkillPreview
@@ -700,10 +697,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                             cursed={quality.color === 'red'}
                             current={current}
                             characters={characters}
-                            forcedSkillName={
-                              selectedRelic && relicConfig?.kind === 'skill' ? selectedRelic.target : undefined
-                            }
-                            relicLabel={selectedRelic?.label}
+                            relic={selectedRelic?.kind === 'skill' ? selectedRelic : undefined}
                           />
                         )}
                       </Suspense>
