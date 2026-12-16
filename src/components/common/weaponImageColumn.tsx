@@ -1,6 +1,6 @@
 import { weaponImageOf } from '@/assets/icons/weapons';
-import GameIcon from '@/components/common/GameIcon';
-import styles from './weaponSkillMagicView.module.css';
+import GameIcon from './GameIcon';
+import styles from './weaponImageColumn.module.css';
 
 const iconIds = __WEAPON_ICON_IDS__;
 

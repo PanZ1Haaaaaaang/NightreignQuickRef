@@ -15,9 +15,9 @@ import weaponArtCategoryHints from '@/data/zh-CN/weapon-art-category-hints.json'
 import { HintOption } from '@/components/HintOption';
 import { DAMAGE_LABELS, damageTypeOf } from '@/assets/icons/damage';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import type { DamageType } from '@/types';
-import { weaponImageColumn } from './weaponImageColumn';
 import styles from './weaponSkillMagicView.module.css';
 
 const WeaponBlessingView = lazy(() => import('./WeaponBlessingView'));

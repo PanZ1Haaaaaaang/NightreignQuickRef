@@ -5,7 +5,7 @@ import weaponPanel from './src/data/zh-CN/weapon-panel.json' with { type: 'json'
 // GitHub Pages 部署在子路径，Vercel 部署在根路径
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
 
-// 战技资料表只需要基础武器的图标编号，避免在浏览器里加载整份面板参数。
+// 质变和战技资料表只需要基础武器的图标编号，避免在浏览器里加载整份面板参数。
 const weaponIconIds = Object.fromEntries(
   Object.entries(weaponPanel.weapons)
     .filter(([id, weapon]) => Number(id) === weapon.familyId)

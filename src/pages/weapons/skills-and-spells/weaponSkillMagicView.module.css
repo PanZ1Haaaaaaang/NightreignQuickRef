@@ -48,11 +48,6 @@
   font-size: 12px;
 }
 
-.weaponImage {
-  display: block;
-  margin-inline: auto;
-}
-
 .weaponLines {
   line-height: 40px;
 }

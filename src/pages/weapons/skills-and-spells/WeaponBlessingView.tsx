@@ -4,11 +4,11 @@ import type { TableColumnsType } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import AttackBonusButton from '@/components/common/AttackBonusButton';
 import { BlessingHitBonuses } from '@/components/common/WeaponHitBonuses';
+import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { WEAPON_BLESSING_REFERENCE } from '@/config/dataSourceConfig';
 import { attackBonuses, attackBonusHint, matchAttackBonuses } from '@/features/weapons/attackBonuses';
 import { weaponBlessings as rows } from '@/features/weapons/weaponBlessings';
-import { weaponImageColumn } from './weaponImageColumn';
 import styles from './weaponSkillMagicView.module.css';
 
 type Blessing = (typeof rows)[number];

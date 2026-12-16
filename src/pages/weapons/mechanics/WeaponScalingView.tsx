@@ -2,6 +2,7 @@ import { Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { RightOutlined } from '@ant-design/icons';
 import ScalingCurveButton from '@/components/common/ScalingCurveButton';
+import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import scalingJson from '@/data/zh-CN/weapon-scaling.json';
 import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
 import type { WeaponScalingData, WeaponScalingRow } from '@/types';
@@ -9,7 +10,12 @@ import styles from './weaponScalingView.module.css';
 
 const DATA = scalingJson as unknown as WeaponScalingData;
 const NORMAL_WEAPONS = DATA.weapons.filter((weapon) => !weapon.name.startsWith('特殊：'));
-const SPECIAL_WEAPONS = DATA.weapons.filter((weapon) => weapon.name.startsWith('特殊：'));
+const SPECIAL_WEAPONS = DATA.weapons
+  .filter((weapon) => weapon.name.startsWith('特殊：'))
+  .map((weapon) => ({
+    ...weapon,
+    name: weapon.name.replace(/^特殊：/, ''),
+  }));
 
 const specialScalingGroups = (affinities: Record<string, number[]>) => {
   const groups = new Map<string, string[]>();
@@ -22,27 +28,25 @@ const specialScalingGroups = (affinities: Record<string, number[]>) => {
 };
 
 const specialColumns: TableColumnsType<WeaponScalingRow> = [
+  { ...weaponImageColumn, dataIndex: 'name' },
   {
     title: '武器',
     dataIndex: 'name',
     key: 'name',
     width: '16%',
-    render: (name: string, record) => {
-      const label = name.replace(/^特殊：/, '');
-      return (
-        <span className={styles.nameCell}>
-          {record.familyId ? (
-            <a href={`?page=weapon-panel&section=weapon-catalog&weapon=${record.familyId}`}>
-              {label}
-              <RightOutlined aria-hidden />
-            </a>
-          ) : (
-            label
-          )}
-          {record.pending && <Tag color="warning">待确认</Tag>}
-        </span>
-      );
-    },
+    render: (name: string, record) => (
+      <span className={styles.nameCell}>
+        {record.familyId ? (
+          <a href={`?page=weapon-panel&section=weapon-catalog&weapon=${record.familyId}`}>
+            {name}
+            <RightOutlined aria-hidden />
+          </a>
+        ) : (
+          name
+        )}
+        {record.pending && <Tag color="warning">待确认</Tag>}
+      </span>
+    ),
   },
   { title: '类别', dataIndex: 'category', key: 'category', width: 80, align: 'center' },
   { title: '基础削韧', dataIndex: 'poise', key: 'poise', width: 90, align: 'center' },
@@ -169,12 +173,12 @@ export default function WeaponScalingView() {
       </p>
       <Table
         columns={specialColumns}
-        dataSource={SPECIAL_WEAPONS.map((row) => ({ ...row, key: row.name }))}
-        rowKey="key"
+        dataSource={SPECIAL_WEAPONS}
+        rowKey="name"
         size="small"
         bordered
         pagination={false}
-        scroll={{ x: 900 }}
+        scroll={{ x: 900 + weaponImageColumn.width }}
       />
 
       <div className={styles.source}>
