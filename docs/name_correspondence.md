@@ -105,18 +105,18 @@
 
 | 简称 | 标准名 | 英文名 | 分类 | 图标来源 |
 | ---- | ------ | ------ | ---- | -------- |
-| 魔 | 魔力 | Magic | 属性 | Negations/magic |
-| 火 | 火焰 | Fire | 属性 | Negations/fire |
-| 雷 | 雷电 | Lightning | 属性 | Negations/lightning |
-| 圣 | 神圣 | Holy | 属性 | Negations/holy |
-| 毒 | 中毒 | Poison | 异常 | Resistances/poison |
-| 冻 | 冻伤 | Frostbite | 异常 | Resistances/frostbite |
-| 腐败 | 腐败 | Scarlet Rot | 异常 | Resistances/scarlet-rot |
-| 骤死 | 骤死 | Death Blight | 异常 | Resistances/blight |
-| 血 | 出血 | Blood Loss | 异常 | Resistances/hemorrhage |
-| 睡眠 | 睡眠 | Sleep | 异常 | Resistances/sleep |
-| 发狂 | 发狂 | Madness | 异常 | Resistances/madness |
-| 无 | 无属性 | — | 其他 | Negations/standard |
+| 魔 | 魔力 | Magic | 属性 | Negations/s40121.png |
+| 火 | 火焰 | Fire | 属性 | Negations/s40122.png |
+| 雷 | 雷电 | Lightning | 属性 | Negations/s40123.png |
+| 圣 | 神圣 | Holy | 属性 | Negations/s40124.png |
+| 毒 | 中毒 | Poison | 异常 | Resistances/s40130.png |
+| 冻 | 冻伤 | Frostbite | 异常 | Resistances/s40134.png |
+| 腐败 | 腐败 | Scarlet Rot | 异常 | Resistances/s40131.png |
+| 骤死 | 骤死 | Death Blight | 异常 | Resistances/s40133.png |
+| 血 | 出血 | Blood Loss | 异常 | Resistances/s40132.png |
+| 睡眠 | 睡眠 | Sleep | 异常 | Resistances/s40135.png |
+| 发狂 | 发狂 | Madness | 异常 | Resistances/s40136.png |
+| 无 | 无属性 | — | 其他 | Negations/s40141.png |
 
 补充说明：
 

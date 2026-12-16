@@ -1,14 +1,9 @@
+import { talismanImageOf } from '@/assets/icons/talismans';
 import GameIcon from './GameIcon';
 import styles from './TalismanName.module.css';
 
-const TALISMAN_IMAGES = import.meta.glob<string>('/src/assets/Talismans/*.webp', {
-  eager: true,
-  import: 'default',
-  query: '?url&no-inline',
-});
-
 const TalismanName = ({ name, label = name }: { name: string; label?: string }) => {
-  const src = TALISMAN_IMAGES[`/src/assets/Talismans/${name}.webp`];
+  const src = talismanImageOf(name);
   if (!src) return label;
 
   return (

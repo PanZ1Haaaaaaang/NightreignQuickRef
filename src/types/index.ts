@@ -885,7 +885,7 @@ export interface ItemEffect {
   singleGridQty: string;
   type: string;
   region?: string;
-  /** 对应 src/assets/Goods 下的图片文件名，不含扩展名。 */
+  /** 对应 src/assets/Goods 下的图片文件名，不含扩展名。s900001 至 s900013 为采集物和交互点的站内编号。 */
   image?: string;
 }
 

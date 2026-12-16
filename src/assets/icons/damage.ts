@@ -1,12 +1,12 @@
 import type { DamageType } from '@/types';
-import standard from '@/assets/Negations/standard-damage-damage-type-elden-ring-nightreign-wiki-guide.png';
-import strike from '@/assets/Negations/strike-damage-damage-type-elden-ring-nightreign-wiki-guide.png';
-import slash from '@/assets/Negations/slash-damage-damage-type-elden-ring-nightreign-wiki-guide.png';
-import pierce from '@/assets/Negations/pierce-damage-damage-type-elden-ring-nightreign-wiki-guide.png';
-import magic from '@/assets/Negations/magic-upgrade-affinity-elden-ring-nightreign-wiki-guide.png';
-import fire from '@/assets/Negations/fire-upgrade-affinity-elden-ring-nightreign-wiki-guide.png';
-import lightning from '@/assets/Negations/lightning-upgrade-affinity-elden-ring-nightreign-wiki-guide.png';
-import holy from '@/assets/Negations/holy-upgrade-affinity-elden-ring-nightreign-wiki-guide.png';
+import standard from '@/assets/Negations/s40141.png';
+import strike from '@/assets/Negations/s40142.png';
+import slash from '@/assets/Negations/s40143.png';
+import pierce from '@/assets/Negations/s40144.png';
+import magic from '@/assets/Negations/s40121.png';
+import fire from '@/assets/Negations/s40122.png';
+import lightning from '@/assets/Negations/s40123.png';
+import holy from '@/assets/Negations/s40124.png';
 
 export const DAMAGE_ICONS: Record<DamageType, string> = {
   standard,

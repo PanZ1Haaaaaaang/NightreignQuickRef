@@ -1,11 +1,11 @@
 import type { StatusType } from '@/types';
-import poison from '@/assets/Resistances/poison-status-effect-elden-ring-nightreign-wiki-guide-100px.png';
-import scarletRot from '@/assets/Resistances/scarlet-rot-status-effect-elden-ring-nightreing-wiki-guide-100px.png';
-import bleed from '@/assets/Resistances/hemorrhage-status-effect-elden-ring-nightreign-wiki-guide-100px.png';
-import frostbite from '@/assets/Resistances/frostbite-status-effect-elden-ring-nightreign-wiki-guide-100px.png';
-import sleep from '@/assets/Resistances/sleep-status-effect-elden-ring-nightreign-wiki-guide-100px.png';
-import madness from '@/assets/Resistances/madness-status-effect-elden-ring-nightreign-wiki-guide-100px.png';
-import deathBlight from '@/assets/Resistances/blight_status_effect_elden_ring_wiki_guide_100px.png';
+import poison from '@/assets/Resistances/s40130.png';
+import scarletRot from '@/assets/Resistances/s40131.png';
+import bleed from '@/assets/Resistances/s40132.png';
+import frostbite from '@/assets/Resistances/s40134.png';
+import sleep from '@/assets/Resistances/s40135.png';
+import madness from '@/assets/Resistances/s40136.png';
+import deathBlight from '@/assets/Resistances/s40133.png';
 
 export const STATUS_ICONS: Record<StatusType, string> = {
   poison,
