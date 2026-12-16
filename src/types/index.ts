@@ -463,6 +463,10 @@ type ReinforceParamDamage = 'physics' | 'magic' | 'fire' | 'thunder' | 'dark';
 type WeaponParamStat = 'Strength' | 'Agility' | 'Magic' | 'Faith' | 'Luck';
 type ElementCorrectStat = Exclude<WeaponParamStat, 'Agility'> | 'Dexterity';
 type WeaponPanelCurveStage = 0 | 1 | 2 | 3 | 4;
+export type WeaponCurve = Record<
+  `${'stageMaxVal' | 'stageMaxGrowVal' | 'adjPt_maxGrowVal'}${WeaponPanelCurveStage}`,
+  number
+>;
 
 type WeaponPanelWeaponParam = Record<
   | `attackBase${WeaponParamDamage}`
@@ -502,9 +506,8 @@ export interface WeaponPanelParameters {
   buildup: Readonly<Partial<Record<number, readonly WeaponBuildupParam[]>>>;
   reinforcements: Readonly<Record<number, WeaponPanelReinforceParam>>;
   attackElementCorrections: Readonly<Record<number, WeaponPanelElementCorrectParam>>;
-  curves: Readonly<
-    Record<number, Record<`${'stageMaxVal' | 'stageMaxGrowVal' | 'adjPt_maxGrowVal'}${WeaponPanelCurveStage}`, number>>
-  >;
+  /** 完整参数索引自带曲线，站内图鉴使用独立的共用曲线数据。 */
+  curves?: Readonly<Record<number, WeaponCurve>>;
 }
 
 interface WeaponPanelCatalogRow extends WeaponPanelWeaponParam {
@@ -699,7 +702,6 @@ export interface WeaponScalingData {
     author: string;
     note: string;
   };
-  curves: Record<WeaponScalingCurve, { name: string; stages: number[]; growth: number[] }>;
   weapons: WeaponScalingRow[];
   startingWeaponNotes: string[];
   affinityNotes: string[];
@@ -719,13 +721,6 @@ export interface AilmentWeaponRow {
   tier3: string;
 }
 
-export interface AilmentCurve {
-  key: string;
-  name: string;
-  stages: number[];
-  growth: number[];
-}
-
 export interface AilmentData {
   meta: { title: string; author: string; note: string };
   effects: AilmentEffect[];
@@ -735,13 +730,11 @@ export interface AilmentData {
     serpentFormula: string;
     desc: string;
     note: string;
-    curve: { threshold: number; maxVal: number; growVal: number };
   };
   weaponRows: AilmentWeaponRow[];
   exceptions: string[];
   otherRows: { name: string; value: string }[];
   skillRows: { name: string; value: string }[];
-  curves: AilmentCurve[];
 }
 
 // ===== 即死与骤死（src/data/zh-CN/instant-death.json） =====

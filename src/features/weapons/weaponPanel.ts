@@ -1,6 +1,7 @@
 import type {
   DamageType,
   NightfarerStats,
+  WeaponCurve,
   WeaponPanelParameters,
   WeaponPanelStat,
   WeaponScalingDamageType,
@@ -10,6 +11,7 @@ import type {
   WeaponSpellHit,
 } from '@/types';
 import type { WeaponRelicAddition } from './weaponRelics';
+import { curvePercent, weaponCurves } from './weaponCurves.ts';
 
 const PHYSICAL_ATTACK_TYPES: Readonly<Partial<Record<number, DamageType>>> = {
   0: 'slash',
@@ -35,12 +37,6 @@ const STAT_FIELDS = [
   ['感应', 'Luck', 'Luck'],
 ] as const satisfies readonly [WeaponPanelStat, string, string][];
 
-const CURVE_SEGMENTS = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [3, 4],
-] as const;
 export const WEAPON_REFERENCE_PANEL_RATE = 0.6;
 
 // SpEffectParam 7120001–7120304。九把可附加的出击武器均从白色 +0 开始。
@@ -89,26 +85,11 @@ export function weaponScalingGrade(grades: WeaponPanelParameters['scalingGrades'
   return (['S', 'A', 'B', 'C', 'D', 'E'] as const).find((grade) => weight >= grades[grade]) ?? '—';
 }
 
-function curvePercent(curve: WeaponPanelParameters['curves'][number], points: number): number {
-  if (points <= curve.stageMaxVal0) return curve.stageMaxGrowVal0;
-  for (const [left, right] of CURVE_SEGMENTS) {
-    const low = curve[`stageMaxVal${left}`];
-    const high = curve[`stageMaxVal${right}`];
-    if (points > high || high === low) continue;
-    const ratio = (points - low) / (high - low);
-    const shape = curve[`adjPt_maxGrowVal${left}`];
-    const growth = shape > 0 ? ratio ** shape : 1 - (1 - ratio) ** Math.abs(shape);
-    const start = curve[`stageMaxGrowVal${left}`];
-    return start + (curve[`stageMaxGrowVal${right}`] - start) * growth;
-  }
-  return curve.stageMaxGrowVal4;
-}
-
 function attackScaling(
   weapon: WeaponPanelParameters['weapons'][number],
   reinforce: WeaponPanelParameters['reinforcements'][number],
   correction: WeaponPanelParameters['attackElementCorrections'][number],
-  curve: WeaponPanelParameters['curves'][number],
+  curve: WeaponCurve,
   damage: ParamDamage,
   stats: AttackStats,
 ) {
@@ -164,7 +145,7 @@ function spellScaling(
     weapon,
     reinforce,
     parameters.attackElementCorrections[id],
-    parameters.curves[curveId],
+    (parameters.curves ?? weaponCurves)[curveId],
     damage,
     stats,
   );
@@ -193,6 +174,7 @@ export function calculateWeaponPanel(
   addition?: WeaponRelicAddition,
 ) {
   const { weapon, reinforce, reinforceId } = resolveReinforcement(parameters, weaponId, level);
+  const curves = parameters.curves ?? weaponCurves;
   const correction = parameters.attackElementCorrections[weapon.attackElementCorrectId];
   if (!correction) throw new RangeError(`找不到 AttackElementCorrectParam ${weapon.attackElementCorrectId}`);
 
@@ -205,7 +187,7 @@ export function calculateWeaponPanel(
     const rawBase = weapon[`attackBase${paramDamage}`];
     const base = rawBase * reinforce[reinforceField];
     const curveId = weapon[`correctType_${paramDamage}`];
-    const curve = parameters.curves[curveId];
+    const curve = curves[curveId];
     if (rawBase && !curve) throw new RangeError(`找不到 CalcCorrectGraph ${curveId}`);
     const scaling = rawBase ? attackScaling(weapon, reinforce, correction, curve, paramDamage, stats) : [];
     const bonus = base * scaling.reduce((total, stat) => total + stat.multiplier, 0);
@@ -242,7 +224,7 @@ export function calculateWeaponPanel(
   }
   const buildup = meters.map((meter) => {
     const { curveId, base, relicBase } = meter;
-    const growth = curvePercent(parameters.curves[curveId], stats.感应);
+    const growth = curvePercent(curves[curveId], stats.感应);
     const multiplier = 1 + growth / 100;
     return { ...meter, growth, relicTotal: relicBase * multiplier, total: (base + relicBase) * multiplier };
   });
@@ -282,7 +264,7 @@ export function calculateWeaponSkillHit(
     const weaponContribution = weaponAttack * (motion / 100);
     if (!weaponContribution && !hitBase) return [];
 
-    const curve = parameters.curves[part.curveId];
+    const curve = (parameters.curves ?? weaponCurves)[part.curveId];
     if (hitBase && !hit.baseOnly && (!curve || !correction)) {
       throw new RangeError(`命中行 ${hit.attackId} 缺少战技基础攻击补正参数`);
     }

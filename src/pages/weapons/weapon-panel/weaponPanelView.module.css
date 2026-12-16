@@ -18,6 +18,7 @@
 
 .sectionHeading,
 .catalogTitle,
+.catalogActions,
 .weaponTitle,
 .category,
 .damageLabel {
@@ -447,6 +448,14 @@
 @media (max-width: 660px) {
   .catalog {
     scroll-margin-top: 60px;
+  }
+
+  .catalogActions {
+    width: 100%;
+  }
+
+  .catalogActions > button {
+    flex: 1;
   }
 
   .catalogBody {

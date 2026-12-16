@@ -1,20 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Button, Drawer, Spin, Table } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { LineChartOutlined, TableOutlined } from '@ant-design/icons';
+import { TableOutlined } from '@ant-design/icons';
 import ailmentJson from '@/data/zh-CN/ailments.json';
 import type { AilmentData, AilmentEffect, AilmentWeaponRow } from '@/types';
-import { getCurrentTheme } from '@/utils/themeUtils';
 import styles from './ailmentView.module.css';
 import { statusTypeIn } from '@/assets/icons/status';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import StatusIcon from '@/components/common/StatusIcon';
 import { useNightfarerLevel15 } from '@/features/nightfarers/useNightfarerLevel15';
-import ScalingCurveChart from './ScalingCurveChart';
+import ScalingCurveButton from '@/components/common/ScalingCurveButton';
+import { curvePercent, weaponCurves } from '@/features/weapons/weaponCurves';
 
 const DATA = ailmentJson as unknown as AilmentData;
-const AILMENT_CURVES = DATA.curves.filter(({ key }) => key === 'serpent' || key === 'anomaly');
 
 const renderStatusLabel = (text: string) => {
   const status = statusTypeIn(text);
@@ -37,9 +36,7 @@ interface CharacterBonus {
 }
 
 const getCharacterBonus = (name: string, sense: number): CharacterBonus => {
-  const { threshold, maxVal, growVal } = DATA.sensing.curve;
-  const raw = Math.max(0, sense - threshold) * (growVal / (maxVal - threshold));
-  const bonus = Math.floor(raw);
+  const bonus = curvePercent(weaponCurves[6], sense);
   return { key: name, name, sense, bonus, multiplier: 1 + bonus / 100 };
 };
 
@@ -51,27 +48,24 @@ const bonusColumns: TableColumnsType<CharacterBonus> = [
     render: (name: string) => <CharacterAvatar name={name} />,
   },
   {
-    title: <CharacterStatLabel stat="感应" suffix="（15 级）" />,
+    title: <CharacterStatLabel stat="感应" />,
     dataIndex: 'sense',
     key: 'sense',
-    width: 130,
     align: 'center',
   },
   {
-    title: '异常值加成',
+    title: '6 号加成',
     dataIndex: 'bonus',
     key: 'bonus',
-    width: 120,
     align: 'center',
-    render: (v: number) => `${v}%`,
+    render: (v: number) => `${v.toFixed(2)}%`,
   },
   {
     title: '倍率',
     dataIndex: 'multiplier',
     key: 'multiplier',
-    width: 100,
     align: 'center',
-    render: (v: number) => `×${v.toFixed(2)}`,
+    render: (v: number) => `×${v.toFixed(4)}`,
   },
 ];
 
@@ -92,9 +86,11 @@ const SensingBonusTable = () => {
 
   return (
     <Table
+      className={styles.bonusTable}
       columns={bonusColumns}
       dataSource={characterBonuses}
       locale={{ emptyText: '暂无角色等级数据' }}
+      scroll={{ x: 332 }}
       rowKey="key"
       size="small"
       bordered
@@ -144,14 +140,6 @@ const skillColumns: TableColumnsType<{ name: string; value: string }> = [
 
 const AilmentView: React.FC = () => {
   const [sensingOpen, setSensingOpen] = useState(false);
-  const [curveOpen, setCurveOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>(getCurrentTheme());
-  useEffect(() => {
-    const observer = new MutationObserver(() => setTheme(getCurrentTheme()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    observer.observe(document.body, { attributes: true, attributeFilter: ['tomato-theme'] });
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className={styles.wrap} id="ailment-values">
@@ -168,9 +156,7 @@ const AilmentView: React.FC = () => {
       <div className={styles.sectionHeader}>
         <h4 className={styles.heading}>{DATA.sensing.title}</h4>
         <div className={styles.sectionActions}>
-          <Button size="small" icon={<LineChartOutlined />} onClick={() => setCurveOpen(true)}>
-            补正曲线
-          </Button>
+          <ScalingCurveButton defaultGroup="status" />
           <Button size="small" icon={<TableOutlined />} onClick={() => setSensingOpen(true)}>
             感应加成对照
           </Button>
@@ -184,8 +170,10 @@ const AilmentView: React.FC = () => {
         </p>
       </div>
       <Drawer
-        title="感应加成异常值"
-        size={560}
+        title="感应加成对照（15 级）"
+        size="min(560px, 100vw)"
+        styles={{ body: { padding: 16 } }}
+        zIndex={1100}
         open={sensingOpen}
         onClose={() => setSensingOpen(false)}
         destroyOnHidden
@@ -200,14 +188,6 @@ const AilmentView: React.FC = () => {
         </p>
         <SensingBonusTable />
         <p className={styles.drawerNote}>{DATA.sensing.note}</p>
-      </Drawer>
-
-      <Drawer title="补正曲线" size={760} open={curveOpen} onClose={() => setCurveOpen(false)}>
-        <p className={styles.hint}>
-          横轴为属性值，纵轴为成长值（%）；5 号曲线用于蛇弓异常补正，6 号曲线用于感应加成异常值。
-        </p>
-        <ScalingCurveChart curves={AILMENT_CURVES} height={360} theme={theme} />
-        <p className={styles.hint}>5 号：0→99 → 0→300；6 号：0/10/99 → 0/0/160。</p>
       </Drawer>
 
       <h4 className={styles.heading}>毒 / 血 / 冰数值（以出血为例）</h4>

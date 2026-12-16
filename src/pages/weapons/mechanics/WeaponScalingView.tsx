@@ -1,16 +1,13 @@
-import { useEffect, useState } from 'react';
-import { Button, Drawer, Table, Tag } from 'antd';
+import { Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { LineChartOutlined, RightOutlined } from '@ant-design/icons';
+import { RightOutlined } from '@ant-design/icons';
+import ScalingCurveButton from '@/components/common/ScalingCurveButton';
 import scalingJson from '@/data/zh-CN/weapon-scaling.json';
 import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
-import { getCurrentTheme } from '@/utils/themeUtils';
 import type { WeaponScalingData, WeaponScalingRow } from '@/types';
-import ScalingCurveChart from './ScalingCurveChart';
 import styles from './weaponScalingView.module.css';
 
 const DATA = scalingJson as unknown as WeaponScalingData;
-const SCALING_CURVES = [DATA.curves.physical, DATA.curves.elemental];
 const NORMAL_WEAPONS = DATA.weapons.filter((weapon) => !weapon.name.startsWith('特殊：'));
 const SPECIAL_WEAPONS = DATA.weapons.filter((weapon) => weapon.name.startsWith('特殊：'));
 
@@ -118,34 +115,18 @@ const weaponColumns: TableColumnsType<WeaponScalingRow> = [
 ];
 
 export default function WeaponScalingView() {
-  const [curveOpen, setCurveOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>(getCurrentTheme());
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => setTheme(getCurrentTheme()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    observer.observe(document.body, { attributes: true, attributeFilter: ['tomato-theme'] });
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className={styles.wrap} id="weapon-scaling">
       <div className={styles.formulaCard}>
-        <Button
-          className={styles.curveButton}
-          size="small"
-          icon={<LineChartOutlined />}
-          onClick={() => setCurveOpen(true)}
-        >
-          补正曲线
-        </Button>
+        <ScalingCurveButton className={styles.curveButton} />
         <p className={styles.formulaTitle}>武器补正与成长曲线</p>
         <p className={styles.formulaText}>
           每项攻击力先按品质强化，再按该分项启用的能力补正计算加成。每项能力的加成等于强化后基值 × 补正权重 ×
           成长曲线系数。
         </p>
         <p className={styles.formulaText}>
-          物理通常使用 0 号曲线，元素通常使用 4 号曲线。质变会改变分项基值、补正和曲线，具体数值可在武器面板展开查看。
+          物理通常使用 0 号曲线，元素通常使用 4 号曲线，触媒使用 16 号曲线。部分武器的元素攻击也用 0
+          号曲线，具体分项可在武器面板查看。
         </p>
         <a href="?page=weapon-panel">打开武器面板，对比渡夜者的攻击力与战技分段</a>
       </div>
@@ -195,14 +176,6 @@ export default function WeaponScalingView() {
         pagination={false}
         scroll={{ x: 900 }}
       />
-
-      <Drawer title="补正曲线" size={760} zIndex={1100} open={curveOpen} onClose={() => setCurveOpen(false)}>
-        <p className={styles.hint}>横轴为能力点，纵轴为成长值（%）。成长曲线系数等于成长值除以 100。</p>
-        <ScalingCurveChart curves={SCALING_CURVES} height={340} theme={theme} />
-        <p className={styles.hint}>
-          0 号曲线在 0、24、49、74、99 点时分别达到 0%、96%、168%、216%、240%。4 号曲线从 0% 线性增长至 300%。
-        </p>
-      </Drawer>
 
       <div className={styles.source}>
         资料来自{DATA.meta.author}整理的《{DATA.meta.title}》。{DATA.meta.note}

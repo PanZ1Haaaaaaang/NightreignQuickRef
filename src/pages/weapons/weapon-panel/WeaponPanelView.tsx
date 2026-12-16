@@ -11,6 +11,7 @@ import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import GameIcon from '@/components/common/GameIcon';
 import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
+import ScalingCurveButton from '@/components/common/ScalingCurveButton';
 import StatusIcon from '@/components/common/StatusIcon';
 import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
 import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
@@ -112,6 +113,24 @@ const referencePart = (part: PanelPart) => part.total * WEAPON_REFERENCE_PANEL_R
 
 function panelPart(panel: PanelResult, type: WeaponScalingDamageType) {
   return panel.parts.find((part) => part.damageType === type);
+}
+
+function panelCurveUses({ parts, spellScaling, buildup }: PanelResult, arcane: number) {
+  // 固定附加攻击力和零权重的能力点不参与补正。
+  const attacks = parts.flatMap(({ damageType, curveId, scaling }) => {
+    const stats = scaling.filter(({ weight }) => weight > 0);
+    const label = DAMAGE_ROWS.find(({ key }) => key === damageType)?.label;
+    return stats.length && label ? [{ label, curveId, stats }] : [];
+  });
+  return [
+    ...attacks,
+    ...(spellScaling ? [{ label: spellScaling.label, curveId: spellScaling.curveId, stats: [spellScaling] }] : []),
+    ...buildup.map(({ status, curveId }) => ({
+      label: `${STATUS_LABELS[status]}累积量表`,
+      curveId,
+      stats: [{ stat: '感应', points: arcane }],
+    })),
+  ];
 }
 
 function availableCurses(weapon: Weapon) {
@@ -396,7 +415,17 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
               {familyOptions.length} / {data.meta.familyCount} 把武器
             </span>
           </div>
-          <AttackBonusButton />
+          <div className={styles.catalogActions}>
+            {weapon && panel && stats && (
+              <ScalingCurveButton
+                current={{
+                  title: `${weapon.name} · ${character} ${level} 级`,
+                  uses: panelCurveUses(panel, stats.感应),
+                }}
+              />
+            )}
+            <AttackBonusButton />
+          </div>
         </div>
         <div className={weapon && quality ? styles.catalogBody : undefined}>
           {weapon && quality && (
