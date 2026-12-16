@@ -6,7 +6,7 @@ import type {
   NightfarerStats,
 } from '@/types';
 
-// 保留重命名前的加载顺序，适配度与感应对照的同值排序依赖它。
+// 保留重命名前的加载顺序，武器面板与感应对照的同值排序依赖它。
 const LEVEL_FILES = {
   复仇者: () => import('@/data/character-info/revenant.json'),
   女爵: () => import('@/data/character-info/duchess.json'),

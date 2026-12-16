@@ -1,23 +1,11 @@
 import React from 'react';
 import { useVercount } from 'vercount-react';
 import { Typography, Space, Button, Tooltip, Popover } from 'antd';
-import {
-  MoonOutlined,
-  SunOutlined,
-  FireOutlined,
-  ReadOutlined,
-  ArrowRightOutlined,
-  GithubOutlined,
-  PushpinOutlined,
-  BaiduOutlined,
-  BilibiliOutlined,
-  LinkOutlined,
-} from '@ant-design/icons';
+import { MoonOutlined, SunOutlined, FireOutlined, GithubOutlined, PushpinOutlined } from '@ant-design/icons';
 import { getVersionDisplayText /*getVersionNumber*/ } from '@/config/versionConfig';
-import { DATA_SOURCE_CONFIG } from '@/config/dataSourceConfig';
-import type { DataSourceIcon } from '@/config/dataSourceConfig';
 import { SITE_CONFIG } from '@/config/siteConfig';
 import { LATEST_UPDATES, ROADMAP_TODO } from '@/config/roadmapConfig';
+import DataSourceEntry from './DataSourceEntry';
 import NewsEntry from './NewsEntry';
 
 const { Title, Text } = Typography;
@@ -35,59 +23,6 @@ const Header: React.FC<HeaderProps> = React.memo(
     // onToggleLanguage
   }) => {
     const { siteUv, pagePv } = useVercount();
-
-    // 根据图标类型获取对应的图标组件
-    const getDataSourceIcon = (iconType: DataSourceIcon): React.ReactNode => {
-      switch (iconType) {
-        case 'baidu':
-          return <BaiduOutlined style={{ marginRight: '4px' }} />;
-        case 'bilibili':
-          return <BilibiliOutlined style={{ marginRight: '4px' }} />;
-        case 'link':
-          return <LinkOutlined style={{ marginRight: '4px' }} />;
-        default:
-          return null;
-      }
-    };
-
-    // 渲染数据来源内容
-    const renderDataSourceContent = () => {
-      return (
-        <div style={{ padding: '8px', maxWidth: '250px' }}>
-          <div
-            style={{
-              fontSize: '13px',
-              marginBottom: '8px',
-              fontWeight: 'bold',
-              borderBottom: '1px solid rgba(198, 198, 198, 0.2)',
-              paddingBottom: '8px',
-            }}
-          >
-            数据来源链接 🔗
-          </div>
-          <div style={{ fontSize: '11px', lineHeight: '1.4' }}>
-            {DATA_SOURCE_CONFIG.map((group, groupIndex) => (
-              <React.Fragment key={groupIndex}>
-                {group.showDivider && groupIndex > 0 && (
-                  <div
-                    style={{ marginBottom: '0px', borderTop: '1px solid rgba(198, 198, 198, 0.2)', paddingTop: '8px' }}
-                  />
-                )}
-                {group.items.map((item, itemIndex) => (
-                  <div key={itemIndex} style={{ marginBottom: '4px' }}>
-                    {getDataSourceIcon(item.icon)}
-                    {item.title}
-                    <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      <ArrowRightOutlined />
-                    </a>
-                  </div>
-                ))}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-      );
-    };
 
     return (
       <>
@@ -171,11 +106,7 @@ const Header: React.FC<HeaderProps> = React.memo(
                   </Popover>
                 </Tooltip>
 
-                <Tooltip title="查看数据来源" placement="bottom" className="theme-toggle-btn">
-                  <Popover content={renderDataSourceContent()} placement="bottom" trigger="click">
-                    <Button type="text" icon={<ReadOutlined />} className="visits-counter-btn" />
-                  </Popover>
-                </Tooltip>
+                <DataSourceEntry />
                 <Tooltip title="查看更新记录和计划" placement="bottom" className="theme-toggle-btn">
                   <Popover
                     content={

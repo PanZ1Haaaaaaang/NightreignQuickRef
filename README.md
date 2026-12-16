@@ -37,8 +37,8 @@
 - **角色数据**：全渡夜者（含 DLC 角色学者、送葬者）各等级属性成长、能力值评级、翻滚无敌帧、属性雷达图
 - **词条详细数据**：局外词条（遗物 + 武器固有效果）、局内词条（武器随机 buff）、潜在能力、护符词条、深夜模式词条，支持搜索与筛选
 - **夜王 Boss 数据**：夜王抗性 / 血量 / 韧性（含深夜模式倍率）、野外 Boss 位置与抗性、敌人种族特攻说明、永夜山羊罪人 NPC 预设
-- **传说武器详情**：各角色攻击力、武器类型与特效
-- **武器战技与魔法祷告**：战技（战灰分类 / 动作 / 倍率 / 削韧）、魔法与祷告威力数据
+- **武器面板**：按类别与品质查找武器，查看攻击、防御及补正参数，按装备与等级对比渡夜者的参考面板
+- **武器战技与魔法祷告**：战技（分类 / 动作 / 倍率 / 削韧）、传说武器庇佑、魔法与祷告威力数据
 - **商人数据**：各商人货物清单、大空洞传说商人对应武器表
 - **掉落池**：潜在能力球 / 宝箱与拾取 / 敌人掉落 / 特殊掉落
 
@@ -98,6 +98,8 @@
 - [DSAnimStudio（TAE / 动画事件查看工具）](https://github.com/Meowmaritus/DSAnimStudio)
 - [大空洞金武商店对应武器（小黑盒）](https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=WnAl0U54uSJoMc6y&h_src=YXBwX3NoYXJl&link_id=aa6371e96491&new_post_share_style_v2=0)
 - [简单用训练场MOD选了选山羊的buff](https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=32ff72786e0c&new_post_share_style_v2=1)
+- [接肢飞龙处决模组](https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=b0e972d8c91f&new_post_share_style_v2=1)
+- [打一局掉多少暗痕](https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=4d1e72ef5edf&new_post_share_style_v2=1)
 - [ExtraPower 点位地图](https://extrapower.smillick.org/)
 
 ## 技术栈

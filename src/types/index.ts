@@ -454,6 +454,222 @@ export type WeaponScalingCurve = 'physical' | 'elemental';
 export type WeaponScalingDamageType = 'physical' | 'magic' | 'fire' | 'lightning' | 'holy';
 export type WeaponScalingStat = 'str' | 'dex' | 'int' | 'faith' | 'arc';
 
+// ===== 武器面板（Smithbox 参数索引） =====
+
+export type WeaponPanelStat = Extract<NightfarerStat, '力气' | '灵巧' | '智力' | '信仰' | '感应'>;
+
+type WeaponParamDamage = 'Physics' | 'Magic' | 'Fire' | 'Thunder' | 'Dark';
+type ReinforceParamDamage = 'physics' | 'magic' | 'fire' | 'thunder' | 'dark';
+type WeaponParamStat = 'Strength' | 'Agility' | 'Magic' | 'Faith' | 'Luck';
+type ElementCorrectStat = Exclude<WeaponParamStat, 'Agility'> | 'Dexterity';
+type WeaponPanelCurveStage = 0 | 1 | 2 | 3 | 4;
+export type WeaponCurve = Record<
+  `${'stageMaxVal' | 'stageMaxGrowVal' | 'adjPt_maxGrowVal'}${WeaponPanelCurveStage}`,
+  number
+>;
+
+type WeaponPanelWeaponParam = Record<
+  | `attackBase${WeaponParamDamage}`
+  | `correctType_${WeaponParamDamage}`
+  | `correct${WeaponParamStat}`
+  | 'staminaGuardDef',
+  number
+> & { reinforceTypeId: number; attackElementCorrectId: number; atkAttribute: number; atkAttribute2: number };
+
+type WeaponPanelReinforceParam = Record<
+  | `${ReinforceParamDamage}AtkRate`
+  | `correct${WeaponParamStat}Rate`
+  | 'maxReinforceLevel'
+  | 'baseAtkRate'
+  | 'correctSpellScalingRate'
+  | 'staminaGuardDefRate',
+  number
+>;
+
+type WeaponPanelElementCorrectParam = Record<
+  | `is${ElementCorrectStat}Correct_by${WeaponParamDamage}`
+  | `overwrite${ElementCorrectStat}CorrectRate_by${WeaponParamDamage}`
+  | `Influence${ElementCorrectStat}CorrectRate_by${WeaponParamDamage}`,
+  number
+>;
+
+interface WeaponBuildupParam {
+  status: StatusType;
+  curveId: number;
+  /** 按相对强化等级索引，已计入初始品质对应的效果偏移。 */
+  baseByLevel: readonly number[];
+}
+
+export interface WeaponPanelParameters {
+  weapons: Readonly<Record<number, WeaponPanelWeaponParam>>;
+  scalingGrades: Readonly<Record<'S' | 'A' | 'B' | 'C' | 'D' | 'E', number>>;
+  buildup: Readonly<Partial<Record<number, readonly WeaponBuildupParam[]>>>;
+  reinforcements: Readonly<Record<number, WeaponPanelReinforceParam>>;
+  attackElementCorrections: Readonly<Record<number, WeaponPanelElementCorrectParam>>;
+  /** 完整参数索引自带曲线，站内图鉴使用独立的共用曲线数据。 */
+  curves?: Readonly<Record<number, WeaponCurve>>;
+}
+
+interface WeaponPanelCatalogRow extends WeaponPanelWeaponParam {
+  familyId: number;
+  affinity:
+    | 'none'
+    | 'fire'
+    | 'lightning'
+    | 'holy'
+    | 'magic'
+    | 'cold'
+    | 'poison'
+    | 'blood'
+    | 'occult'
+    | 'rot'
+    | 'sleep'
+    | 'madness';
+  name: string;
+  wepType: number;
+  rarity: 0 | 1 | 2 | 3;
+  iconId: number;
+  enableGuard: number;
+  physGuardCutRate: number;
+  magGuardCutRate: number;
+  fireGuardCutRate: number;
+  thunGuardCutRate: number;
+  darkGuardCutRate: number;
+  levels: readonly number[];
+  cursedInstances: readonly { instanceId: number; level: number }[];
+}
+
+export interface WeaponPanelCatalog extends WeaponPanelParameters {
+  meta: { regulation: string; familyCount: number; variantCount: number; source: string };
+  families: Readonly<Record<number, readonly number[]>>;
+  weapons: Readonly<Record<number, WeaponPanelCatalogRow>>;
+}
+
+/** 同一武器家族的出击装备、灾域掉落和永夜玛利斯战专用装备。 */
+export type WeaponSource = 'initial' | 'invader' | 'omen';
+
+export interface WeaponSpellHit {
+  name: string;
+  base: Partial<Record<DamageType, number>>;
+  attackIds: readonly number[];
+}
+
+export interface WeaponSpellCatalog {
+  meta: { regulation: string };
+  weapons: Readonly<
+    Record<
+      number,
+      {
+        first: number;
+        directSecond: number | null;
+        pools: readonly { tableId: number; level: number; cursed: boolean }[];
+      }
+    >
+  >;
+  pools: Readonly<Record<number, readonly number[]>>;
+  spells: Readonly<
+    Record<
+      number,
+      {
+        name: string;
+        fp: number;
+        loopFp?: number;
+      } & (
+        | { hits: readonly WeaponSpellHit[] }
+        | { support: true }
+        | { mist: { effectId: number; hp: number; interval: number; duration: number } }
+      )
+    >
+  >;
+}
+
+export interface WeaponSkillHit {
+  name: string;
+  variant: 'projectile' | 'reference' | 'alternate' | 'sequence' | 'direct';
+  behaviorId: number;
+  attackId: number;
+  subCategories: readonly number[];
+  atkAttribute: number;
+  bulletId?: number;
+  bulletChain?: readonly number[];
+  motion: Partial<Record<WeaponScalingDamageType, number>>;
+  base: Partial<Record<WeaponScalingDamageType, number>>;
+  weaponAttackBonus?: Partial<Record<WeaponScalingDamageType, number>>;
+  correctionId: number;
+  baseOnly?: boolean;
+  weaponStatusRate?: number;
+  damageOverTime?: {
+    effectId: number;
+    changeHpRate: number;
+    changeHpPoint: number;
+    effectEndurance: number;
+    motionInterval: number;
+  };
+}
+
+interface WeaponSkillSequence {
+  label: string;
+  attackIds: readonly number[];
+}
+
+export interface WeaponSkillCatalog {
+  meta: { regulation: string };
+  weapons: Readonly<
+    Record<
+      number,
+      {
+        baseArt: number;
+        directArt: number | null;
+        previewArt?: number;
+        pools: readonly { tableId: number; level: number; cursed: boolean; instanceIds: readonly number[] }[];
+      }
+    >
+  >;
+  pools: Readonly<Record<number, readonly number[]>>;
+  skills: Readonly<
+    Record<
+      number,
+      {
+        name: string;
+        fp: number;
+        followupFp: number;
+        branchCosts?: readonly { label: string; cost: number }[];
+        noSkill?: boolean;
+        sampleFamilyId?: number;
+        shared?: boolean;
+        metrics?: Readonly<Record<string, string>>;
+        source?: string;
+        variants?: readonly {
+          families: readonly number[];
+          hits: readonly WeaponSkillHit[];
+          fullHit?: WeaponSkillSequence;
+        }[];
+        description?: string;
+        followupLabel?: string;
+        hits?: readonly WeaponSkillHit[];
+        note?: string;
+        fullHit?: WeaponSkillSequence;
+        enchantment?: {
+          damageType: WeaponScalingDamageType;
+          attack: number;
+          duration: number;
+          effectIds: readonly number[];
+        };
+        buff?: {
+          behaviorId: number;
+          bulletId: number;
+          attackId: number;
+          effectId: number;
+          duration: number;
+          attackRate: number;
+          damageTakenRate: number;
+        };
+      }
+    >
+  >;
+  attackElementCorrections: WeaponPanelParameters['attackElementCorrections'];
+}
+
 interface WeaponScalingDamageLayout {
   base: Partial<Record<WeaponScalingDamageType, number>>;
   curves?: Partial<Record<WeaponScalingDamageType, WeaponScalingCurve>>;
@@ -461,6 +677,8 @@ interface WeaponScalingDamageLayout {
 
 export interface WeaponScalingRow {
   name: string;
+  /** 特殊武器对应的图鉴家族 ID，普通武器类别没有对应的单把武器。 */
+  familyId?: number;
   poise: string;
   physical?: string;
   elemental?: string;
@@ -484,7 +702,6 @@ export interface WeaponScalingData {
     author: string;
     note: string;
   };
-  curves: Record<WeaponScalingCurve, { name: string; stages: number[]; growth: number[] }>;
   weapons: WeaponScalingRow[];
   startingWeaponNotes: string[];
   affinityNotes: string[];
@@ -504,13 +721,6 @@ export interface AilmentWeaponRow {
   tier3: string;
 }
 
-export interface AilmentCurve {
-  key: string;
-  name: string;
-  stages: number[];
-  growth: number[];
-}
-
 export interface AilmentData {
   meta: { title: string; author: string; note: string };
   effects: AilmentEffect[];
@@ -520,13 +730,11 @@ export interface AilmentData {
     serpentFormula: string;
     desc: string;
     note: string;
-    curve: { threshold: number; maxVal: number; growVal: number };
   };
   weaponRows: AilmentWeaponRow[];
   exceptions: string[];
   otherRows: { name: string; value: string }[];
   skillRows: { name: string; value: string }[];
-  curves: AilmentCurve[];
 }
 
 // ===== 即死与骤死（src/data/zh-CN/instant-death.json） =====

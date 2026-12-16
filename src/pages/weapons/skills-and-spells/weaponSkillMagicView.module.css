@@ -72,3 +72,20 @@
     min-width: 0;
   }
 }
+.blessingToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.blessingSearch {
+  flex: 1 1 172px;
+  max-width: 320px;
+}
+
+.blessingSource {
+  margin: 16px 0 0;
+  color: var(--color-text-2);
+  font-size: 0.875rem;
+}

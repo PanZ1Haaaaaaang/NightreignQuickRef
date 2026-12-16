@@ -81,6 +81,11 @@
   margin: 0;
 }
 
+.bonusTable :global(.ant-table) {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .drawerNote {
   margin: 12px 0 0;
   font-size: 12px;

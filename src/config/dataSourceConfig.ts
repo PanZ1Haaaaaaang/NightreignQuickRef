@@ -3,7 +3,7 @@
  * 集中管理数据来源链接，方便统一更新和维护
  */
 
-export type DataSourceIcon = 'baidu' | 'bilibili' | 'link';
+export type DataSourceIcon = 'baidu' | 'bilibili' | 'xiaoheihe' | 'link';
 
 export interface DataSourceItem {
   /** 链接标题 */
@@ -15,18 +15,22 @@ export interface DataSourceItem {
 }
 
 export interface DataSourceGroup {
-  /** 分组名称（可选，用于注释） */
-  name?: string;
+  /** 数据来源列表和筛选器使用的分组名称 */
+  name: string;
   /** 该分组下的链接列表 */
   items: DataSourceItem[];
-  /** 是否在该分组前添加分隔线 */
-  showDivider?: boolean;
 }
 
 export const GUARD_BOOST_REFERENCE: DataSourceItem = {
   title: '防御强度与格挡耗精的玩家实测',
   url: 'https://www.reddit.com/r/Nightreign/comments/1tjahzv/',
   icon: 'link',
+};
+
+export const WEAPON_BLESSING_REFERENCE: DataSourceItem = {
+  title: '全传说武器庇佑效果',
+  url: 'https://tieba.baidu.com/p/9889921465?pid=152403477340&cid=#152403477340',
+  icon: 'baidu',
 };
 
 export const EXTRA_POWER_MAP: DataSourceItem = {
@@ -64,7 +68,6 @@ export const CHEST_PICKUP_VIDEO_REFERENCES: (DataSourceItem & { shortTitle: stri
 
 /**
  * 数据来源链接配置
- * 按分组组织，支持自动添加分隔线
  */
 export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
   {
@@ -80,11 +83,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://tieba.baidu.com/p/9935090782?pid=152476350171&cid=#152476350171',
         icon: 'baidu',
       },
-      {
-        title: '全传说武器庇佑效果',
-        url: 'https://tieba.baidu.com/p/9889921465?pid=152403477340&cid=#152403477340',
-        icon: 'baidu',
-      },
+      WEAPON_BLESSING_REFERENCE,
       {
         title: '黑夜君临1.02.2部分详细更新内容（包含深夜模式改动）',
         url: 'https://tieba.baidu.com/p/10026641416?pid=152611338073&cid=#152611338073',
@@ -99,7 +98,6 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
   },
   {
     name: 'Bilibili',
-    showDivider: true,
     items: [
       {
         title: '【艾尔登法环：黑夜君临】全词条汇总！遗物+护符+武器固有效果+武器随机buff',
@@ -215,12 +213,35 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
   },
   {
     name: '摸金点位视频',
-    showDivider: true,
     items: CHEST_PICKUP_VIDEO_REFERENCES,
   },
   {
+    name: '小黑盒',
+    items: [
+      {
+        title: '大空洞金武商店对应武器',
+        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=WnAl0U54uSJoMc6y&h_src=YXBwX3NoYXJl&link_id=aa6371e96491&new_post_share_style_v2=0',
+        icon: 'xiaoheihe',
+      },
+      {
+        title: '简单用训练场MOD选了选山羊的buff',
+        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=32ff72786e0c&new_post_share_style_v2=1',
+        icon: 'xiaoheihe',
+      },
+      {
+        title: '接肢飞龙处决模组',
+        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=b0e972d8c91f&new_post_share_style_v2=1',
+        icon: 'xiaoheihe',
+      },
+      {
+        title: '打一局掉多少暗痕',
+        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=4d1e72ef5edf&new_post_share_style_v2=1',
+        icon: 'xiaoheihe',
+      },
+    ],
+  },
+  {
     name: '其他资源',
-    showDivider: true,
     items: [
       GUARD_BOOST_REFERENCE,
       {
@@ -269,13 +290,8 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         icon: 'link',
       },
       {
-        title: '大空洞金武商店对应武器',
-        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_session_id=WnAl0U54uSJoMc6y&h_src=YXBwX3NoYXJl&link_id=aa6371e96491&new_post_share_style_v2=0',
-        icon: 'link',
-      },
-      {
-        title: '简单用训练场MOD选了选山羊的buff',
-        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=32ff72786e0c&new_post_share_style_v2=1',
+        title: 'Eldenpedia（15 级魔法加成与祷告加成对照）',
+        url: 'https://eldenring.wiki.gg/wiki/Nightreign:Armament_Attack_Power_based_on_Character',
         icon: 'link',
       },
       EXTRA_POWER_MAP,

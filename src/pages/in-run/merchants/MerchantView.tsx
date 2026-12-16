@@ -317,7 +317,7 @@ const WeaponSection: React.FC<{
       },
     },
     {
-      title: '战技 / 战灰 / 法术',
+      title: '战技 / 法术',
       dataIndex: 'skill',
       key: 'skill',
       width: 170,

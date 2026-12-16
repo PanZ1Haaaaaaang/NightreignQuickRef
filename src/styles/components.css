@@ -825,20 +825,6 @@ body[tomato-theme='dark'] [data-badge='工具'] {
   color: var(--color-text-2);
 }
 
-/* ===== 页内分段（局外/局内 · 夜王/地图） ===== */
-.page-scope-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  flex-wrap: wrap;
-  margin: 12px 0 4px;
-}
-
-.page-scope-note {
-  font-size: calc(var(--font-size-sm) - 1px);
-  color: var(--color-text-2);
-}
-
 /* ===== 更新面板里的 TODO 分组 ===== */
 .todo-group {
   margin: 0 0 6px 2px;
@@ -1081,22 +1067,6 @@ body[tomato-theme='dark'] .todo-page-tag {
 .page-size-select {
   width: 100px;
   flex-shrink: 0;
-}
-
-.heatmap-cell {
-  transition: all 0.2s ease;
-  position: relative;
-}
-
-.heatmap-cell:hover {
-  transform: scale(1.1);
-  z-index: 2;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-[data-theme='dark'] .heatmap-cell,
-[tomato-theme='dark'] .heatmap-cell {
-  color: var(--ant-color-text) !important;
 }
 
 /* 隔行变色样式 */

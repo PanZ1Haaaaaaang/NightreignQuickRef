@@ -17,7 +17,6 @@ export interface NavSection {
   label: string;
   anchorId: string;
   tabKey?: string;
-  stepIndex?: number;
 }
 
 export interface NavPage {
@@ -58,7 +57,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { key: '局外构筑', label: '局外构筑', note: '角色 · 遗物词条' },
   { key: '对局内容', label: '对局内容', note: '夜王固定 · 地图随种子' },
   { key: '局内实战', label: '局内实战', note: '词条 · 掉落 · 商人' },
-  { key: '武器', label: '武器', note: '传说武器 · 战技 · 魔法祷告' },
+  { key: '武器', label: '武器', note: '武器面板 · 战技 · 魔法祷告' },
 ];
 
 export const NAV_PAGES: NavPage[] = [
@@ -161,13 +160,13 @@ export const NAV_PAGES: NavPage[] = [
     slug: 'weapon-mechanics',
     label: '机制',
     icon: '🛠️',
-    desc: '武器补正适配度、异常值、大盾数值与防御强度、黑焰烧血、即死与骤死',
+    desc: '武器质变、异常值、大盾数值与防御强度、黑焰烧血、即死与骤死',
     badges: ['局内'],
     group: '武器',
     sections: [
       {
         key: '武器补正适配度',
-        label: '⚖️ 武器补正适配度',
+        label: '⚖️ 武器质变',
         anchorId: 'weapon-scaling',
         tabKey: 'mechanics-weapon-scaling',
       },
@@ -204,21 +203,20 @@ export const NAV_PAGES: NavPage[] = [
     ],
   },
   {
-    key: '传说武器详情',
-    slug: 'legendary-weapons',
-    label: '传说武器',
+    key: '武器面板',
+    slug: 'weapon-panel',
+    label: '武器面板',
     icon: '⚔️',
-    desc: '26 把传说武器的十角色面板与庇佑效果',
+    desc: '武器基础数值、品质与质变试算、渡夜者面板对比',
     badges: ['局内'],
     group: '武器',
     sections: [
+      { key: '武器图鉴', label: '⚔️ 武器图鉴', anchorId: 'weapon-catalog' },
       {
         key: '传说武器强度面板',
-        label: '🛡️ 不同角色使用传说武器的强度面板',
+        label: '🛡️ 传说武器面板对比',
         anchorId: 'weapon-strength-panel',
-        stepIndex: 0,
       },
-      { key: '武器庇佑效果', label: '🗡️ 传说武器的庇佑效果', anchorId: 'weapon-blessing-effects', stepIndex: 1 },
     ],
   },
   {
@@ -226,12 +224,13 @@ export const NAV_PAGES: NavPage[] = [
     slug: 'skills-and-spells',
     label: '战技与魔法祷告',
     icon: '✨',
-    desc: '战技、专用战技、魔法、祷告与辅助类词条',
+    desc: '战技、专用战技、庇佑效果、魔法、祷告与辅助类词条',
     badges: ['局内'],
     group: '武器',
     sections: [
       { key: '武器战技', label: '⚔️ 战技', anchorId: 'weapon-skills', tabKey: '战技' },
       { key: '专用战技', label: '🗡️ 专用战技', anchorId: 'unique-weapon-skills', tabKey: '专用战技' },
+      { key: '武器庇佑效果', label: '🌟 庇佑效果', anchorId: 'weapon-blessing-effects', tabKey: '庇佑效果' },
       { key: '魔法', label: '🔮 魔法', anchorId: 'sorceries', tabKey: '魔法' },
       { key: '祷告', label: '🙏 祷告', anchorId: 'incantations', tabKey: '祷告' },
       { key: '辅助类', label: '✨ 辅助类', anchorId: 'support-skills', tabKey: '辅助类' },

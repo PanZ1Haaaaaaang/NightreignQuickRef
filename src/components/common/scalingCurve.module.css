@@ -1,0 +1,61 @@
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: 280px;
+}
+
+.controls,
+.heading {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.curve {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--theme-border);
+}
+
+.swatch {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.stage {
+  display: inline-block;
+  white-space: pre;
+}
+
+.readout {
+  color: var(--theme-text-secondary);
+}
+
+.readout strong {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-1);
+}
+
+.usage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.note {
+  color: var(--theme-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
