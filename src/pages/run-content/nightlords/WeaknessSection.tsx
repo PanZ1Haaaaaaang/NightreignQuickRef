@@ -1,39 +1,25 @@
 import React, { useMemo, useState } from 'react';
-import { Collapse, Image, Input, Segmented, Select, Table, Tag } from 'antd';
+import { Collapse, Input, Segmented, Select, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import weaknessJson from '@/data/zh-CN/boss-weaknesses.json';
+import nightlords from '@/data/zh-CN/nightlords.json';
 import { DAMAGE_LABELS, damageTypeOf } from '@/assets/icons/damage';
+import { nightlordImageOf } from '@/assets/icons/nightlords';
 import { STATUS_LABELS, statusTypeOf } from '@/assets/icons/status';
 import PagedTable from '@/components/common/PagedTable';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import GameIcon from '@/components/common/GameIcon';
 import StatusIcon from '@/components/common/StatusIcon';
-import beastImg from '@/assets/BossRelics/night-of-the-beast.avif';
-import championImg from '@/assets/BossRelics/night-of-the-champion.avif';
-import fathomImg from '@/assets/BossRelics/night-of-the-fathom.avif';
-import miasmaImg from '@/assets/BossRelics/night-of-the-miasma.avif';
-import demonImg from '@/assets/BossRelics/night-of-the-demon.avif';
-import lordImg from '@/assets/BossRelics/night-of-the-lord.avif';
-import dregsImg from '@/assets/BossRelics/the-night-of-dregs.avif';
-import balancersImg from '@/assets/BossRelics/the-will-of-the-balancers.avif';
+import { mergeAdjacentCells, renderNightlordName } from './nightlordTableColumns';
 import styles from './weaknessSection.module.css';
 
-const BOSS_IMAGES = {
-  beast: beastImg,
-  champion: championImg,
-  fathom: fathomImg,
-  miasma: miasmaImg,
-  demon: demonImg,
-  lord: lordImg,
-  dregs: dregsImg,
-  balancers: balancersImg,
-};
 type PlayerCount = '1' | '2' | '3';
 type BuildupTab = 'actions' | 'arts' | 'spells' | 'items';
 
 interface BossWeaknessRow {
   boss: string;
-  image: keyof typeof BOSS_IMAGES;
+  bossId: number;
   stage: string;
   attribute: string;
   single: string;
@@ -63,7 +49,17 @@ interface WeaknessData {
   items: BuildupRow[];
 }
 
-const DATA = weaknessJson as unknown as WeaknessData;
+const DATA: WeaknessData = weaknessJson;
+const normalPortraits = new Map(
+  nightlords.map(({ id, icons }) => [id, icons.normal ? nightlordImageOf(icons.normal) : undefined]),
+);
+
+const renderBoss = (name: string, { bossId }: Pick<BossWeaknessRow, 'bossId'>) => (
+  <span className={styles.bossCell}>
+    <GameIcon src={normalPortraits.get(bossId)} size={40} loading="lazy" />
+    {renderNightlordName(name)}
+  </span>
+);
 
 const videoUrl = (part: number, time?: number) => {
   const url = new URL(DATA.meta.videoUrl);
@@ -138,22 +134,12 @@ const DAMAGE_FILTER_OPTIONS = [
 const numStyle: React.CSSProperties = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' };
 
 /** 同一夜王的连续行合并（触发效果同样按夜王合并） */
-const groupSpans = (rows: BossWeaknessRow[]) => {
-  const spans: Record<number, number> = {};
-  let i = 0;
-  while (i < rows.length) {
-    let j = i;
-    while (j + 1 < rows.length && rows[j + 1].boss === rows[i].boss) j += 1;
-    spans[i] = j - i + 1;
-    i = j + 1;
-  }
-  return spans;
-};
+const mergeBossRows = mergeAdjacentCells(DATA.bosses.map(({ bossId }) => bossId));
 
 const PLAYER_LABEL: Record<PlayerCount, string> = { '1': '单人', '2': '双人', '3': '三人' };
 
 const INTERRUPT_COLUMNS: TableColumnsType<InterruptRow> = [
-  { title: '夜王', dataIndex: 'boss', width: 120 },
+  { title: '夜王', dataIndex: 'boss', width: 150, render: renderBoss },
   { title: '动作窗口', dataIndex: 'window', width: 230 },
   { title: '单人基础值', dataIndex: 'poise', width: 100, align: 'center' },
   { title: '属性加成与示例', dataIndex: 'bonus' },
@@ -210,7 +196,6 @@ const WeaknessSection: React.FC = () => {
   const [keyword, setKeyword] = useState('');
   const [damageTypes, setDamageTypes] = useState<string[]>([]);
 
-  const spans = useMemo(() => groupSpans(DATA.bosses), []);
   const thresholdKey = playerCount === '1' ? 'single' : playerCount === '2' ? 'duo' : 'trio';
 
   const bossColumns: TableColumnsType<BossWeaknessRow> = [
@@ -219,20 +204,8 @@ const WeaknessSection: React.FC = () => {
       dataIndex: 'boss',
       key: 'boss',
       width: 240,
-      onCell: (_, index) => ({ rowSpan: spans[index ?? 0] ?? 0 }),
-      render: (boss: string, record) => (
-        <span className={styles.bossCell}>
-          <Image
-            src={BOSS_IMAGES[record.image]}
-            alt={boss}
-            width={40}
-            height={40}
-            preview={false}
-            className={styles.bossImage}
-          />
-          <strong>{boss}</strong>
-        </span>
-      ),
+      onCell: mergeBossRows,
+      render: renderBoss,
     },
     { title: '阶段', dataIndex: 'stage', key: 'stage', width: 220 },
     {
@@ -240,7 +213,7 @@ const WeaknessSection: React.FC = () => {
       dataIndex: 'attribute',
       key: 'attribute',
       width: 105,
-      onCell: (_, index) => ({ rowSpan: spans[index ?? 0] ?? 0 }),
+      onCell: mergeBossRows,
       render: attrTag,
     },
     {
@@ -254,7 +227,7 @@ const WeaknessSection: React.FC = () => {
       title: '触发效果',
       dataIndex: 'effect',
       key: 'effect',
-      onCell: (_, index) => ({ rowSpan: spans[index ?? 0] ?? 0 }),
+      onCell: mergeBossRows,
     },
   ];
 

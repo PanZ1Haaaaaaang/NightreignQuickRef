@@ -7,7 +7,8 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
-  '异常值说明',
+  '夜王头像焕新',
+  '补正曲线',
   '武器补正适配度',
   '全武器数值面板',
   '战技与传说武器庇佑的词条归属',

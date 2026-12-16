@@ -44,44 +44,6 @@
   margin-bottom: 10px;
 }
 
-.bossName {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.groupDot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #bfbfbf;
-}
-
-.groupDot[data-group='三狼'] {
-  background: #fa8c16;
-}
-
-.groupDot[data-group='皮蛋'] {
-  background: #69b1ff;
-}
-
-.groupDot[data-group='冰龙'] {
-  background: #13c2c2;
-}
-
-.groupDot[data-group='山羊'] {
-  background: #d4b106;
-}
-
-.groupDot[data-group='黑夜王'] {
-  background: #9254de;
-}
-
-.groupDot[data-group='废弃物之王'] {
-  background: #ff4d4f;
-}
-
 .source {
   margin-top: 12px;
   font-size: 12px;
@@ -93,12 +55,6 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-
-.bossImage {
-  flex: none;
-  border-radius: 50%;
-  object-fit: cover;
 }
 
 .toolbarRight {
