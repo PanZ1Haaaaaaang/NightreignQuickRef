@@ -48,6 +48,15 @@
   font-size: 12px;
 }
 
+.weaponImage {
+  display: block;
+  margin-inline: auto;
+}
+
+.weaponLines {
+  line-height: 40px;
+}
+
 /* 战技/专用战技分类标签缩小 */
 .categoryTags :global(.ant-tag) {
   margin-inline-end: 0;

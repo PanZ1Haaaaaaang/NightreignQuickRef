@@ -8,6 +8,7 @@ import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { WEAPON_BLESSING_REFERENCE } from '@/config/dataSourceConfig';
 import { attackBonuses, attackBonusHint, matchAttackBonuses } from '@/features/weapons/attackBonuses';
 import { weaponBlessings as rows } from '@/features/weapons/weaponBlessings';
+import { weaponImageColumn } from './weaponImageColumn';
 import styles from './weaponSkillMagicView.module.css';
 
 type Blessing = (typeof rows)[number];
@@ -18,6 +19,7 @@ const matchesBonus = (row: Blessing, name: string) =>
   );
 
 const columns: TableColumnsType<Blessing> = [
+  { ...weaponImageColumn, dataIndex: 'name' },
   { title: '武器名称', dataIndex: 'name', width: 122 },
   {
     title: '类型',
@@ -77,7 +79,7 @@ export default function WeaponBlessingView({ initialKeyword }: { initialKeyword:
         pagination={false}
         size="small"
         bordered
-        scroll={{ x: 1210 }}
+        scroll={{ x: 1210 + weaponImageColumn.width }}
         locale={{ emptyText: '没有匹配的武器或庇佑' }}
       />
       <p className={styles.blessingSource}>

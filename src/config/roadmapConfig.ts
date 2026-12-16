@@ -7,6 +7,7 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
+  '武器图鉴补齐全部武器图片',
   '夜王头像焕新',
   '补正曲线',
   '武器补正适配度',
@@ -37,7 +38,7 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
   },
   {
     page: '武器',
-    items: ['全武器图片', '全武器实测核验'],
+    items: ['全武器实测核验'],
   },
   {
     page: '掉落池',

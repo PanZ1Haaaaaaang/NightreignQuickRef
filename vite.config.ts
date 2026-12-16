@@ -1,8 +1,16 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import weaponPanel from './src/data/zh-CN/weapon-panel.json' with { type: 'json' };
 
 // GitHub Pages 部署在子路径，Vercel 部署在根路径
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
+
+// 战技资料表只需要基础武器的图标编号，避免在浏览器里加载整份面板参数。
+const weaponIconIds = Object.fromEntries(
+  Object.entries(weaponPanel.weapons)
+    .filter(([id, weapon]) => Number(id) === weapon.familyId)
+    .map(([, weapon]) => [weapon.name, weapon.iconId]),
+);
 
 // 第三方依赖分包规则（Vite 8 基于 Rolldown，manualChunks 只接受函数形式）
 const vendorGroups: Array<{ name: string; test: RegExp }> = [
@@ -20,9 +28,9 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
-  // 构建时注入部署时间
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    __WEAPON_ICON_IDS__: JSON.stringify(weaponIconIds),
   },
   build: {
     rolldownOptions: {

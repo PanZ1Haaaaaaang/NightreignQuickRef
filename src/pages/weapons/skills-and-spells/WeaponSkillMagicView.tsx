@@ -17,6 +17,7 @@ import { DAMAGE_LABELS, damageTypeOf } from '@/assets/icons/damage';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import type { DamageType } from '@/types';
+import { weaponImageColumn } from './weaponImageColumn';
 import styles from './weaponSkillMagicView.module.css';
 
 const WeaponBlessingView = lazy(() => import('./WeaponBlessingView'));
@@ -472,7 +473,7 @@ const textColumn = (
   title: string,
   key: string,
   width: number,
-  render?: (value: string) => React.ReactNode,
+  render?: (value: string, row: Row) => React.ReactNode,
 ): PageLocalColumns<Row>[number] => ({
   title,
   dataIndex: key,
@@ -625,6 +626,10 @@ const weaponArtColumns: PageLocalColumns<Row> = [
   textColumn('备注', '备注', 320, renderImpulseText),
 ];
 
+// 同一行列出多把武器时，让名称和补正逐行对齐各自的图片。
+const renderWeaponLines = (value: string, row: Row) =>
+  row['武器'].includes('\n') ? <div className={styles.weaponLines}>{value}</div> : value;
+
 const uniqueWeaponArtColumns: PageLocalColumns<Row> = [
   {
     title: '分类',
@@ -633,9 +638,10 @@ const uniqueWeaponArtColumns: PageLocalColumns<Row> = [
     width: 70,
     render: renderUniqueCategory,
   },
-  textColumn('武器', '武器', 130),
+  { ...weaponImageColumn, dataIndex: '武器' },
+  textColumn('武器', '武器', 130, renderWeaponLines),
   textColumn('战技', '战技', 130),
-  textColumn('补正', '补正', 140),
+  textColumn('补正', '补正', 140, renderWeaponLines),
   textColumn('动作', '动作', 120),
   textColumn('耗蓝', '耗蓝', 70),
   textColumn('霸体', '霸体', 70),
@@ -661,23 +667,13 @@ const weaponArtMergeRules: MergeRule[] = [
   },
 ];
 
-// 专用战技：同一个武器/战技组，合并“分类 / 武器 / 补正 / 战技”
+const uniqueWeaponKey = (row: Row) => mergeKey(row['版本'] || '', row['分类'] || '', row['武器'] || '');
+
 const uniqueWeaponArtMergeRules: MergeRule[] = [
-  {
-    columnKey: '分类',
-    groupKey: (row) => mergeKey(row['版本'] || '', row['分类'] || '', row['武器'] || ''),
-  },
-  {
-    columnKey: '武器',
-    groupKey: (row) => mergeKey(row['版本'] || '', row['分类'] || '', row['武器'] || ''),
-  },
-  {
-    columnKey: '补正',
-    groupKey: (row) => mergeKey(row['版本'] || '', row['分类'] || '', row['武器'] || ''),
-  },
+  ...['分类', weaponImageColumn.key, '武器', '补正'].map((columnKey) => ({ columnKey, groupKey: uniqueWeaponKey })),
   {
     columnKey: '战技',
-    groupKey: (row) => mergeKey(row['版本'] || '', row['分类'] || '', row['武器'] || '', row['战技'] || ''),
+    groupKey: (row) => mergeKey(uniqueWeaponKey(row), row['战技'] || ''),
   },
 ];
 
