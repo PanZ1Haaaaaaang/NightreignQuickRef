@@ -47,6 +47,7 @@
     },
     {
       "name": "特殊：黄铜短刀",
+      "familyId": 1150000,
       "poise": "3",
       "elemental": "力敏信 12/63/26",
       "note": "物理吃力敏信，火焰和神圣吃信仰，雷电吃灵巧，魔力吃智力。血、毒质变的物理分项也只启用力敏信。",
@@ -153,6 +154,7 @@
     },
     {
       "name": "特殊：蚁刺细剑",
+      "familyId": 5040000,
       "category": "刺剑",
       "poise": "4",
       "note": "原生猩红腐败。寒冷、血、毒质变的基础攻击力均从 88 降至 80，折减约 9.1%。",
@@ -179,6 +181,7 @@
     },
     {
       "name": "特殊：结冰针",
+      "familyId": 5050000,
       "category": "刺剑",
       "poise": "4",
       "note": "原生冻伤。寒冷质变为 57 物理＋19 魔力，基础攻击力折减约 9.5%，两个分项均走 0 号曲线。",
@@ -221,6 +224,7 @@
     },
     {
       "name": "特殊：铁陨石刀",
+      "familyId": 9030000,
       "category": "刀",
       "poise": "5",
       "note": "原生魔力与出血。血质变仍有物理和魔力两项，基础攻击力由 52＋33 降至 33＋21，折减约 36.5%。",
@@ -237,6 +241,7 @@
     },
     {
       "name": "特殊：蛇骨刀",
+      "familyId": 9080000,
       "category": "刀",
       "poise": "5",
       "note": "原生中毒。寒冷质变的基础攻击力折减约 8.3%，物理和魔力均走 0 号曲线。血、毒质变折减约 9.7%。",
@@ -277,6 +282,7 @@
     },
     {
       "name": "特殊：棍棒",
+      "familyId": 11010000,
       "damageLayouts": {
         "none": { "base": { "physical": 72 } },
         "cold": { "base": { "physical": 29, "magic": 29 } },
@@ -356,6 +362,7 @@
     },
     {
       "name": "特殊：大棍棒",
+      "familyId": 12000000,
       "damageLayouts": {
         "none": { "base": { "physical": 88 } },
         "cold": { "base": { "physical": 36, "magic": 36 } },
@@ -435,6 +442,7 @@
     },
     {
       "name": "特殊：铁块连枷",
+      "familyId": 13040000,
       "damageLayouts": {
         "none": { "base": { "physical": 86 } },
         "cold": { "base": { "physical": 35, "magic": 35 } },
@@ -514,6 +522,7 @@
     },
     {
       "name": "特殊：冻壳斧",
+      "familyId": 14080000,
       "category": "斧",
       "poise": "5",
       "note": "原生冻伤。寒冷质变为 43 物理＋43 魔力，基础攻击力折减约 9.5%，两个分项均走 0 号曲线。",
@@ -528,6 +537,7 @@
     },
     {
       "name": "特殊：波纹剑",
+      "familyId": 14050000,
       "poise": "5",
       "note": "感 80",
       "specialAffinities": {
@@ -557,6 +567,7 @@
     },
     {
       "name": "特殊：泥人鱼叉",
+      "familyId": 16030000,
       "poise": "5",
       "elemental": "力敏智 38/46/30",
       "damageLayouts": {
@@ -639,6 +650,7 @@
     },
     {
       "name": "特殊：大树矛",
+      "familyId": 17070000,
       "poise": "5.5",
       "elemental": "力敏信 33/50/29",
       "damageLayouts": {
@@ -721,6 +733,7 @@
     },
     {
       "name": "特殊：残缺波纹戟",
+      "familyId": 18060000,
       "poise": "5",
       "note": "感 80",
       "specialAffinities": {
@@ -736,6 +749,7 @@
     },
     {
       "name": "特殊：守卫剑枪",
+      "familyId": 18110000,
       "damageLayouts": {
         "none": { "base": { "physical": 103 } },
         "cold": { "base": { "physical": 42, "magic": 42 } },
@@ -829,6 +843,7 @@
     },
     {
       "name": "特殊：复仇者的咒爪",
+      "familyId": 21750000,
       "poise": "5",
       "elemental": "力敏信 13/0/73",
       "damageLayouts": {
@@ -855,6 +870,7 @@
     },
     {
       "name": "特殊：毒蛇牙",
+      "familyId": 22010000,
       "category": "钩爪",
       "poise": "4",
       "note": "原生中毒。寒冷质变的基础攻击力由 63 降至 58，折减约 7.9%。血、毒质变降至 57，折减约 9.5%。",
@@ -894,6 +910,7 @@
     },
     {
       "name": "特殊：蛇弓",
+      "familyId": 41040000,
       "damageLayouts": {
         "none": { "base": { "physical": 59 } },
         "poison": { "base": { "physical": 59 } }

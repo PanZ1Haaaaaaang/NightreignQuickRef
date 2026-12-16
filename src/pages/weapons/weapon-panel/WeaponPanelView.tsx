@@ -277,11 +277,16 @@ function comparisonColumns(panel?: PanelResult): TableColumnsType<ComparisonRow>
   return columns;
 }
 
-function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; compareLegendary: boolean }) {
+interface WeaponPanelProps {
+  compareLegendary: boolean;
+  initialFamilyId?: number;
+}
+
+function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelProps & { data: WeaponPanelCatalog }) {
   const nightfarers = useNightfarerLevels();
   const [category, setCategory] = useState<number>();
   const [rarity, setRarity] = useState<number | undefined>(compareLegendary ? 3 : undefined);
-  const [selectedFamily, setSelectedFamily] = useState<number>();
+  const [selectedFamily, setSelectedFamily] = useState(initialFamilyId);
   const [selection, setSelection] = useState<{
     family: number;
     variant: number;
@@ -844,7 +849,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
   );
 }
 
-export default function WeaponPanelView({ compareLegendary }: { compareLegendary: boolean }) {
+export default function WeaponPanelView(props: WeaponPanelProps) {
   const data = DataManager.getInstance().getWeaponPanel();
   if (!data)
     return (
@@ -852,5 +857,5 @@ export default function WeaponPanelView({ compareLegendary }: { compareLegendary
         <Empty description="武器参数加载失败，请刷新页面重试" />
       </PageShell>
     );
-  return <WeaponCatalog data={data} compareLegendary={compareLegendary} />;
+  return <WeaponCatalog data={data} {...props} />;
 }

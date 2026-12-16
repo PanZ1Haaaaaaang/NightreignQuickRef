@@ -3,6 +3,7 @@ import { getDefaultPage, getPageByKey, NAV_PAGES, type NavPage, type NavSection 
 export interface NavigationTarget {
   page: NavPage;
   section?: NavSection;
+  weaponFamilyId?: number;
 }
 
 export function readNavigationTarget(search: string): NavigationTarget {
@@ -20,12 +21,22 @@ export function readNavigationTarget(search: string): NavigationTarget {
     return { page: getPageByKey(getDefaultPage()) ?? NAV_PAGES[0] };
   }
 
-  return { page, section: page.sections.find(({ anchorId }) => anchorId === anchor) };
+  const section = page.sections.find(({ anchorId }) => anchorId === anchor);
+  const weapon = params.get('weapon');
+  if (section?.anchorId === 'weapon-catalog' && weapon && /^\d+$/.test(weapon)) {
+    return { page, section, weaponFamilyId: Number(weapon) };
+  }
+  return { page, section };
 }
 
-export function navigationUrl(href: string, { page, section }: NavigationTarget): URL {
+export function navigationUrl(href: string, { page, section, weaponFamilyId }: NavigationTarget): URL {
   const url = new URL(href);
   if (section?.anchorId !== 'weapon-blessing-effects') url.searchParams.delete('blessing');
+  if (section?.anchorId === 'weapon-catalog' && weaponFamilyId !== undefined) {
+    url.searchParams.set('weapon', String(weaponFamilyId));
+  } else {
+    url.searchParams.delete('weapon');
+  }
   url.searchParams.set('page', page.slug);
   if (section) {
     url.searchParams.set('section', section.anchorId);

@@ -55,6 +55,22 @@
   gap: 8px;
 }
 
+.nameCell a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--theme-primary);
+}
+
+.nameCell a:hover,
+.nameCell a:focus-visible {
+  text-decoration: underline;
+}
+
+.nameCell a > span {
+  font-size: 0.75em;
+}
+
 .source {
   margin-top: 16px;
   font-size: 12px;

@@ -97,7 +97,7 @@ function App() {
   const pageContent = useRef<HTMLDivElement>(null);
   // const [isEnglish, setIsEnglish] = useState(false);
 
-  const { page, section } = navigation.target;
+  const { page, section, weaponFamilyId } = navigation.target;
   const activeTab = page.key;
 
   const navigate = (target: NavigationTarget, scrollToSection = false) => {
@@ -193,7 +193,11 @@ function App() {
         return <WeaponMechanicsView {...pageTabs} />;
       case '武器面板':
         return (
-          <WeaponPanelView key={section?.anchorId} compareLegendary={section?.anchorId === 'weapon-strength-panel'} />
+          <WeaponPanelView
+            key={weaponFamilyId ?? section?.anchorId}
+            initialFamilyId={weaponFamilyId}
+            compareLegendary={section?.anchorId === 'weapon-strength-panel'}
+          />
         );
       case '角色数据':
         return <CharacterDataView {...pageTabs} />;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button, Drawer, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { LineChartOutlined } from '@ant-design/icons';
+import { LineChartOutlined, RightOutlined } from '@ant-design/icons';
 import scalingJson from '@/data/zh-CN/weapon-scaling.json';
 import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
 import { getCurrentTheme } from '@/utils/themeUtils';
@@ -30,12 +30,22 @@ const specialColumns: TableColumnsType<WeaponScalingRow> = [
     dataIndex: 'name',
     key: 'name',
     width: '16%',
-    render: (name: string, record) => (
-      <span className={styles.nameCell}>
-        <span>{name.replace(/^特殊：/, '')}</span>
-        {record.pending ? <Tag color="warning">待确认</Tag> : null}
-      </span>
-    ),
+    render: (name: string, record) => {
+      const label = name.replace(/^特殊：/, '');
+      return (
+        <span className={styles.nameCell}>
+          {record.familyId ? (
+            <a href={`?page=weapon-panel&section=weapon-catalog&weapon=${record.familyId}`}>
+              {label}
+              <RightOutlined aria-hidden />
+            </a>
+          ) : (
+            label
+          )}
+          {record.pending && <Tag color="warning">待确认</Tag>}
+        </span>
+      );
+    },
   },
   { title: '类别', dataIndex: 'category', key: 'category', width: 80, align: 'center' },
   { title: '基础削韧', dataIndex: 'poise', key: 'poise', width: 90, align: 'center' },
@@ -173,7 +183,9 @@ export default function WeaponScalingView() {
       />
 
       <h4 className={styles.heading}>特殊武器（{SPECIAL_WEAPONS.length}）</h4>
-      <p className={styles.hint}>此表列出 Smithbox 中的补正参数。部分质变缺少获取记录，武器面板仅开放有来源的配置。</p>
+      <p className={styles.hint}>
+        点击武器名称，可在图鉴中切换质变并查看面板。表中补正参数来自 Smithbox，图鉴仅开放有获取记录的质变。
+      </p>
       <Table
         columns={specialColumns}
         dataSource={SPECIAL_WEAPONS.map((row) => ({ ...row, key: row.name }))}

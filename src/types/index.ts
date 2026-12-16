@@ -674,6 +674,8 @@ interface WeaponScalingDamageLayout {
 
 export interface WeaponScalingRow {
   name: string;
+  /** 特殊武器对应的图鉴家族 ID，普通武器类别没有对应的单把武器。 */
+  familyId?: number;
   poise: string;
   physical?: string;
   elemental?: string;
