@@ -7,7 +7,6 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
-  '防御强度机制与格挡耗精说明',
   '异常值说明',
   '武器补正适配度',
   '全武器数值面板',
