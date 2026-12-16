@@ -46,6 +46,8 @@ export interface EntryData {
 export interface BossData {
   id: number;
   name: string;
+  /** NightBossMenuParam.bossIconId，同一场战斗的不同阶段共用头像。 */
+  icons: { normal?: number; everdark?: number };
   baseHealth: number | string;
   /** 普通形态的额外缩放（会显示在括号里，如头领的 ×3.75）；缺省视为 1 */
   baseHealthMultiplier?: number | number[];

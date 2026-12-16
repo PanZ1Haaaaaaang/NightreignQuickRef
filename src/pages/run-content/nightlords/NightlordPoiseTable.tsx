@@ -9,20 +9,27 @@ import StatusIcon from '@/components/common/StatusIcon';
 import poiseData from '@/data/zh-CN/nightlord-poise.json';
 import type { BossData } from '@/types';
 import styles from './nightlordStats.module.css';
-import { createNightlordImageColumn, mergeAdjacentCells } from './nightlordTableColumns';
+import {
+  createNightlordImageColumn,
+  mergeAdjacentCells,
+  renderNightlordName,
+  type NightlordMode,
+} from './nightlordTableColumns';
 
 type PoiseForm = (typeof poiseData.forms)[number];
 
-type PoiseTableRow = PoiseForm & {
-  name: string;
-  effectivePoise: number;
-  recoveryDelay: number | null;
-  pointsPerSecond: number;
-  poiseBonuses: Record<string, number>;
-};
+type PoiseTableRow = Pick<BossData, 'name' | 'icons'> &
+  Pick<PoiseForm, 'bossId' | 'basePoise' | 'notes'> & {
+    form: string;
+    effectivePoise: number;
+    recoveryDelay: number | null;
+    pointsPerSecond: number;
+    poiseBonuses: Record<string, number>;
+  };
 
 interface NightlordPoiseTableProps {
   bosses: readonly BossData[];
+  mode: NightlordMode;
   playerCount: number;
   deepNightDepth: number;
 }
@@ -86,20 +93,27 @@ const columns: ColumnsType<PoiseTableRow> = [
   },
 ];
 
-const NightlordPoiseTable = ({ bosses, playerCount, deepNightDepth }: NightlordPoiseTableProps) => {
+const NightlordPoiseTable = ({ bosses, mode, playerCount, deepNightDepth }: NightlordPoiseTableProps) => {
   const isDeepNight = deepNightDepth > 0;
   const depthRate = poiseData.depthDamageRates[deepNightDepth];
-  const rows: PoiseTableRow[] = poiseData.forms.map((form) => {
+  const rows = poiseData.forms.flatMap<PoiseTableRow>((form) => {
+    const label = form.form[mode];
+    if (!label) return [];
     const nameId = bossNameIds[form.bossId] ?? form.bossId;
-    const name = bosses.find(({ id }) => id === nameId)?.name ?? '';
+    const boss = bosses.find(({ id }) => id === nameId);
+    if (!boss) return [];
     const multiplayerRate = multiplayerRates[form.multiplayerCorrectionId][playerCount - 1];
     const dlcRate = form.dlcCorrection ? poiseData.dlcDamageRates[isDeepNight ? 'deepNight' : 'standard'] : 1;
     const phaseRate =
       (isDeepNight ? (form.deepNightPhaseDamageRate ?? form.phaseDamageRate) : form.phaseDamageRate) ?? 1;
 
     return {
-      ...form,
-      name,
+      bossId: form.bossId,
+      form: label,
+      basePoise: form.basePoise,
+      notes: form.notes,
+      name: boss.name,
+      icons: boss.icons,
       effectivePoise: form.basePoise / (multiplayerRate * depthRate * dlcRate * phaseRate),
       recoveryDelay: form.recoveryRate === 0 ? null : 5 * (1 + form.recoveryTimeCorrection),
       pointsPerSecond: 45 * form.recoveryRate * (form.recoveryEffectRate ?? 0.2) * multiplayerRate,
@@ -108,14 +122,14 @@ const NightlordPoiseTable = ({ bosses, playerCount, deepNightDepth }: NightlordP
   });
 
   const tableColumns: ColumnsType<PoiseTableRow> = [
-    createNightlordImageColumn(rows),
+    createNightlordImageColumn(rows, mode),
     {
       title: 'Boss名称',
       dataIndex: 'name',
       width: 150,
       align: 'center',
       fixed: 'left',
-      render: (name: string) => <strong>{name}</strong>,
+      render: renderNightlordName,
       onCell: mergeAdjacentCells(rows.map(({ name }) => name)),
     },
     ...columns,
@@ -125,17 +139,20 @@ const NightlordPoiseTable = ({ bosses, playerCount, deepNightDepth }: NightlordP
     <div className="footer-text">
       <div>◦ 回韧从最后一次受到削韧开始计时。速度以点/秒计，随人数变化。回韧等待时间与人数无关。</div>
       <div>
-        ◦ 当前为 {playerCount} 人{isDeepNight && ` · 深夜深度 ${deepNightDepth}`}
+        ◦ 当前为{mode === 'everdark' ? '永夜王' : '普通夜王'} · {playerCount} 人
+        {isDeepNight && ` · 深夜深度 ${deepNightDepth}`}
         。等效失衡阈值按所列形态计算，表示回韧前从满韧性打到失衡所需的削韧量。弱点加成、招式的打断韧性和临时削韧免疫另算。
       </div>
       <div>
         ◦ 备注中的属性倍率作用于普通韧性，每次命中额外最多 +4 点削韧。招式自带的打断韧性使用备注所列的独立倍率和上限。
       </div>
-      {poiseData.notes.map(({ title, description }) => (
-        <div key={title}>
-          ◦ <strong>{title}</strong> {description}
-        </div>
-      ))}
+      {poiseData.notes
+        .filter((note) => !note.mode || note.mode === mode)
+        .map(({ title, description }) => (
+          <div key={title}>
+            ◦ <strong>{title}</strong> {description}
+          </div>
+        ))}
     </div>
   );
 

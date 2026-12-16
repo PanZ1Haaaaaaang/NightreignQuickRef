@@ -2,6 +2,10 @@
   {
     "id": 1,
     "name": "\"黑夜野兽\"格拉狄乌斯",
+    "icons": {
+      "normal": 41800,
+      "everdark": 41830
+    },
     "baseHealth": 3200,
     "nightreignHealth": 3200,
     "nightreignHealthMultiplier": 1.55,
@@ -32,6 +36,10 @@
   {
     "id": 2,
     "name": "\"黑夜之爵\"艾德雷",
+    "icons": {
+      "normal": 41801,
+      "everdark": 41831
+    },
     "baseHealth": 3712,
     "nightreignHealth": 3712,
     "nightreignHealthMultiplier": 1.25,
@@ -62,6 +70,10 @@
   {
     "id": 3,
     "name": "\"黑夜之智\"格诺斯塔",
+    "icons": {
+      "normal": 41802,
+      "everdark": 41832
+    },
     "baseHealth": 3680,
     "nightreignHealth": 1840,
     "nightreignHealthMultiplier": 1.2,
@@ -92,6 +104,10 @@
   {
     "id": 4,
     "name": "\"坚盾\"弗堤士",
+    "icons": {
+      "normal": 41802,
+      "everdark": 41832
+    },
     "baseHealth": 3456,
     "nightreignHealth": 2016,
     "nightreignHealthMultiplier": 1.2,
@@ -122,6 +138,9 @@
   {
     "id": 5,
     "name": "\"超越之光\"亚尼姆斯",
+    "icons": {
+      "everdark": 41832
+    },
     "baseHealth": "-",
     "nightreignHealth": 1498,
     "nightreignHealthMultiplier": 1.2,
@@ -150,38 +169,11 @@
     "madnessResistance": "免疫"
   },
   {
-    "id": 6,
-    "name": "\"深海黑夜\"玛利斯",
-    "baseHealth": 3584,
-    "nightreignHealth": 8320,
-    "nightreignHealthMultiplier": 1,
-    "deepNightHealthMultipliers": [
-      1.25,
-      1.4,
-      1.57,
-      1.95,
-      2.16
-    ],
-    "deepNightTier": "4a",
-    "normalAbsorption": 1,
-    "slashAbsorption": 1.15,
-    "strikeAbsorption": 0.8,
-    "pierceAbsorption": 0.9,
-    "magicAbsorption": 0.8,
-    "fireAbsorption": 0.5,
-    "lightningAbsorption": 1.4,
-    "holyAbsorption": 0.85,
-    "poisonResistance": "免疫",
-    "scarletRotResistance": 252,
-    "bleedResistance": "免疫",
-    "deathBlightResistance": "免疫",
-    "frostResistance": 252,
-    "sleepResistance": "免疫",
-    "madnessResistance": "免疫"
-  },
-  {
     "id": 7,
     "name": "征兆",
+    "icons": {
+      "everdark": 41833
+    },
     "baseHealth": "-",
     "nightreignHealth": 896,
     "nightreignHealthMultiplier": 1,
@@ -210,8 +202,46 @@
     "madnessResistance": "免疫"
   },
   {
+    "id": 6,
+    "name": "\"深海黑夜\"玛利斯",
+    "icons": {
+      "normal": 41803,
+      "everdark": 41833
+    },
+    "baseHealth": 3584,
+    "nightreignHealth": 8320,
+    "nightreignHealthMultiplier": 1,
+    "deepNightHealthMultipliers": [
+      1.25,
+      1.4,
+      1.57,
+      1.95,
+      2.16
+    ],
+    "deepNightTier": "4a",
+    "normalAbsorption": 1,
+    "slashAbsorption": 1.15,
+    "strikeAbsorption": 0.8,
+    "pierceAbsorption": 0.9,
+    "magicAbsorption": 0.8,
+    "fireAbsorption": 0.5,
+    "lightningAbsorption": 1.4,
+    "holyAbsorption": 0.85,
+    "poisonResistance": "免疫",
+    "scarletRotResistance": 252,
+    "bleedResistance": "免疫",
+    "deathBlightResistance": "免疫",
+    "frostResistance": 252,
+    "sleepResistance": "免疫",
+    "madnessResistance": "免疫"
+  },
+  {
     "id": 8,
     "name": "\"黑夜之魔\"利普拉",
+    "icons": {
+      "normal": 41804,
+      "everdark": 41834
+    },
     "baseHealth": 3686,
     "nightreignHealth": 3686,
     "nightreignHealthMultiplier": 1.4,
@@ -242,6 +272,10 @@
   {
     "id": 9,
     "name": "\"黑夜光骑士\"弗格尔",
+    "icons": {
+      "normal": 41805,
+      "everdark": 41835
+    },
     "baseHealth": 3360,
     "nightreignHealth": 3360,
     "nightreignHealthMultiplier": 1.4,
@@ -272,6 +306,10 @@
   {
     "id": 10,
     "name": "\"黑夜雾霾\"卡莉果",
+    "icons": {
+      "normal": 41806,
+      "everdark": 41836
+    },
     "baseHealth": 3392,
     "nightreignHealth": 3392,
     "nightreignHealthMultiplier": 1.4,
@@ -302,6 +340,9 @@
   {
     "id": 11,
     "name": "黑夜轮廓",
+    "icons": {
+      "normal": 41807
+    },
     "baseHealth": 1408,
     "nightreignHealth": "-",
     "nightreignHealthMultiplier": "-",
@@ -333,6 +374,9 @@
   {
     "id": 12,
     "name": "\"黑夜王\"布德奇冥",
+    "icons": {
+      "normal": 41807
+    },
     "baseHealth": 2880,
     "baseHealthMultiplier": 1.1,
     "nightreignHealth": "-",
@@ -365,6 +409,10 @@
   {
     "id": 13,
     "name": "\"继承英雄武器的众女孩\"哈尔莫妮亚",
+    "icons": {
+      "normal": 41810,
+      "everdark": 41838
+    },
     "baseHealth": 4000,
     "nightreignHealth": 4000,
     "nightreignHealthMultiplier": 1,
@@ -398,6 +446,10 @@
   {
     "id": 14,
     "name": "个体",
+    "icons": {
+      "normal": 41810,
+      "everdark": 41838
+    },
     "baseHealth": 160,
     "nightreignHealth": 237,
     "nightreignHealthMultiplier": 1,
@@ -435,6 +487,9 @@
   {
     "id": 15,
     "name": "头领",
+    "icons": {
+      "normal": 41810
+    },
     "baseHealth": 160,
     "baseHealthMultiplier": 3.75,
     "nightreignHealth": "-",
@@ -468,6 +523,9 @@
   {
     "id": 16,
     "name": "合体",
+    "icons": {
+      "everdark": 41838
+    },
     "baseHealth": "-",
     "nightreignHealth": 422,
     "nightreignHealthMultiplier": 1.5,
@@ -504,6 +562,9 @@
   {
     "id": 17,
     "name": "反叛的史柴格斯",
+    "icons": {
+      "normal": 41811
+    },
     "baseHealth": 3264,
     "dlcMultiplier": 1.25,
     "nightreignHealth": "-",
@@ -536,6 +597,9 @@
   {
     "id": 18,
     "name": "冲动的史柴格斯",
+    "icons": {
+      "normal": 41811
+    },
     "baseHealth": 3264,
     "dlcMultiplier": 1.25,
     "nightreignHealth": "-",

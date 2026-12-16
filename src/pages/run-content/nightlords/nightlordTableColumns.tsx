@@ -1,39 +1,23 @@
-import { Image } from 'antd';
 import type { ColumnType } from 'antd/es/table';
-import nightOfTheBeast from '@/assets/BossRelics/night-of-the-beast.avif';
-import darkNightOfTheBaron from '@/assets/BossRelics/dark-night-of-the-baron.avif';
-import nightOfTheWise from '@/assets/BossRelics/night-of-the-wise.avif';
-import nightOfTheChampion from '@/assets/BossRelics/night-of-the-champion.avif';
-import nightOfTheDemon from '@/assets/BossRelics/night-of-the-demon.avif';
-import nightOfTheFathom from '@/assets/BossRelics/night-of-the-fathom.avif';
-import nightOfTheMiasma from '@/assets/BossRelics/night-of-the-miasma.avif';
-import nightOfTheLord from '@/assets/BossRelics/night-of-the-lord.avif';
-import nightOfTheBalancers from '@/assets/BossRelics/the-will-of-the-balancers.avif';
-import nightOfTheDreglords from '@/assets/BossRelics/the-night-of-dregs.avif';
+import { nightlordImageOf } from '@/assets/icons/nightlords';
+import GameIcon from '@/components/common/GameIcon';
+import type { BossData } from '@/types';
 import styles from './nightlordStats.module.css';
 
-const bossImageMap: { [key: string]: string } = {
-  '"黑夜野兽"格拉狄乌斯': nightOfTheBeast,
-  '"黑夜之爵"艾德雷': darkNightOfTheBaron,
-  '"黑夜之智"格诺斯塔': nightOfTheWise,
-  '"坚盾"弗堤士': nightOfTheWise,
-  '"超越之光"亚尼姆斯': nightOfTheWise,
-  '"深海黑夜"玛利斯': nightOfTheFathom,
-  征兆: nightOfTheFathom,
-  '"黑夜雾霾"卡莉果': nightOfTheMiasma,
-  '"黑夜王"布德奇冥': nightOfTheLord,
-  '"黑夜之魔"利普拉': nightOfTheDemon,
-  '"黑夜光骑士"弗格尔': nightOfTheChampion,
-  黑夜轮廓: nightOfTheLord,
-  '"继承英雄武器的众女孩"哈尔莫妮亚': nightOfTheBalancers,
-  个体: nightOfTheBalancers,
-  头领: nightOfTheBalancers,
-  合体: nightOfTheBalancers,
-  反叛的史柴格斯: nightOfTheDreglords,
-  冲动的史柴格斯: nightOfTheDreglords,
+export type NightlordMode = keyof BossData['icons'];
+
+// 窄屏优先在称号与名字之间换行。
+export const renderNightlordName = (name: string) => {
+  const split = name.lastIndexOf('"') + 1;
+  return (
+    <strong className={styles.bossName}>
+      {name.slice(0, split)}
+      <span>{name.slice(split)}</span>
+    </strong>
+  );
 };
 
-export const mergeAdjacentCells = (keys: readonly (string | undefined)[]) => {
+export const mergeAdjacentCells = (keys: readonly (string | number | undefined)[]) => {
   const rowSpans = keys.map((key, index) => {
     if (!key) return 1;
     if (keys[index - 1] === key) return 0;
@@ -48,16 +32,17 @@ export const mergeAdjacentCells = (keys: readonly (string | undefined)[]) => {
   return (_: unknown, index?: number) => (index === undefined ? {} : { rowSpan: rowSpans[index] });
 };
 
-export const createNightlordImageColumn = <Row extends { name: string }>(rows: readonly Row[]): ColumnType<Row> => ({
+export const createNightlordImageColumn = <Row extends Pick<BossData, 'icons'>>(
+  rows: readonly Row[],
+  mode: NightlordMode,
+): ColumnType<Row> => ({
   title: '图片',
   key: 'image',
-  width: 42,
+  width: 64,
   align: 'center',
-  render: (_, { name }) => {
-    const image = bossImageMap[name];
-    return image ? (
-      <Image src={image} alt={name} width={40} height={40} className={styles.bossImage} preview={false} />
-    ) : null;
+  render: (_, { icons }) => {
+    const iconId = icons[mode];
+    return iconId && <GameIcon src={nightlordImageOf(iconId)} size={44} className={styles.bossImage} loading="lazy" />;
   },
-  onCell: mergeAdjacentCells(rows.map(({ name }) => bossImageMap[name])),
+  onCell: mergeAdjacentCells(rows.map(({ icons }) => icons[mode])),
 });

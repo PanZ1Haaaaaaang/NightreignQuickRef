@@ -1,42 +1,86 @@
-/* Boss图片样式 */
+.controls,
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+
+.controls {
+  gap: 12px 20px;
+  margin-block-end: 16px;
+}
+
+.control {
+  gap: 8px;
+}
+
+.control > span,
+.depthHint {
+  color: var(--color-text-1);
+}
+
+.stats :global(.ant-table-wrapper .ant-table) {
+  min-width: 0;
+  touch-action: auto;
+}
+
+:global(#night-king-basic .ant-table-thead) > tr > th[rowspan] {
+  border-bottom: 2px solid var(--color-text-2);
+}
+
+.bossName > span {
+  display: inline-block;
+}
+
 .bossImage {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
+  display: block;
+  margin: auto;
 }
 
-@media (max-width: 999px) {
-  .bossImage {
-    width: 35px !important;
-    height: 35px !important;
-  }
-}
-
-/* 血量/韧性数值颜色样式 */
 .healthBase {
-  /* color: #0009b9 !important;  */
   font-weight: 500;
 }
 
 .healthNightreign {
-  color: #7100c2 !important; /* 紫色 - 永夜王血量/韧性 */
+  color: #7100c2;
   font-weight: 500;
 }
 
 body[tomato-theme='dark'] .healthNightreign {
-  color: #b240ff !important; /* 浅紫色 - 深色模式下更清晰 */
+  color: #cb92ff;
 }
 
 .poiseSection {
   margin-block-start: 24px;
 }
 
-.depthControl {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
+@media (max-width: 540px) {
+  .controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .bossImage {
+    width: 36px;
+    height: 36px;
+  }
+
+  .depth {
+    flex: 1;
+    min-width: min(100%, 224px);
+  }
+
+  .depth :global(.ant-segmented-item) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .depth :global(.ant-segmented-item-label) {
+    padding-inline: 0;
+    font-size: 12px;
+  }
 }
 
 .poiseBonuses {
