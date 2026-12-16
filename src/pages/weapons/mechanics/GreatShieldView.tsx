@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Table } from 'antd';
 import type { TableColumnsType } from 'antd';
+import { weaponImageOf } from '@/assets/icons/weapons';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import Panel from '@/components/common/Panel';
@@ -19,6 +20,7 @@ const MECHANIC = mechanicJson as GuardMechanicData;
 
 interface ShieldRow {
   name: string;
+  iconId: number;
   guard: number;
   magic: number;
   fire: number;
@@ -26,24 +28,16 @@ interface ShieldRow {
   holy: number;
 }
 
-type NumberKey = Exclude<keyof ShieldRow, 'name'>;
+type NumberKey = Exclude<keyof ShieldRow, 'name' | 'iconId'>;
 
 const NUMBER_KEYS: NumberKey[] = ['guard', 'magic', 'fire', 'lightning', 'holy'];
-
-// 盾牌截图：目录里的文件名与盾名一一对应，用 glob 一次性拿到 URL（图片本体仍走懒加载）
-const SHIELD_IMAGES = import.meta.glob<string>('../../../assets/Shields/*.png', {
-  eager: true,
-  import: 'default',
-}) as Record<string, string>;
-
-const shieldImageOf = (name: string): string | undefined => SHIELD_IMAGES[`../../../assets/Shields/${name}.png`];
 
 /**
  * 盾牌缩略图：进入视口（提前 200px）才真正设置 src，
  * 29 面盾一屏渲染时不会一次性把全部图片拉下来；占位块保持行高不跳动。
  */
-const ShieldThumb: React.FC<{ name: string }> = ({ name }) => {
-  const src = shieldImageOf(name);
+const ShieldThumb: React.FC<Pick<ShieldRow, 'name' | 'iconId'>> = ({ name, iconId }) => {
+  const src = weaponImageOf(iconId);
   const holderRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -125,7 +119,7 @@ const GreatShieldView: React.FC = () => {
       key: 'image',
       width: 72,
       align: 'center',
-      render: (_: unknown, record: ShieldRow) => <ShieldThumb name={record.name} />,
+      render: (_: unknown, record: ShieldRow) => <ShieldThumb name={record.name} iconId={record.iconId} />,
     },
     {
       title: '名称',

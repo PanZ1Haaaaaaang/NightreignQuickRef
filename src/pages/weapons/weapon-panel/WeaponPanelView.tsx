@@ -3,10 +3,12 @@ import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { ExperimentOutlined } from '@ant-design/icons';
 import { STATUS_LABELS } from '@/assets/icons/status';
+import { weaponImageOf } from '@/assets/icons/weapons';
 import AttackBonusButton from '@/components/common/AttackBonusButton';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import GameIcon from '@/components/common/GameIcon';
 import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
 import StatusIcon from '@/components/common/StatusIcon';
@@ -304,6 +306,7 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
       const { name } = data.weapons[id];
       return {
         value: id,
+        image: weaponImageOf(data.weapons[id].iconId),
         label: nameCounts.get(name) === 1 ? name : `${name}（${id}）`,
         hasCurse: data.families[id].some((variant) => availableCurses(data.weapons[variant]).length > 0),
       };
@@ -316,7 +319,9 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
     return (category === undefined || weapon.wepType === category) && matchesQuality;
   });
 
-  const family = familyOptions.find(({ value }) => value === selectedFamily)?.value ?? familyOptions[0]?.value;
+  const selected = familyOptions.find(({ value }) => value === selectedFamily) ?? familyOptions[0];
+  const family = selected?.value;
+  const image = selected?.image;
   const variants =
     family === undefined
       ? []
@@ -388,61 +393,24 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
           </div>
           <AttackBonusButton />
         </div>
-        <div className={styles.catalogFilters}>
-          <div className={styles.field}>
-            <label htmlFor="weapon-category">武器类别</label>
-            <Select
-              id="weapon-category"
-              allowClear
-              placeholder="所有类别"
-              value={category}
-              options={CATEGORY_OPTIONS}
-              onChange={setCategory}
-            />
-          </div>
-          <div className={styles.field}>
-            <label htmlFor="weapon-base-rarity">品质筛选</label>
-            <Select
-              id="weapon-base-rarity"
-              allowClear
-              placeholder="所有品质"
-              value={rarity}
-              options={QUALITY_OPTIONS}
-              onChange={setRarity}
-            />
-          </div>
-          <div className={styles.field}>
-            <label htmlFor="weapon-choice">武器</label>
-            <Select
-              id="weapon-choice"
-              showSearch={{ optionFilterProp: 'label' }}
-              placeholder="搜索武器名称"
-              value={family}
-              options={familyOptions}
-              onChange={(id) => {
-                setSelectedFamily(id);
-                setSelection(undefined);
-              }}
-              notFoundContent="没有匹配的武器"
-            />
-          </div>
-        </div>
-      </Panel>
-
-      {weapon && family !== undefined && quality ? (
-        <>
-          <Panel className={styles.detail}>
-            <div className={styles.weaponHeading}>
-              <div>
-                <div className={styles.weaponTitle}>
-                  <h2>{weapon.name}</h2>
+        <div className={weapon && quality ? styles.catalogBody : undefined}>
+          {weapon && quality && (
+            <>
+              <div className={styles.artwork} data-quality={quality.color}>
+                {image ? (
+                  <GameIcon className={styles.portrait} src={image} size={144} alt={weapon.name} loading="lazy" />
+                ) : (
+                  <span>{WEAPON_CATEGORIES[weapon.wepType]}</span>
+                )}
+              </div>
+              <div className={styles.identity}>
+                <h2>{weapon.name}</h2>
+                <div className={styles.category}>
+                  {image && WEAPON_CATEGORIES[weapon.wepType]}
                   <Tag color={quality.color} className={styles.qualityTag}>
                     {quality.label}
                   </Tag>
                   {source && <Tag>{source.label}</Tag>}
-                </div>
-                <div className={styles.category}>
-                  {WEAPON_CATEGORIES[weapon.wepType]}
                   {blessingHref && (
                     <Button href={blessingHref} type="link" size="small">
                       查看庇佑
@@ -468,8 +436,59 @@ function WeaponCatalog({ data, compareLegendary }: { data: WeaponPanelCatalog; c
                   )}
                 </div>
               </div>
+            </>
+          )}
+          <div className={styles.catalogFilters}>
+            <div className={styles.field}>
+              <label htmlFor="weapon-category">武器类别</label>
+              <Select
+                id="weapon-category"
+                allowClear
+                placeholder="所有类别"
+                value={category}
+                options={CATEGORY_OPTIONS}
+                onChange={setCategory}
+              />
             </div>
+            <div className={styles.field}>
+              <label htmlFor="weapon-base-rarity">品质筛选</label>
+              <Select
+                id="weapon-base-rarity"
+                allowClear
+                placeholder="所有品质"
+                value={rarity}
+                options={QUALITY_OPTIONS}
+                onChange={setRarity}
+              />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="weapon-choice">武器</label>
+              <Select
+                id="weapon-choice"
+                showSearch={{ optionFilterProp: 'label' }}
+                placeholder="搜索武器名称"
+                value={family}
+                options={familyOptions}
+                optionRender={({ data: option }) => (
+                  <span className={styles.weaponOption}>
+                    <GameIcon src={option.image} size={22} loading="lazy" />
+                    {option.label}
+                  </span>
+                )}
+                onChange={(id) => {
+                  setSelectedFamily(id);
+                  setSelection(undefined);
+                }}
+                notFoundContent="没有匹配的武器"
+              />
+            </div>
+          </div>
+        </div>
+      </Panel>
 
+      {weapon && family !== undefined && quality ? (
+        <>
+          <Panel className={styles.detail}>
             <div className={styles.configuration}>
               <div className={styles.field}>
                 <label htmlFor="weapon-quality">当前品质</label>
