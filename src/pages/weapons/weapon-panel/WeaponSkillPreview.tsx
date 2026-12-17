@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Button, Empty, Grid, Modal, Select, Table, Tag } from 'antd';
+import { Button, Empty, Grid, Modal, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import { STATUS_LABELS } from '@/assets/icons/status';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import SkillLabel from '@/components/common/SkillLabel';
 import StatusIcon from '@/components/common/StatusIcon';
 import { HitBonusDetails, HitBonusTags } from '@/components/common/WeaponHitBonuses';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
@@ -14,6 +15,7 @@ import type { WeaponRelicOption } from '@/features/weapons/weaponRelics';
 import { getWeaponSkillOptions, getWeaponSkillSample } from '@/features/weapons/weaponSkillOptions';
 import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit, WeaponSource } from '@/types';
 import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
+import SkillSelect from './SkillSelect';
 import styles from './weaponPanelView.module.css';
 
 const CATALOG: WeaponSkillCatalog = skillData as WeaponSkillCatalog;
@@ -185,7 +187,7 @@ interface WeaponSkillPreviewProps {
 
 function HitComparison({
   hit,
-  skillName,
+  skillId,
   parameters,
   weaponId,
   current,
@@ -193,7 +195,7 @@ function HitComparison({
   onClose,
 }: Pick<WeaponSkillPreviewProps, 'parameters' | 'weaponId' | 'current' | 'characters'> & {
   hit: WeaponSkillHit;
-  skillName: string;
+  skillId: number;
   onClose: () => void;
 }) {
   const data = characters.map(({ name, converted, panel, stats }) => {
@@ -210,7 +212,18 @@ function HitComparison({
     return { name, converted, weapon, independent, referenceTotal };
   });
   return (
-    <Modal open title={`${skillName} · ${hit.name}`} footer={null} onCancel={onClose} width={630} zIndex={1100}>
+    <Modal
+      open
+      title={
+        <SkillLabel paramId={skillId}>
+          {CATALOG.skills[skillId].name} · {hit.name}
+        </SkillLabel>
+      }
+      footer={null}
+      onCancel={onClose}
+      width={630}
+      zIndex={1100}
+    >
       <p className={styles.notes}>A 类取自武器面板，B 类为独立攻击。按同一武器配置和等级对比，保留各自的转职设置。</p>
       {hit.baseOnly && <p className={styles.notes}>此段缺少补正行 {hit.correctionId}，独立攻击只计算强化基值。</p>}
       <Table
@@ -292,26 +305,17 @@ export default function WeaponSkillPreview({
   return (
     <div className={styles.skillPreview}>
       <div className={styles.skillToolbar}>
-        {relic ? (
-          <div className={styles.weaponTitle}>
-            <strong>{skill.name}</strong>
-            {!skill.noSkill && <Tag color="gold">遗物改写</Tag>}
-          </div>
-        ) : options.length > 1 ? (
+        {options.length > 1 ? (
           <div className={styles.field}>
             <label htmlFor="weapon-skill-choice">战技候选</label>
-            <Select
-              id="weapon-skill-choice"
-              value={value}
-              options={options}
-              onChange={setSelection}
-              showSearch={{ optionFilterProp: 'label' }}
-            />
+            <SkillSelect id="weapon-skill-choice" value={value} options={options} onChange={setSelection} />
           </div>
         ) : (
           <div className={styles.weaponTitle}>
-            <strong>{skill.name}</strong>
-            {!skill.noSkill && <Tag>固定战技</Tag>}
+            <strong>
+              <SkillLabel paramId={value}>{skill.name}</SkillLabel>
+            </strong>
+            {!skill.noSkill && (relic ? <Tag color="gold">遗物改写</Tag> : <Tag>固定战技</Tag>)}
           </div>
         )}
         {!skill.noSkill && skill.fp >= 0 && (
@@ -364,7 +368,7 @@ export default function WeaponSkillPreview({
           />
           {comparing && (
             <HitComparison
-              skillName={skill.name}
+              skillId={value}
               hit={comparing}
               current={current}
               characters={characters}

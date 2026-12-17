@@ -9,6 +9,7 @@ import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import GameIcon from '@/components/common/GameIcon';
+import SkillLabel from '@/components/common/SkillLabel';
 import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
 import ScalingCurveButton from '@/components/common/ScalingCurveButton';
@@ -394,7 +395,12 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
           .filter((option) => option.kind === kind)
           .map((option) => ({
             value: option.entryId,
-            label: option.label,
+            title: option.label,
+            label: (
+              <SkillLabel paramId={option.targetId} size={20}>
+                {option.label}
+              </SkillLabel>
+            ),
             disabled: !option.enabled,
           })),
       }))
@@ -594,7 +600,7 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                       <Select
                         id="weapon-relic"
                         allowClear
-                        showSearch={{ optionFilterProp: 'label' }}
+                        showSearch={{ optionFilterProp: 'title' }}
                         placeholder={`选择可改写${WEAPON_RELIC_KIND_LABELS[relicConfig.kind]}的遗物词条`}
                         value={selectedRelic?.entryId}
                         options={relicGroups}

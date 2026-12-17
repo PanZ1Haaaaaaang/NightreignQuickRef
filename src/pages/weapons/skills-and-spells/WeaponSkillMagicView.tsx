@@ -14,7 +14,9 @@ import supportSpells from '@/data/zh-CN/support-spells.json';
 import weaponArtCategoryHints from '@/data/zh-CN/weapon-art-category-hints.json';
 import { HintOption } from '@/components/HintOption';
 import { DAMAGE_LABELS, damageTypeOf } from '@/assets/icons/damage';
+import { spellIdOf, weaponArtIdOf } from '@/assets/icons/skillIcons';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import SkillLabel from '@/components/common/SkillLabel';
 import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import type { DamageType } from '@/types';
@@ -496,8 +498,16 @@ const spellDetailConfig: DetailConfig = {
   title: '弹道说明',
 };
 
+const spellNameColumn = textColumn('名称', '名称', 156, (name) => (
+  <SkillLabel paramId={spellIdOf(name)}>{name}</SkillLabel>
+));
+
+const artNameColumn = textColumn('战技', '战技', 166, (name, row) => (
+  <SkillLabel paramId={weaponArtIdOf(name, row['武器'])}>{name}</SkillLabel>
+));
+
 const spellColumns: PageLocalColumns<Row> = [
-  textColumn('名称', '名称', 120),
+  spellNameColumn,
   textColumn('基础威力', '基础威力', 190),
   textColumn('耗蓝', '耗蓝', 90),
   textColumn('霸体', '霸体', 90),
@@ -508,7 +518,7 @@ const spellColumns: PageLocalColumns<Row> = [
 ];
 
 const supportColumns: PageLocalColumns<Row> = [
-  textColumn('名称', '名称', 120),
+  spellNameColumn,
   textColumn('效果', '效果', 480, renderImpulseText),
   textColumn('耗蓝', '耗蓝', 80),
   textColumn('持续时间', '持续时间', 100),
@@ -613,7 +623,7 @@ const weaponArtColumns: PageLocalColumns<Row> = [
     width: 80,
     render: renderWeaponArtCategory,
   },
-  textColumn('战技', '战技', 140),
+  artNameColumn,
   textColumn('动作', '动作', 120),
   textColumn('耗蓝', '耗蓝', 80),
   textColumn('霸体', '霸体', 80),
@@ -640,7 +650,7 @@ const uniqueWeaponArtColumns: PageLocalColumns<Row> = [
   },
   { ...weaponImageColumn, dataIndex: '武器' },
   textColumn('武器', '武器', 130, renderWeaponLines),
-  textColumn('战技', '战技', 130),
+  artNameColumn,
   textColumn('补正', '补正', 140, renderWeaponLines),
   textColumn('动作', '动作', 120),
   textColumn('耗蓝', '耗蓝', 70),

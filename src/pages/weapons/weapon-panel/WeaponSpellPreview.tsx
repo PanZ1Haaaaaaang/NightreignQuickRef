@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Button, Empty, Modal, Select, Table, Tag } from 'antd';
+import { Button, Empty, Modal, Table, Tag } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import SkillLabel from '@/components/common/SkillLabel';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import supportSpells from '@/data/zh-CN/support-spells.json';
 import catalog from '@/data/zh-CN/weapon-spell-preview.json';
@@ -9,6 +10,7 @@ import { calculateSpellHit, getWeaponSpellSlots, WEAPON_REFERENCE_PANEL_RATE } f
 import type { WeaponRelicOption } from '@/features/weapons/weaponRelics';
 import type { WeaponSource, WeaponSpellCatalog, WeaponSpellHit } from '@/types';
 import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
+import SkillSelect from './SkillSelect';
 import styles from './weaponPanelView.module.css';
 
 const CATALOG: WeaponSpellCatalog = catalog as WeaponSpellCatalog;
@@ -113,7 +115,7 @@ export default function WeaponSpellPreview({
   relic,
 }: PreviewProps) {
   const [choice, setChoice] = useState<number>();
-  const [comparison, setComparison] = useState<{ spell: Spell; hit: WeaponSpellHit }>();
+  const [comparison, setComparison] = useState<{ id: number; hit: WeaponSpellHit }>();
   const scaling = current.panel.spellScaling;
   const slots = getWeaponSpellSlots(CATALOG, weaponId, level, cursed, source);
   if (!slots?.second.length || !scaling) return <Empty description="暂无该品质的法术配置" />;
@@ -142,18 +144,19 @@ export default function WeaponSpellPreview({
                 </span>
               </div>
               {canChoose ? (
-                <Select
+                <SkillSelect
                   id="weapon-spell-choice"
                   aria-label="第二栏法术"
-                  showSearch={{ optionFilterProp: 'label' }}
                   value={id}
                   options={slots.second.map((value) => ({ value, label: CATALOG.spells[value].name }))}
                   onChange={setChoice}
                 />
               ) : (
-                <strong className={styles.spellName}>{spell.name}</strong>
+                <strong className={styles.spellName}>
+                  <SkillLabel paramId={id}>{spell.name}</SkillLabel>
+                </strong>
               )}
-              <SpellEffect spell={spell} scaling={scaling.total} compare={(hit) => setComparison({ spell, hit })} />
+              <SpellEffect spell={spell} scaling={scaling.total} compare={(hit) => setComparison({ id, hit })} />
             </section>
           );
         })}
@@ -177,7 +180,11 @@ export default function WeaponSpellPreview({
       {comparison && (
         <Modal
           open
-          title={`${comparison.spell.name} · ${comparison.hit.name}`}
+          title={
+            <SkillLabel paramId={comparison.id}>
+              {CATALOG.spells[comparison.id].name} · {comparison.hit.name}
+            </SkillLabel>
+          }
           footer={null}
           onCancel={() => setComparison(undefined)}
           width={560}
