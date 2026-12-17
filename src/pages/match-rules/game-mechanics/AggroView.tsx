@@ -9,6 +9,7 @@ import spellJson from '@/data/zh-CN/spell-aggro.json';
 import type { AggroData, AggroRow, AggroSpellData } from '@/types';
 import ImpulseBadge from '@/components/common/ImpulseBadge';
 import PagedTable from '@/components/common/PagedTable';
+import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import styles from './aggroView.module.css';
 
@@ -17,6 +18,7 @@ const SPELLS = spellJson as unknown as AggroSpellData;
 
 interface AggroRecord {
   key: string;
+  group: 'char' | 'spell' | 'incant' | 'misc';
   name: string;
   impulse: number | null;
   base: number | null;
@@ -25,9 +27,10 @@ interface AggroRecord {
   icon: AggroRow[5];
 }
 
-const toRecords = (rows: AggroRow[], prefix: string): AggroRecord[] =>
+const toRecords = (rows: AggroRow[], group: AggroRecord['group']): AggroRecord[] =>
   rows.map(([name, impulse, base, hits, total, icon], i) => ({
-    key: `${prefix}-${i}`,
+    key: `${group}-${i}`,
+    group,
     name,
     impulse,
     base,
@@ -50,20 +53,32 @@ const compareNum = (a: number | null, b: number | null) => {
   return a - b;
 };
 
+const weaponAliases: Readonly<Record<string, string>> = {
+  蒙葛特咒剑: '蒙葛特的咒剑',
+  葛瑞克的主斧: '葛瑞克的王斧',
+  玛丽卡的石锤: '玛莉卡的石槌',
+};
+
+const renderActionName = (name: string, { group, icon }: AggroRecord) => {
+  if (group === 'misc') {
+    const [source] = name.split('-');
+    return <WeaponName name={weaponAliases[source] ?? source} label={name} />;
+  }
+  if (!icon) return name;
+  return (
+    <span className={styles.actionName}>
+      <AbilityIcon {...icon} loading="lazy" />
+      <span>{name}</span>
+    </span>
+  );
+};
+
 const aggroColumns: TableColumnsType<AggroRecord> = [
   {
     title: '名称',
     dataIndex: 'name',
     key: 'name',
-    render: (name: string, { icon }) =>
-      icon ? (
-        <span className={styles.actionName}>
-          <AbilityIcon {...icon} loading="lazy" />
-          <span>{name}</span>
-        </span>
-      ) : (
-        name
-      ),
+    render: renderActionName,
   },
   {
     title: '冲击力',

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Select, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import enemyRaceJson from '@/data/zh-CN/enemy-races.json';
 
@@ -136,7 +137,13 @@ const SpecialWeaponSection: React.FC = () => {
       }),
       render: (value: string) => <Tag color={RACE_COLORS[value] || 'default'}>{value}</Tag>,
     },
-    { title: '武器名', dataIndex: 'name', key: 'name', width: 220 },
+    {
+      title: '武器名',
+      dataIndex: 'name',
+      key: 'name',
+      width: 220,
+      render: (name: string) => <WeaponName name={name} />,
+    },
     { title: '类别', dataIndex: 'category', key: 'category', width: 130, align: 'center' },
     {
       title: '伤害增益倍率',

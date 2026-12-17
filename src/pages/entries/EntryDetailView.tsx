@@ -15,6 +15,7 @@ import CharacterAvatar from '@/components/common/CharacterAvatar';
 import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import GoodsLabel from '@/components/common/GoodsLabel';
 import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
+import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { DEEP_NIGHT_IN_GAME_TYPE_ORDER } from '@/config/entryTypeConfig';
 import { POTENTIAL_POOL_TAGS } from '@/config/potentialPoolConfig';
@@ -23,6 +24,11 @@ import { HintOption } from '@/components/HintOption';
 import { TALISMAN_CATEGORIES, TALISMAN_CATEGORY_ORDER } from '@/config/talismanCategoryConfig';
 import TalismanEntriesTable from './TalismanEntriesTable';
 import { compareEntryIds, compareEntryNames, entrySearchFields, entrySearchTerms } from './entryTableData';
+
+const renderEnhancementSkill = (type: string | undefined, label: string) => {
+  const [name] = label.split('(');
+  return type === '庇佑' ? <WeaponName name={name} label={label} /> : label;
+};
 
 // 自定义搜索组件接口
 interface CustomSearchProps {
@@ -946,7 +952,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
                 return 'cyan';
               case '战技':
                 return 'green';
-              case '武器':
+              case '庇佑':
                 return 'red';
               case '魔法':
                 return 'purple';
@@ -970,7 +976,14 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
         key: 'skills',
         width: '45%',
         render: (_: unknown, record: EnhancedEnhancementCategory) => {
-          return record.skills ? record.skills.join('、') : '';
+          if (!record.skills) return '';
+          return (
+            <Space wrap size={[12, 6]}>
+              {Array.from(new Set(record.skills), (label) => (
+                <React.Fragment key={label}>{renderEnhancementSkill(record.skillType, label)}</React.Fragment>
+              ))}
+            </Space>
+          );
         },
       },
       {
