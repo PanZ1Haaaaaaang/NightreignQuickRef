@@ -690,6 +690,8 @@ export interface WeaponScalingRow {
   category?: string;
   /** 特殊武器按质变 key 直接给出的五维补正（力/敏/智/信/感） */
   specialAffinities?: Record<string, number[]>;
+  /** 存在独立参数但尚未确认获取途径的质变，仅供查阅 */
+  parameterOnlyAffinities?: Record<string, number[]>;
   /** 按质变 key 记录基础攻击力分项和有别于默认规则的曲线 */
   damageLayouts?: Record<string, WeaponScalingDamageLayout>;
   /** 各伤害分项参与补正的属性，省略时使用全部武器补正 */

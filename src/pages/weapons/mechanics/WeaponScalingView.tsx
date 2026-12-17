@@ -17,14 +17,18 @@ const SPECIAL_WEAPONS = DATA.weapons
     name: weapon.name.replace(/^特殊：/, ''),
   }));
 
-const specialScalingGroups = (affinities: Record<string, number[]>) => {
+const renderScalingGroups = (affinities: Record<string, number[]>) => {
   const groups = new Map<string, string[]>();
   for (const [key, values] of Object.entries(affinities)) {
     const label = AFFINITY_LABELS[key] ?? key;
     const value = values.join('/');
     groups.set(value, [...(groups.get(value) ?? []), label]);
   }
-  return [...groups.entries()].map(([value, labels]) => ({ value, labels }));
+  return [...groups.entries()].map(([value, labels]) => (
+    <div key={value}>
+      {labels.join('、')}：{value}
+    </div>
+  ));
 };
 
 const specialColumns: TableColumnsType<WeaponScalingRow> = [
@@ -57,11 +61,13 @@ const specialColumns: TableColumnsType<WeaponScalingRow> = [
       if (record.specialAffinities) {
         return (
           <div className={styles.affinityLines}>
-            {specialScalingGroups(record.specialAffinities).map((group) => (
-              <div key={group.value}>
-                {group.labels.join('、')}：{group.value}
-              </div>
-            ))}
+            {renderScalingGroups(record.specialAffinities)}
+            {record.parameterOnlyAffinities && (
+              <details className={styles.parameterOnly}>
+                <summary>未确认获取途径（{Object.keys(record.parameterOnlyAffinities).length}）</summary>
+                {renderScalingGroups(record.parameterOnlyAffinities)}
+              </details>
+            )}
           </div>
         );
       }
@@ -153,10 +159,7 @@ export default function WeaponScalingView() {
         </ul>
       </div>
       <h4 className={styles.heading}>武器补正与基础削韧</h4>
-      <p className={styles.hint}>
-        补正分布按「力/敏（无质变、火焰、雷电）」「力/敏/智（魔力、寒冷）或
-        力/敏/信（神圣）」「力/敏/感（血、毒）」排列。特殊武器单独列出。
-      </p>
+      <p className={styles.hint}>下表列出各类别的常见补正。具体武器可选的质变和实际补正以武器图鉴为准。</p>
       <Table
         columns={weaponColumns}
         dataSource={NORMAL_WEAPONS.map((row) => ({ ...row, key: row.name }))}
@@ -169,7 +172,8 @@ export default function WeaponScalingView() {
 
       <h4 className={styles.heading}>特殊武器（{SPECIAL_WEAPONS.length}）</h4>
       <p className={styles.hint}>
-        点击武器名称，可在图鉴中切换质变并查看面板。表中补正参数来自 Smithbox，图鉴仅开放有获取记录的质变。
+        点击武器名称可查看图鉴。无质变保留武器自带的属性和异常。补正数据来自
+        Smithbox，折叠项仅有参数记录，暂不列入图鉴。
       </p>
       <Table
         columns={specialColumns}

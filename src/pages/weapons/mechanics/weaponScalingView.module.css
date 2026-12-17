@@ -125,6 +125,15 @@
   color: var(--color-text-2);
 }
 
+.parameterOnly {
+  margin-top: 4px;
+}
+
+.parameterOnly summary {
+  cursor: pointer;
+  color: var(--color-text-1);
+}
+
 @media (max-width: 660px) {
   .formulaCard {
     padding-right: 16px;
