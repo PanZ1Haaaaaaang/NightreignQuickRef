@@ -10,6 +10,7 @@ import { STATUS_LABELS, statusTypeOf } from '@/assets/icons/status';
 import PagedTable from '@/components/common/PagedTable';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import GameIcon from '@/components/common/GameIcon';
+import { MixedMagicName, SpellName, WeaponArtName } from '@/components/common/SkillName';
 import StatusIcon from '@/components/common/StatusIcon';
 import WeaponName from '@/components/common/WeaponName';
 import { mergeAdjacentCells, renderNightlordName } from './nightlordTableColumns';
@@ -148,9 +149,18 @@ const INTERRUPT_COLUMNS: TableColumnsType<InterruptRow> = [
   { title: '多人修正', dataIndex: 'multiplayer', width: 165 },
 ];
 
+const artWeapons: Readonly<Record<string, string>> = {
+  '欧赫剑舞（直剑）': '欧赫宝剑',
+  '欧赫剑舞（大剑）': '玛雷家行刑剑',
+  '不可挡之刃（直剑）': '秘文剑',
+  '不可挡之刃（拳剑）': '秘文帕塔剑',
+  '流体化（流体剑）': '诺克斯流体剑',
+  '流体化（流体锤）': '诺克斯流体锤',
+};
+
 const BuildupTable: React.FC<{
   rows: BuildupRow[];
-  category: string;
+  category: BuildupTab;
   keyword: string;
   damageTypes: string[];
 }> = ({ rows, category, keyword, damageTypes }) => {
@@ -172,7 +182,18 @@ const BuildupTable: React.FC<{
       dataIndex: 'name',
       key: 'name',
       width: '32%',
-      render: (name: string, { weapon }) => (weapon ? <WeaponName name={weapon} label={name} /> : name),
+      render: (name: string, { weapon }) => {
+        if (weapon) return <WeaponName name={weapon} label={name} />;
+        const [action] = name.split('-');
+        if (category === 'arts') {
+          const variant = artWeapons[action];
+          return <WeaponArtName name={variant ? action.split('（')[0] : action} weapon={variant} label={name} />;
+        }
+        if (category === 'spells') {
+          return action === '隐士' ? <MixedMagicName name={name} /> : <SpellName name={action} label={name} />;
+        }
+        return name;
+      },
     },
     {
       title: '属性',

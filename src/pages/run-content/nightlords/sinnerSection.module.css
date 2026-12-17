@@ -62,6 +62,10 @@
   overflow-wrap: anywhere;
 }
 
+.moveNames li + li {
+  margin-top: 4px;
+}
+
 .empty,
 .mobileHands dt,
 .mobileConsumable > span {

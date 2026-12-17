@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import type { PageTabProps } from '@/config/navigationConfig';
-import { Alert, Button, Checkbox, Input, Popover, Segmented, Select, Switch, Table, Tabs, Tag } from 'antd';
+import { Alert, Button, Checkbox, Input, Popover, Segmented, Select, Space, Switch, Table, Tabs, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { SearchOutlined } from '@ant-design/icons';
 import GoodsLabel from '@/components/common/GoodsLabel';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
+import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
@@ -347,7 +348,17 @@ const WeaponSection: React.FC<{
       dataIndex: 'skill',
       key: 'skill',
       width: 170,
-      render: (value: string | null) => value ?? DASH,
+      render: (value: string | null, { type, name }) => {
+        if (!value) return DASH;
+        if (type !== '手杖' && type !== '圣印记') return <WeaponArtName name={value} weapon={name} />;
+        return (
+          <Space orientation="vertical" size={4}>
+            {value.split('/').map((spell) => (
+              <SpellName key={spell} name={spell.trim()} />
+            ))}
+          </Space>
+        );
+      },
     },
     {
       title: '武器词条',

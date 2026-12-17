@@ -5,6 +5,7 @@ import { weaponImageOf } from '@/assets/icons/weapons';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import Panel from '@/components/common/Panel';
+import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import TalismanName from '@/components/common/TalismanName';
 import { GUARD_BOOST_REFERENCE } from '@/config/dataSourceConfig';
 import shieldData from '@/data/zh-CN/greatshields.json';
@@ -17,6 +18,12 @@ const GUARDIAN_SHIELD = '守护者的大盾';
 
 // 防御强度机制（数据见 src/data/zh-CN/guard-boost-mechanics.json）
 const MECHANIC = mechanicJson as GuardMechanicData;
+
+const renderGuardSource = (name: string) => {
+  if (name === '铁壁盾防') return <WeaponArtName name={name} />;
+  if (name === '魔力盾牌' || name === '不变盾牌') return <SpellName name={name} />;
+  return <TalismanName name={name} />;
+};
 
 interface ShieldRow {
   name: string;
@@ -226,7 +233,7 @@ const GreatShieldView: React.FC = () => {
               {MECHANIC.entries.map((entry) => (
                 <tr key={entry.name} className={entry.source === '解包' ? undefined : styles.mechUnverified}>
                   <td className={styles.mechName}>
-                    <TalismanName name={entry.name} />
+                    {renderGuardSource(entry.name)}
                     {entry.source === '解包' ? null : <span className={styles.sourceTag}>{entry.source}</span>}
                   </td>
                   <td className={styles.mechType}>{entry.type}</td>
@@ -262,7 +269,7 @@ const GreatShieldView: React.FC = () => {
           <ul className={styles.mechNotes}>
             {MECHANIC.notes.map(({ title, desc }) => (
               <li key={title}>
-                <b>{title}</b> {desc}
+                <b>{renderGuardSource(title)}</b> {desc}
               </li>
             ))}
           </ul>

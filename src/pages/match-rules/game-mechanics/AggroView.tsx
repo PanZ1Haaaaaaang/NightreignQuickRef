@@ -9,6 +9,7 @@ import spellJson from '@/data/zh-CN/spell-aggro.json';
 import type { AggroData, AggroRow, AggroSpellData } from '@/types';
 import ImpulseBadge from '@/components/common/ImpulseBadge';
 import PagedTable from '@/components/common/PagedTable';
+import { MixedMagicName, SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import styles from './aggroView.module.css';
@@ -62,8 +63,13 @@ const weaponAliases: Readonly<Record<string, string>> = {
 const renderActionName = (name: string, { group, icon }: AggroRecord) => {
   if (group === 'misc') {
     const [source] = name.split('-');
+    if (source === '风暴管束者') return <WeaponArtName name={source} label={name} />;
     return <WeaponName name={weaponAliases[source] ?? source} label={name} />;
   }
+  if (group === 'spell' || group === 'incant') {
+    return <SpellName name={name.split(/[·（(-]/)[0]} label={name} />;
+  }
+  if (icon?.character === '隐士' && icon.kind === 'skill') return <MixedMagicName name={name} />;
   if (!icon) return name;
   return (
     <span className={styles.actionName}>
@@ -137,7 +143,25 @@ const impulseColumns: TableColumnsType<ImpulseRecord> = [
     render: (v: number) => v.toLocaleString(),
   },
   { title: '效果', dataIndex: 'effect', key: 'effect', width: 120 },
-  { title: '示例', dataIndex: 'example', key: 'example' },
+  {
+    title: '示例',
+    dataIndex: 'example',
+    key: 'example',
+    render: (example: string) => {
+      if (example === '光环' || example === '祷告龙咬')
+        return <SpellName name={example.replace(/^祷告/, '')} label={example} />;
+      if (example === '碎星战技') return <WeaponArtName name="唤星" label={example} />;
+      if (example === '追踪绝招') {
+        return (
+          <span className={styles.actionName}>
+            <AbilityIcon character="追踪者" kind="ultimate" loading="lazy" />
+            {example}
+          </span>
+        );
+      }
+      return <WeaponArtName name={example} />;
+    },
+  },
 ];
 
 interface WeaponRecord {
@@ -159,7 +183,17 @@ const weaponColumns: TableColumnsType<WeaponRecord> = [
 ];
 
 const skillColumns: TableColumnsType<{ key: string; name: string; value: string }> = [
-  { title: '战技 / 动作', dataIndex: 'name', key: 'name' },
+  {
+    title: '战技 / 动作',
+    dataIndex: 'name',
+    key: 'name',
+    render: (name: string) =>
+      name === '欧赫剑舞蓄力' ? (
+        <WeaponArtName name="欧赫剑舞" weapon="欧赫宝剑" label={name} />
+      ) : (
+        <WeaponArtName name={name} />
+      ),
+  },
   { title: '仇恨值', dataIndex: 'value', key: 'value', width: '45%' },
 ];
 

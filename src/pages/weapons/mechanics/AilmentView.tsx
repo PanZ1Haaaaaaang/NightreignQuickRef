@@ -10,6 +10,7 @@ import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import StatusIcon from '@/components/common/StatusIcon';
 import WeaponName from '@/components/common/WeaponName';
+import { WeaponArtName } from '@/components/common/SkillName';
 import { useNightfarerLevel15 } from '@/features/nightfarers/useNightfarerLevel15';
 import ScalingCurveButton from '@/components/common/ScalingCurveButton';
 import { curvePercent, weaponCurves } from '@/features/weapons/weaponCurves';
@@ -130,7 +131,13 @@ const listColumns: TableColumnsType<{ name: string; value: string }> = [
 ];
 
 const skillColumns: TableColumnsType<{ name: string; value: string }> = [
-  { title: '战技', dataIndex: 'name', key: 'name', width: '28%' },
+  {
+    title: '战技',
+    dataIndex: 'name',
+    key: 'name',
+    width: '28%',
+    render: (name: string) => <WeaponArtName name={name} />,
+  },
   {
     title: '异常值',
     dataIndex: 'value',

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Select, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import enemyRaceJson from '@/data/zh-CN/enemy-races.json';
@@ -187,7 +188,17 @@ const SpecialWeaponSection: React.FC = () => {
 // ---- 三、种族特攻Buff/效果 ----
 const SpecialBuffSection: React.FC = () => {
   const columns: ColumnsType<SpecialBuffRow> = [
-    { title: '名称', dataIndex: 'name', key: 'name', width: 240 },
+    {
+      title: '名称',
+      dataIndex: 'name',
+      key: 'name',
+      width: 240,
+      render: (name: string, { type }) => {
+        if (type === '战技') return <WeaponArtName name={name.split('（')[0]} label={name} />;
+        if (type === '魔法' || type === '祷告') return <SpellName name={name} />;
+        return name;
+      },
+    },
     { title: '类型', dataIndex: 'type', key: 'type', width: 110, align: 'center' },
     {
       title: '特攻种族',

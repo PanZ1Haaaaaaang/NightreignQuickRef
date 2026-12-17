@@ -10,3 +10,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.mixedMagic {
+  border-radius: 50%;
+  background: #101e33;
+}

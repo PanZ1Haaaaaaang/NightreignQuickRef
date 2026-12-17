@@ -14,6 +14,7 @@ import type { PageLocalColumns } from '@/components/common/PagedTable';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import GoodsLabel from '@/components/common/GoodsLabel';
+import { MixedMagicName, SpellName, WeaponArtName } from '@/components/common/SkillName';
 import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
 import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
@@ -27,7 +28,19 @@ import { compareEntryIds, compareEntryNames, entrySearchFields, entrySearchTerms
 
 const renderEnhancementSkill = (type: string | undefined, label: string) => {
   const [name] = label.split('(');
-  return type === '庇佑' ? <WeaponName name={name} label={label} /> : label;
+  switch (type) {
+    case '庇佑':
+      return <WeaponName name={name} label={label} />;
+    case '战技':
+      return <WeaponArtName name={name.split('战技')[0]} label={label} />;
+    case '魔法':
+    case '祷告':
+      return <SpellName name={name} label={label} />;
+    case '技艺':
+      return label === '隐士: 混合吐息' ? <MixedMagicName name={label} mark="魔火圣" /> : label;
+    default:
+      return label;
+  }
 };
 
 // 自定义搜索组件接口

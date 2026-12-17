@@ -1,6 +1,7 @@
 import { Grid, Table } from 'antd';
 import type { TableColumnsType, TableColumnType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
+import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import sinnerList from '@/data/zh-CN/sinner-presets.json';
 import styles from './sinnerSection.module.css';
@@ -38,13 +39,17 @@ const EquipmentList = ({ items }: { items: SinnerEquipment[] }) => {
             <WeaponName name={名称} />
           </strong>
           {招式[0] === '无战技' ? (
-            <span className={styles.empty}>无战技</span>
+            <span className={styles.empty}>
+              <WeaponArtName name="无战技" />
+            </span>
           ) : (
             <div className={styles.moves}>
               <span className={styles.moveKind}>{招式类型}</span>
               <ul className={styles.moveNames}>
                 {招式.map((move) => (
-                  <li key={move}>{move}</li>
+                  <li key={move}>
+                    {招式类型 === '战技' ? <WeaponArtName name={move} weapon={名称} /> : <SpellName name={move} />}
+                  </li>
                 ))}
               </ul>
             </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
+import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import flameJson from '@/data/zh-CN/black-flame.json';
 import type { BlackFlameData, BlackFlameMaxHpRow, BlackFlameRow, BossHpEffectRow } from '@/types';
@@ -9,6 +10,27 @@ import styles from './blackFlameView.module.css';
 const DATA = flameJson as unknown as BlackFlameData;
 
 const BLESSING_SUFFIX = '·庇佑';
+const weaponArts: Readonly<Record<string, string>> = {
+  玛利喀斯的黑剑·战技: '命定之死',
+  狩猎神祇大剑·战技: '女王黑焰',
+  石像鬼黑剑·战技: '尸蜡斩击',
+  黑刀·战技: '死亡刀刃',
+};
+
+const renderSource = (name: string) => {
+  if (name.endsWith(BLESSING_SUFFIX)) return <WeaponName name={name.slice(0, -BLESSING_SUFFIX.length)} label={name} />;
+  if (name.startsWith('祷告-')) return <SpellName name={name.slice(3)} label={name} />;
+  const art = name.startsWith('战技-') ? name.slice(3) : weaponArts[name];
+  return art ? <WeaponArtName name={art} label={name} /> : name;
+};
+
+const renderSources = (value: string) =>
+  value.split(' / ').map((name, index) => (
+    <React.Fragment key={name}>
+      {index > 0 && ' / '}
+      {renderSource(name)}
+    </React.Fragment>
+  ));
 
 const BlackFlameView: React.FC = () => {
   const columns: TableColumnsType<BlackFlameRow> = [
@@ -24,12 +46,7 @@ const BlackFlameView: React.FC = () => {
       dataIndex: 'name',
       key: 'name',
       width: '22%',
-      render: (name: string) =>
-        name.endsWith(BLESSING_SUFFIX) ? (
-          <WeaponName name={name.slice(0, -BLESSING_SUFFIX.length)} label={name} />
-        ) : (
-          name
-        ),
+      render: renderSources,
     },
     {
       title: '类型',
@@ -72,7 +89,7 @@ const BlackFlameView: React.FC = () => {
       width: '10%',
       render: (id: string) => <span className={styles.mono}>{id}</span>,
     },
-    { title: '来源', dataIndex: 'source', key: 'source', width: '24%' },
+    { title: '来源', dataIndex: 'source', key: 'source', width: '24%', render: renderSources },
     {
       title: '效果',
       dataIndex: 'effect',
