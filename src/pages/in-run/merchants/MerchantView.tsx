@@ -3,6 +3,7 @@ import type { PageTabProps } from '@/config/navigationConfig';
 import { Alert, Button, Checkbox, Input, Popover, Segmented, Select, Switch, Table, Tabs, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { SearchOutlined } from '@ant-design/icons';
+import GoodsLabel from '@/components/common/GoodsLabel';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
 import WeaponName from '@/components/common/WeaponName';
@@ -66,6 +67,11 @@ interface MerchantData {
 }
 
 const merchantData = merchantJson as unknown as MerchantData;
+
+const goodsImagesByName = __GOODS_IMAGES_BY_NAME__;
+const renderGoodsName = (name: string) => (
+  <GoodsLabel image={goodsImagesByName[name.normalize('NFKC')]}>{name}</GoodsLabel>
+);
 
 // 去掉武器名后的变体括注（如「志留亚的树矛(强化防御反击)」→「志留亚的树矛」）
 const stripVariant = (name: string): string => name.replace(/[（(][^（(）)]*[）)]/g, '').trim();
@@ -147,7 +153,7 @@ const ConsumableSection: React.FC<{ rows: ConsumableRow[]; merchantNo?: string |
   }, [rows, keyword, showUnavailable, merchantNo]);
 
   const columns: ColumnsType<ConsumableRow> = [
-    { title: '物品名称', dataIndex: 'name', key: 'name', width: 160 },
+    { title: '物品名称', dataIndex: 'name', key: 'name', width: 180, render: renderGoodsName },
     {
       title: '出现规则',
       dataIndex: 'rule',
@@ -643,7 +649,7 @@ const TearsSection: React.FC = () => {
   const rows = merchantData.unpurchasableTears;
 
   const columns: ColumnsType<TearRow> = [
-    { title: '物品名称', dataIndex: 'name', key: 'name', width: 220 },
+    { title: '物品名称', dataIndex: 'name', key: 'name', width: 220, render: renderGoodsName },
     {
       title: '效果说明',
       dataIndex: 'effect',

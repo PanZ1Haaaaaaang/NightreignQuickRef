@@ -1,9 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import itemEffects from './src/data/zh-CN/item-effects.json' with { type: 'json' };
 import weaponPanel from './src/data/zh-CN/weapon-panel.json' with { type: 'json' };
 
 // GitHub Pages 部署在子路径，Vercel 部署在根路径
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
+
+// 商人表只需要物品图标，兼容两张表中锻造石编号的全角和半角写法。
+const goodsImagesByName = Object.fromEntries(itemEffects.map(({ name, image }) => [name.normalize('NFKC'), image]));
 
 // 资料页只需要图标和图鉴链接，避免在浏览器里加载整份面板参数。
 const weaponReferences: Record<string, { iconId: number; familyId?: number }> = {};
@@ -31,6 +35,7 @@ export default defineConfig({
   },
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    __GOODS_IMAGES_BY_NAME__: JSON.stringify(goodsImagesByName),
     __WEAPON_REFERENCES__: JSON.stringify(weaponReferences),
   },
   build: {
