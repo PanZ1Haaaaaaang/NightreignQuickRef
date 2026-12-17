@@ -1,0 +1,1 @@
+import{t as a}from"./react-vendor-Bjh50RZr.js";var e={framed:"_framed_mb78r_1"},r=a(),i=({src:a,size:i=18,className:t,alt:l="",loading:o,framed:s})=>a?(0,r.jsx)("img",{src:a,alt:l,width:i,height:i,className:s?[e.framed,t].filter(Boolean).join(" "):t,loading:o,decoding:"lazy"===o?"async":void 0,style:{objectFit:"contain",flexShrink:0}}):null;export{i as t};

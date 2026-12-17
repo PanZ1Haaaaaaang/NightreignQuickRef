@@ -1,0 +1,1 @@
+import{n as a,t as e}from"./weapons-C9Js8DXS.js";import{t}from"./GameIcon-CRQvAvun.js";import{t as r}from"./react-vendor-Bjh50RZr.js";var s="_weaponImage_13f9n_1",n=r(),o={title:"图片",key:"image",width:72,align:"center",render:r=>r.split("\n").map(r=>{const o=a[r]?.iconId,i=o&&e(o);return i?(0,n.jsx)(t,{className:s,src:i,alt:r,size:40,loading:"lazy"},r):"—"})};export{o as t};
