@@ -464,3 +464,14 @@ body[tomato-theme='dark']
   justify-content: center;
   gap: 3px;
 }
+
+.mixedMagic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mixedMagic img {
+  border-radius: 50%;
+  background: #101e33;
+}

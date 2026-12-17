@@ -17,7 +17,9 @@ import { abilityPointOf, CHARACTER_STATS } from '@/assets/icons/attributes';
 import { findCharacterLevel } from '@/features/nightfarers/levels';
 import AbilityIcon from '@/components/common/AbilityIcon';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
+import GameIcon from '@/components/common/GameIcon';
 import { damageTypeOf } from '@/assets/icons/damage';
+import { mixedMagicIconOf } from '@/assets/icons/mixedMagic';
 import RoundtableCharacters from './RoundtableCharacters';
 import ScholarKnowledge from './ScholarKnowledge';
 import NightfarerSkills from './NightfarerSkills';
@@ -558,7 +560,19 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
       align: 'center' as const,
       render: (_: string, record: MagicMove) => renderAttrIcons(record['属性痕'] || ''),
     },
-    { title: '混合魔法', dataIndex: '混合魔法', key: 'mixedMagic', width: '12%', align: 'center' as const },
+    {
+      title: '混合魔法',
+      dataIndex: '混合魔法',
+      key: 'mixedMagic',
+      width: 144,
+      align: 'center' as const,
+      render: (name: string, record: MagicMove) => (
+        <span className={styles.mixedMagic}>
+          <GameIcon src={mixedMagicIconOf(record['属性痕'])} size={32} loading="lazy" />
+          {name}
+        </span>
+      ),
+    },
     { title: '总伤害', dataIndex: '总伤害', key: 'totalDamage', width: '9%', align: 'center' as const },
     { title: '持续时间', dataIndex: '持续时间', key: 'duration', width: '9%', align: 'center' as const },
     {
