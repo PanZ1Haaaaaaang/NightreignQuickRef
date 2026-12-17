@@ -2,7 +2,7 @@
 
 // 构建时注入
 declare const __BUILD_TIME__: string;
-declare const __WEAPON_ICON_IDS__: Readonly<Partial<Record<string, number>>>;
+declare const __WEAPON_REFERENCES__: Readonly<Partial<Record<string, { iconId: number; familyId?: number }>>>;
 
 declare module '*.png' {
   const src: string;

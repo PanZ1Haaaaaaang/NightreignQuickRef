@@ -9,6 +9,7 @@ import { statusTypeIn } from '@/assets/icons/status';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import StatusIcon from '@/components/common/StatusIcon';
+import WeaponName from '@/components/common/WeaponName';
 import { useNightfarerLevel15 } from '@/features/nightfarers/useNightfarerLevel15';
 import ScalingCurveButton from '@/components/common/ScalingCurveButton';
 import { curvePercent, weaponCurves } from '@/features/weapons/weaponCurves';
@@ -119,7 +120,7 @@ const weaponColumns: TableColumnsType<AilmentWeaponRow> = [
 ];
 
 const listColumns: TableColumnsType<{ name: string; value: string }> = [
-  { title: '武器', dataIndex: 'name', key: 'name', width: '40%' },
+  { title: '武器', dataIndex: 'name', key: 'name', width: '40%', render: (name: string) => <WeaponName name={name} /> },
   {
     title: '异常值（基础）',
     dataIndex: 'value',

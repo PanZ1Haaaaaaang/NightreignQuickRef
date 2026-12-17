@@ -6,6 +6,7 @@ import { DEFAULT_TABLE_PAGE_SIZE } from '@/config/tablePagination';
 import { TERRAIN_CONFIG, type TerrainKey } from '@/config/terrainConfig';
 import enemyDropPools from '@/data/zh-CN/enemy-drop-pools.json';
 import { usePagination } from '@/hooks/usePagination';
+import WeaponName from '@/components/common/WeaponName';
 import type { EnemyDropPoolsData, EnemyEquipmentRoll } from '@/types';
 import { DISCOVERY_BASE, discoveryRollProbabilities } from './discoveryConfig';
 import styles from './dropPoolView.module.css';
@@ -84,7 +85,7 @@ const EquipmentRolls = ({
                     ) : (
                       <Flex wrap align="center" gap={4}>
                         <Tag color={rarity?.color}>{outcome.pool ? outcome.name : rarity?.label}</Tag>
-                        {!outcome.pool && <Text>{outcome.name}</Text>}
+                        {!outcome.pool && <WeaponName name={outcome.name} />}
                         {showCursedVersion && outcome.cursedPoolItemId && <Tag color="red">有红色版</Tag>}
                       </Flex>
                     )}

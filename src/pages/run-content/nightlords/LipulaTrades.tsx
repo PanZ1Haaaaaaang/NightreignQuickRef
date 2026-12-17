@@ -4,6 +4,7 @@ import type { ColumnsType } from 'antd/es/table';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import Panel from '@/components/common/Panel';
 import TalismanName from '@/components/common/TalismanName';
+import WeaponName from '@/components/common/WeaponName';
 import lipulaTradesJson from '@/data/zh-CN/lipula-trades.json';
 import { getLipulaOption } from '@/features/nightfarers/lipula';
 import type { NightfarerStats } from '@/types';
@@ -20,6 +21,7 @@ interface LipulaTrade {
   key: string;
   desire: string;
   effect: string;
+  grantsWeapon?: boolean;
   stats?: NightfarerStats;
   buff?: LipulaBuff;
 }
@@ -40,7 +42,7 @@ const lipulaColumns: ColumnsType<LipulaTrade> = [
     title: '利普拉的交易',
     dataIndex: 'desire',
     key: 'desire',
-    width: 220,
+    width: 'clamp(112px, 16vw, 220px)',
     align: 'center',
     render: (text) => <strong>{text}</strong>,
     fixed: 'left',
@@ -53,6 +55,15 @@ const lipulaColumns: ColumnsType<LipulaTrade> = [
     render: (text: string, record) => (
       <div>
         <div>{text}</div>
+        {record.grantsWeapon && (
+          <ul className={styles.weaponPool}>
+            {lipulaTradesJson.weaponPool.map((name) => (
+              <li key={name}>
+                <WeaponName name={name} />
+              </li>
+            ))}
+          </ul>
+        )}
         {record.stats ? (
           <div className={styles.lipulaStatsBlock}>
             <div className={styles.lipulaStatsLabel}>15 级能力点示例</div>

@@ -53,13 +53,17 @@
 
 .twoCol {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 16px;
   align-items: start;
 }
 
 .twoCol .heading {
   margin-top: 12px;
+}
+
+.twoCol :global(.ant-table) {
+  min-width: 0;
 }
 
 .source {

@@ -1,0 +1,25 @@
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.name > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+a.name {
+  color: var(--theme-primary);
+}
+
+:global(.ant-tag) .name {
+  color: inherit;
+}
+
+a.name:is(:hover, :focus-visible) > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

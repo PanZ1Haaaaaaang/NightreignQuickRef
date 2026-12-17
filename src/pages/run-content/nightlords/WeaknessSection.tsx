@@ -11,6 +11,7 @@ import PagedTable from '@/components/common/PagedTable';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import GameIcon from '@/components/common/GameIcon';
 import StatusIcon from '@/components/common/StatusIcon';
+import WeaponName from '@/components/common/WeaponName';
 import { mergeAdjacentCells, renderNightlordName } from './nightlordTableColumns';
 import styles from './weaknessSection.module.css';
 
@@ -30,6 +31,7 @@ interface BossWeaknessRow {
 
 interface BuildupRow {
   name: string;
+  weapon?: string;
   attr: string;
   value: string;
 }
@@ -160,12 +162,18 @@ const BuildupTable: React.FC<{
       const { name } = attributeParts(row.attr);
       if (selected && !selected.has(name)) return false;
       if (!search) return true;
-      return [row.name, row.attr, name, row.value].some((value) => value.includes(search));
+      return [row.name, row.weapon, row.attr, name, row.value].some((value) => value?.includes(search));
     });
   }, [rows, search, damageTypes]);
 
   const columns: TableColumnsType<BuildupRow> = [
-    { title: '名称', dataIndex: 'name', key: 'name', width: '32%' },
+    {
+      title: '名称',
+      dataIndex: 'name',
+      key: 'name',
+      width: '32%',
+      render: (name: string, { weapon }) => (weapon ? <WeaponName name={weapon} label={name} /> : name),
+    },
     {
       title: '属性',
       dataIndex: 'attr',

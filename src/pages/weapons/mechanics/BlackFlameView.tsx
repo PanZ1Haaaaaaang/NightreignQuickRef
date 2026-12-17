@@ -1,11 +1,14 @@
 import React from 'react';
 import { Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
+import WeaponName from '@/components/common/WeaponName';
 import flameJson from '@/data/zh-CN/black-flame.json';
 import type { BlackFlameData, BlackFlameMaxHpRow, BlackFlameRow, BossHpEffectRow } from '@/types';
 import styles from './blackFlameView.module.css';
 
 const DATA = flameJson as unknown as BlackFlameData;
+
+const BLESSING_SUFFIX = '·庇佑';
 
 const BlackFlameView: React.FC = () => {
   const columns: TableColumnsType<BlackFlameRow> = [
@@ -21,6 +24,12 @@ const BlackFlameView: React.FC = () => {
       dataIndex: 'name',
       key: 'name',
       width: '22%',
+      render: (name: string) =>
+        name.endsWith(BLESSING_SUFFIX) ? (
+          <WeaponName name={name.slice(0, -BLESSING_SUFFIX.length)} label={name} />
+        ) : (
+          name
+        ),
     },
     {
       title: '类型',

@@ -5,6 +5,8 @@ import type { ColumnsType } from 'antd/es/table';
 import { SearchOutlined } from '@ant-design/icons';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
+import WeaponName from '@/components/common/WeaponName';
+import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import merchantJson from '@/data/zh-CN/merchants.json';
 import styles from './merchantView.module.css';
@@ -67,6 +69,10 @@ const merchantData = merchantJson as unknown as MerchantData;
 
 // 去掉武器名后的变体括注（如「志留亚的树矛(强化防御反击)」→「志留亚的树矛」）
 const stripVariant = (name: string): string => name.replace(/[（(][^（(）)]*[）)]/g, '').trim();
+
+const MerchantWeapon = ({ name, effect }: { name: string; effect?: string | null }) => (
+  <WeaponName name={stripVariant(name)} label={effect ? `${name}（${effect}）` : name} />
+);
 
 // 商人编号 -> 大空洞金武组（每个普通商人都固定对应一组，来自源表「快速检索」的权威映射）
 const MERCHANT_HOLLOW_LINKS: Record<string, HollowRow> = {};
@@ -274,10 +280,17 @@ const WeaponSection: React.FC<{
         const content = (
           <div style={{ maxWidth: 320, fontSize: 12, lineHeight: 1.6 }}>
             <div style={{ fontWeight: 600, marginBottom: 4 }}>大空洞金武商店必定出售：</div>
-            <div>
-              {link.goldenItems.map((item) => `${item.name}${item.effect ? `（${item.effect}）` : ''}`).join('、')}
+            <div className={styles.weapons}>
+              {link.goldenItems.map((item) => (
+                <MerchantWeapon key={item.name} name={item.name} effect={item.effect} />
+              ))}
             </div>
-            <div style={{ color: '#8c8c8c', marginTop: 6 }}>触发武器：{link.smallWeapons.join('、')}</div>
+            <div className={styles.weapons}>
+              触发武器
+              {link.smallWeapons.map((name) => (
+                <MerchantWeapon key={name} name={name} />
+              ))}
+            </div>
           </div>
         );
         return (
@@ -296,7 +309,14 @@ const WeaponSection: React.FC<{
         );
       },
     },
-    { title: '物品名称', dataIndex: 'name', key: 'name', width: 170 },
+    { ...weaponImageColumn, dataIndex: 'name' },
+    {
+      title: '武器名称',
+      dataIndex: 'name',
+      key: 'name',
+      width: 170,
+      render: (name: string) => <WeaponName name={name} showIcon={false} />,
+    },
     {
       title: '武器质变',
       dataIndex: 'affinity',
@@ -526,11 +546,13 @@ const HollowLegendarySection: React.FC<{
     {
       title: '小商店武器',
       key: 'smallWeapons',
-      width: 340,
+      width: '26%',
       render: (_value, record) => (
         <div>
-          {record.smallWeapons.map((weapon, index) => (
-            <div key={index}>{weapon}</div>
+          {record.smallWeapons.map((name) => (
+            <div key={name}>
+              <MerchantWeapon name={name} />
+            </div>
           ))}
         </div>
       ),
@@ -539,19 +561,16 @@ const HollowLegendarySection: React.FC<{
       title: '金商店对应武器 / 效果',
       key: 'goldenItems',
       render: (_value, record) => (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-          {record.goldenItems.map((item, index) => {
-            const label = `${item.name}${item.effect ? `（${item.effect}）` : ''}`;
-            return item.highlighted ? (
-              <Tag key={index} color="red" style={{ marginInlineEnd: 0, fontWeight: 600 }}>
-                {label}
-              </Tag>
-            ) : (
-              <Tag key={index} style={{ marginInlineEnd: 0 }}>
-                {label}
-              </Tag>
-            );
-          })}
+        <div className={styles.weapons}>
+          {record.goldenItems.map((item) => (
+            <Tag
+              key={item.name}
+              color={item.highlighted ? 'red' : undefined}
+              style={{ marginInlineEnd: 0, fontWeight: item.highlighted ? 600 : undefined }}
+            >
+              <MerchantWeapon name={item.name} effect={item.effect} />
+            </Tag>
+          ))}
         </div>
       ),
     },
@@ -572,9 +591,10 @@ const HollowLegendarySection: React.FC<{
           showSearch
           placeholder="选择普通商人出售的武器 → 查看必定刷出的金武"
           options={options}
+          optionRender={({ data }) => <WeaponName name={stripVariant(data.value)} label={data.label} link={false} />}
           value={activeFocus?.label ?? null}
           onChange={(value) => onFocusChange(value ? { label: value, base: stripVariant(value) } : null)}
-          style={{ width: 400 }}
+          style={{ width: 400, maxWidth: '100%' }}
         />
         {focus && <Button onClick={() => onFocusChange(null)}>清除</Button>}
       </div>
@@ -584,15 +604,17 @@ const HollowLegendarySection: React.FC<{
           showIcon
           style={{ marginBottom: 16 }}
           title={selectedMerchantNo && !focus ? `${selectedMerchantNo} 联动结果` : '联动结果'}
-          description={
-            <div style={{ whiteSpace: 'pre-line' }}>
-              {focusRows
-                .map(
-                  (row) => `${row.smallWeapons.join(' / ')} → ${row.goldenItems.map((item) => item.name).join('、')}`,
-                )
-                .join('\n')}
+          description={focusRows.map((row) => (
+            <div key={row.smallWeapons.join('/')} className={styles.weapons}>
+              {row.smallWeapons.map((name) => (
+                <MerchantWeapon key={name} name={name} />
+              ))}
+              <span>→</span>
+              {row.goldenItems.map(({ name }) => (
+                <MerchantWeapon key={name} name={name} />
+              ))}
             </div>
-          }
+          ))}
         />
       )}
       <Table<HollowRow>
@@ -601,7 +623,8 @@ const HollowLegendarySection: React.FC<{
         rowKey={(_record, index) => String(index)}
         size="small"
         bordered
-        scroll={{ x: 'max-content' }}
+        tableLayout="fixed"
+        scroll={{ x: 800 }}
         pagination={false}
         onRow={(_record, index) => {
           if (!matchedIndexes) return {};

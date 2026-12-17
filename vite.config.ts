@@ -5,12 +5,13 @@ import weaponPanel from './src/data/zh-CN/weapon-panel.json' with { type: 'json'
 // GitHub Pages 部署在子路径，Vercel 部署在根路径
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
 
-// 质变和战技资料表只需要基础武器的图标编号，避免在浏览器里加载整份面板参数。
-const weaponIconIds = Object.fromEntries(
-  Object.entries(weaponPanel.weapons)
-    .filter(([id, weapon]) => Number(id) === weapon.familyId)
-    .map(([, weapon]) => [weapon.name, weapon.iconId]),
-);
+// 资料页只需要图标和图鉴链接，避免在浏览器里加载整份面板参数。
+const weaponReferences: Record<string, { iconId: number; familyId?: number }> = {};
+for (const [id, { name, familyId, iconId }] of Object.entries(weaponPanel.weapons)) {
+  if (Number(id) !== familyId) continue;
+  // 隐士的手杖、指头圣印记各有两个同名家族，只有名字时只显示共用图标。
+  weaponReferences[name] = weaponReferences[name] ? { iconId } : { iconId, familyId };
+}
 
 // 第三方依赖分包规则（Vite 8 基于 Rolldown，manualChunks 只接受函数形式）
 const vendorGroups: Array<{ name: string; test: RegExp }> = [
@@ -30,7 +31,7 @@ export default defineConfig({
   },
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-    __WEAPON_ICON_IDS__: JSON.stringify(weaponIconIds),
+    __WEAPON_REFERENCES__: JSON.stringify(weaponReferences),
   },
   build: {
     rolldownOptions: {

@@ -1,3 +1,14 @@
+.weapons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.weapons + .weapons {
+  margin-top: 6px;
+}
+
 @media (max-width: 999px) {
   .weaponTable :global(.ant-table) {
     min-width: 0;

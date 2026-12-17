@@ -29,6 +29,10 @@ export const ROADMAP_TODO: RoadmapTodoGroup[] = [
     items: ['风暴管束者'],
   },
   {
+    page: '夜王数据',
+    items: ['确认罪人学者配置三'],
+  },
+  {
     page: '机制',
     items: ['大盾数值待核对、双手举盾是否降低耗精'],
   },
