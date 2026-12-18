@@ -12,17 +12,17 @@ import styles from './blackFlameView.module.css';
 const DATA = flameJson as unknown as BlackFlameData;
 
 const BLESSING_SUFFIX = '·庇佑';
-const weaponArts: Readonly<Record<string, string>> = {
-  玛利喀斯的黑剑·战技: '命定之死',
-  狩猎神祇大剑·战技: '女王黑焰',
-  石像鬼黑剑·战技: '尸蜡斩击',
-  黑刀·战技: '死亡刀刃',
-};
+const weaponArts: ReadonlyMap<string, string> = new Map([
+  ['玛利喀斯的黑剑·战技', '命定之死'],
+  ['狩猎神祇大剑·战技', '女王黑焰'],
+  ['石像鬼黑剑·战技', '尸蜡斩击'],
+  ['黑刀·战技', '死亡刀刃'],
+]);
 
 const renderSource = (name: string) => {
   if (name.endsWith(BLESSING_SUFFIX)) return <WeaponName name={name.slice(0, -BLESSING_SUFFIX.length)} label={name} />;
   if (name.startsWith('祷告-')) return <SpellName name={name.slice(3)} label={name} />;
-  const art = name.startsWith('战技-') ? name.slice(3) : weaponArts[name];
+  const art = name.startsWith('战技-') ? name.slice(3) : weaponArts.get(name);
   return art ? <WeaponArtName name={art} label={name} /> : name;
 };
 
