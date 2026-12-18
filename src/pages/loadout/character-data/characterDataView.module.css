@@ -114,6 +114,52 @@ body[tomato-theme='dark'] .cardItem .cardBody {
   transition: all var(--transition-normal);
 }
 
+.characterAttributesTable .profileLink {
+  padding-inline: 0;
+}
+
+.profileTitle {
+  gap: var(--spacing-sm);
+  font-size: 18px;
+}
+
+.profileBody {
+  margin-block: var(--spacing-md);
+  line-height: 1.8;
+}
+
+.profileBody p {
+  margin: 0;
+  /* 切换角色时保持翻页按钮位置稳定，长文本仍可自然撑开。 */
+  min-height: 2lh;
+}
+
+@media (max-width: 490px) {
+  .profileBody p {
+    min-height: 3lh;
+  }
+}
+
+.profileNav button {
+  min-width: 7em;
+}
+
+.profileCombat {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--panel-bg);
+}
+
+.profileCombat strong {
+  color: var(--theme-primary);
+  margin-right: var(--spacing-sm);
+}
+
+.profileCombat p {
+  margin-block: var(--spacing-xs) var(--spacing-sm);
+}
+
 /* 表格行选择动画 */
 .characterAttributesTable :global(.ant-table-tbody) > tr {
   transition: background-color var(--transition-normal);

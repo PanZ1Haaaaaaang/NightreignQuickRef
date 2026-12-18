@@ -259,14 +259,22 @@ export const typeColorMap: Record<string, string> = {
 
 // ===== 渡夜者等级与属性 =====
 
-/** 角色成长数据；站内逐级文件使用「等级」，兼容旧数据的 level 键。 */
+/** src/data/character-info 中每一级的能力点与能力值。 */
 export interface CharacterLevelData {
-  等级?: number;
-  level?: number;
+  等级: number;
+  生命力: number;
+  集中力: number;
+  耐力: number;
+  力气: number;
+  灵巧: number;
+  智力: number;
+  信仰: number;
+  感应: number;
+  总点数: number;
+  增加点数: number;
   HP: number;
   FP: number;
   ST: number;
-  [key: string]: string | number | undefined;
 }
 
 export type CharacterDetailData = Partial<Record<NightfarerName, CharacterLevelData[]>>;

@@ -37,19 +37,19 @@ const growthOrder: NightfarerName[] = [
 ];
 
 export const findCharacterLevel = (rows: CharacterLevelData[] | undefined, level: number) =>
-  rows?.find((row) => (row.等级 ?? row.level) === level);
+  rows?.find((row) => row.等级 === level);
 
 export const readNightfarerStats = (row: CharacterLevelData | undefined): NightfarerStats | undefined => {
   if (!row) return undefined;
   const stats = {
-    生命: Number(row.生命力),
-    集中: Number(row.集中力),
-    耐力: Number(row.耐力),
-    力气: Number(row.力气),
-    灵巧: Number(row.敏捷 ?? row.灵巧),
-    智力: Number(row.智力),
-    信仰: Number(row.信仰),
-    感应: Number(row.感应),
+    生命: row.生命力,
+    集中: row.集中力,
+    耐力: row.耐力,
+    力气: row.力气,
+    灵巧: row.灵巧,
+    智力: row.智力,
+    信仰: row.信仰,
+    感应: row.感应,
   };
   return Object.values(stats).every(Number.isFinite) ? stats : undefined;
 };

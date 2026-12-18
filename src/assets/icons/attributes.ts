@@ -26,13 +26,10 @@ export const CHARACTER_STATS = {
   ST: { label: '精力', icon: ABILITY_POINTS.耐力.icon },
 };
 
-// 兼容逐级数据与属性评级表的原始字段名。
+// 等级成长表中的能力点名称对应站内计算用的属性键。
 const POINT_ALIASES: Partial<Record<string, NightfarerStat>> = {
   生命力: '生命',
   集中力: '集中',
-  专注: '集中',
-  力量: '力气',
-  敏捷: '灵巧',
 };
 
 export const abilityPointOf = (key: string): NightfarerStat | undefined => {

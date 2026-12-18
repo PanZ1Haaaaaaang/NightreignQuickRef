@@ -18,6 +18,9 @@ export interface EnhancementCategory {
 }
 
 export interface CharacterState {
+  角色介绍: string;
+  战斗特点: string;
+  擅长武器: string;
   [key: string]: string;
 }
 

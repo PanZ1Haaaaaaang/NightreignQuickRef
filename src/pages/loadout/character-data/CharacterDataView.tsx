@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { Typography, Table, Tabs, Divider } from 'antd';
+import { Button, Typography, Table, Tabs, Divider } from 'antd';
 import type { PageTabProps } from '@/config/navigationConfig';
 import type { ColumnsType, TableProps } from 'antd/es/table';
 import { Radar } from '@ant-design/plots';
@@ -7,7 +7,7 @@ import { LeftOutlined, RightOutlined, TeamOutlined } from '@ant-design/icons';
 import { throttle } from 'lodash';
 import { getCurrentTheme } from '@/utils/themeUtils';
 import styles from './characterDataView.module.css';
-import DataManager from '@/utils/dataManager';
+import DataManager, { type CharacterData, type MagicMove } from '@/utils/dataManager';
 import DataSourceTooltip from '@/components/DataSourceTooltip';
 import DodgeFramesComparison from './DodgeFramesComparison';
 import TeardropConversion from './TeardropConversion';
@@ -23,9 +23,29 @@ import { mixedMagicIconOf } from '@/assets/icons/mixedMagic';
 import RoundtableCharacters from './RoundtableCharacters';
 import ScholarKnowledge from './ScholarKnowledge';
 import NightfarerSkills from './NightfarerSkills';
+import NightfarerProfileModal from './NightfarerProfileModal';
 import ExecutorParry from './ExecutorParry';
 
 const { Title, Text } = Typography;
+
+// 游戏内的能力值评级使用血量、专注值和精力，等级成长表则列出对应的能力点。
+const GRADE_ATTRIBUTES = (['HP', 'FP', 'ST', '力气', '灵巧', '智力', '信仰', '感应'] as const).map((stat) => ({
+  stat,
+  label: CHARACTER_STATS[stat].label,
+}));
+
+const LEVEL_ATTRIBUTES = [
+  '生命力',
+  '集中力',
+  '耐力',
+  '力气',
+  '灵巧',
+  '智力',
+  '信仰',
+  '感应',
+  '总点数',
+  '增加点数',
+] as const;
 
 const abilityPointTitle = (name: string) => {
   const stat = abilityPointOf(name);
@@ -37,9 +57,6 @@ interface DataState {
   characterStatesData: CharacterData[];
   loading: boolean;
 }
-
-// 导入 MagicMove 接口
-import type { MagicMove } from '@/utils/dataManager';
 
 // 角色详细数据行类型
 interface CharacterDetailRow {
@@ -71,16 +88,6 @@ const useChartMountWhenVisible = (active: boolean) => {
   }, [active]);
   return mounted;
 };
-
-// 角色属性接口定义
-interface CharacterState {
-  [key: string]: string;
-}
-
-// 角色数据接口定义
-interface CharacterData {
-  [characterName: string]: CharacterState;
-}
 
 // G2 默认分类色板（与 light/dark 主题的 category10 一致）
 const RADAR_COLORS = [
@@ -187,7 +194,9 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
   // 顶部与底部表格页脚
   const topTablesFooter = () => <div className="footer-text">血量、专注值、精力与局内等级成长</div>;
   const bottomTablesFooter = () => <div className="footer-text">局内等级/艾尔登法环本体等级</div>;
-  const characterAttributesFooter = () => <div className="footer-text">提示：可勾选多个角色进行对比</div>;
+  const characterAttributesFooter = () => (
+    <div className="footer-text">点击角色名查看介绍，勾选多位角色对比能力值。</div>
+  );
 
   // 从DataManager获取数据并加载JSON数据
   useEffect(() => {
@@ -211,12 +220,6 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
         const fpRows: CharacterDetailRow[] = [];
         const stRows: CharacterDetailRow[] = [];
 
-        // 统一获取属性列（排除 HP/FP/ST/等级）
-        const firstCharacterWithData = Object.values(characterDetailData).find((rows) => rows.length > 0);
-        const attributeKeys = firstCharacterWithData
-          ? Object.keys(firstCharacterWithData[0]).filter((key) => !['HP', 'FP', 'ST', '等级', 'level'].includes(key))
-          : [];
-
         // 构建等级视图：每个等级一个 Tab，行=角色，列=各属性
         for (let lv = 1; lv <= 15; lv++) {
           const levelColumns: ColumnsType<CharacterDetailRow> = [
@@ -239,7 +242,7 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
                 </span>
               ),
             },
-            ...attributeKeys.map((attrKey) => ({
+            ...LEVEL_ATTRIBUTES.map((attrKey) => ({
               title:
                 attrKey === '增加点数' ? (
                   <span>{`Lv${lv - 1} → Lv${lv}`} 增加点数</span>
@@ -273,7 +276,7 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
             if (Array.isArray(characterLevels) && characterLevels.length > 0) {
               const levelData = findCharacterLevel(characterLevels, lv);
               const row: CharacterDetailRow = { character: characterName };
-              attributeKeys.forEach((attrKey) => {
+              LEVEL_ATTRIBUTES.forEach((attrKey) => {
                 row[attrKey] = levelData?.[attrKey] ?? '';
               });
               rowsAtLevel.push(row);
@@ -290,7 +293,7 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
         // 提取 HP/FP/ST 数据：按等级聚合到 Lv1..Lv15
         Object.entries(characterDetailData).forEach(([characterName, characterData]) => {
           if (characterData && Array.isArray(characterData) && characterData.length > 0) {
-            const buildRow = (statKey: string): CharacterDetailRow => {
+            const buildRow = (statKey: 'HP' | 'FP' | 'ST'): CharacterDetailRow => {
               const row: CharacterDetailRow = { character: characterName };
               for (let lv = 1; lv <= 15; lv++) {
                 row[`Lv${lv}`] = findCharacterLevel(characterData, lv)?.[statKey] ?? '';
@@ -322,11 +325,8 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
   }, []);
 
   const characterData: CharacterData = useMemo(() => data.characterStatesData[0] || {}, [data.characterStatesData]);
-  const getAttributeNames = () => {
-    const firstCharacter = Object.values(characterData)[0];
-    return firstCharacter ? Object.keys(firstCharacter) : [];
-  };
   const characterNames = Object.keys(characterData);
+  const [profileName, setProfileName] = useState<string>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>(['追踪者', '女爵', '送葬者']);
   const [currentTheme, setCurrentTheme] = useState<'light' | 'dark'>(getCurrentTheme());
   const [chartKey, setChartKey] = useState(0);
@@ -429,67 +429,54 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
       width: 84,
       fixed: 'left',
       align: 'center' as const,
-      render: (text: string) => (
-        <Text style={{ color: 'var(--color-text-1)' }}>
-          <CharacterAvatar name={text} size={16} />
-        </Text>
+      render: (name: string) => (
+        <Button
+          type="link"
+          size="small"
+          className={styles.profileLink}
+          aria-label={`查看${name}的角色介绍`}
+          aria-haspopup="dialog"
+          onClick={() => setProfileName(name)}
+        >
+          <CharacterAvatar name={name} size={16} />
+        </Button>
       ),
     },
-    // 动态生成属性列（排除"擅长武器"）
-    ...getAttributeNames()
-      .filter((attribute) => attribute !== '擅长武器')
-      .map((attribute) => ({
-        title: abilityPointTitle(attribute),
-        dataIndex: attribute,
-        key: attribute,
-        width: 46,
-        align: 'center' as const,
-        render: (value: string) => {
-          // 根据等级获取对应的样式类
-          const getValueClass = (value: string) => {
-            switch (value) {
-              case 'S':
-                return `${styles.characterAttributeValue} ${styles.sRank}`;
-              case 'A':
-                return `${styles.characterAttributeValue} ${styles.aRank}`;
-              case 'B':
-                return `${styles.characterAttributeValue} ${styles.bRank}`;
-              case 'C':
-                return `${styles.characterAttributeValue} ${styles.cRank}`;
-              case 'D':
-                return `${styles.characterAttributeValue} ${styles.dRank}`;
-              default:
-                return `${styles.characterAttributeValue} ${styles.default}`;
-            }
-          };
+    ...GRADE_ATTRIBUTES.map(({ stat, label }) => ({
+      title: <CharacterStatLabel stat={stat} />,
+      dataIndex: label,
+      key: stat,
+      width: 46,
+      align: 'center' as const,
+      render: (value: string) => {
+        // 根据等级获取对应的样式类
+        const getValueClass = (value: string) => {
+          switch (value) {
+            case 'S':
+              return `${styles.characterAttributeValue} ${styles.sRank}`;
+            case 'A':
+              return `${styles.characterAttributeValue} ${styles.aRank}`;
+            case 'B':
+              return `${styles.characterAttributeValue} ${styles.bRank}`;
+            case 'C':
+              return `${styles.characterAttributeValue} ${styles.cRank}`;
+            case 'D':
+              return `${styles.characterAttributeValue} ${styles.dRank}`;
+            default:
+              return `${styles.characterAttributeValue} ${styles.default}`;
+          }
+        };
 
-          return (
-            <Text className={getValueClass(value)} strong>
-              {value}
-            </Text>
-          );
-        },
-      })),
+        return (
+          <Text className={getValueClass(value)} strong>
+            {value}
+          </Text>
+        );
+      },
+    })),
   ];
 
-  // 生成表格数据
-  const generateTableData = () => {
-    const attributeNames = getAttributeNames();
-    const tableAttributes = attributeNames.filter((attribute) => attribute !== '擅长武器');
-
-    return characterNames.map((characterName) => {
-      const rowData: { key: string; character: string; [key: string]: string } = {
-        key: characterName,
-        character: characterName,
-      };
-
-      tableAttributes.forEach((attribute) => {
-        rowData[attribute] = characterData[characterName]?.[attribute] || '-';
-      });
-
-      return rowData;
-    });
-  };
+  const gradeRows = characterNames.map((name) => ({ ...characterData[name], key: name, character: name }));
 
   // 将字母等级转换为数值（用于雷达图）
   const gradeToPosition = (grade: string) => {
@@ -500,14 +487,6 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
   // 处理雷达图数据（使用useMemo避免不必要的重计算）
   const radarData = useMemo(() => {
     const result: Array<{ item: string; type: string; score: number; level: string; value: string }> = [];
-    const firstCharacter = Object.values(characterData)[0];
-    const attributes = firstCharacter ? Object.keys(firstCharacter) : [];
-
-    // 过滤掉"擅长武器"属性，只保留需要在雷达图上展示的属性
-    const radarAttributes = attributes.flatMap((attr) => {
-      const stat = abilityPointOf(attr);
-      return stat ? [{ attr, label: CHARACTER_STATS[stat].label }] : [];
-    });
 
     // 只显示选中的角色
     const charactersToShow = selectedRowKeys.map((key) => key.toString());
@@ -515,8 +494,8 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
     // 为每个角色的每个属性创建雷达图数据点
     charactersToShow.forEach((character) => {
       if (characterData[character]) {
-        radarAttributes.forEach(({ attr, label }) => {
-          const level = characterData[character][attr];
+        GRADE_ATTRIBUTES.forEach(({ label }) => {
+          const level = characterData[character][label];
           result.push({
             item: label,
             type: character,
@@ -530,16 +509,6 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
 
     return result;
   }, [characterData, selectedRowKeys]);
-
-  // 获取雷达图属性列表（用于空状态显示）
-  const radarAttributes = useMemo(() => {
-    const attributes = getAttributeNames();
-    return attributes.flatMap((attr) => {
-      const stat = abilityPointOf(attr);
-      return stat ? [CHARACTER_STATS[stat].label] : [];
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [characterData]);
 
   // 隐士出招表列定义
   const renderAttrIcons = (mark: string) => (
@@ -655,7 +624,7 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
                           <Table
                             rowSelection={rowSelection}
                             columns={columns}
-                            dataSource={generateTableData()}
+                            dataSource={gradeRows}
                             rowKey="key"
                             pagination={false}
                             size="small"
@@ -665,6 +634,11 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
                             // style={{ height: '350px' }}
                             style={{ wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}
                             footer={characterAttributesFooter}
+                          />
+                          <NightfarerProfileModal
+                            name={profileName}
+                            characters={characterData}
+                            onChange={setProfileName}
                           />
                         </div>
 
@@ -792,8 +766,8 @@ const CharacterDataView: React.FC<PageTabProps> = ({ activeSubTab: activeCharTab
                             >
                               <Radar
                                 key={`radar-empty-${chartKey}`}
-                                data={radarAttributes.map((attr) => ({
-                                  item: attr,
+                                data={GRADE_ATTRIBUTES.map(({ label }) => ({
+                                  item: label,
                                   type: '',
                                   score: 0,
                                 }))}
