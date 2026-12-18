@@ -7,6 +7,7 @@ import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import SkillLabel from '@/components/common/SkillLabel';
 import StatusIcon from '@/components/common/StatusIcon';
 import { HitBonusDetails, HitBonusTags } from '@/components/common/WeaponHitBonuses';
+import BlessingText from '@/components/common/BlessingText';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
 import { attackBonusHint } from '@/features/weapons/attackBonuses';
@@ -289,6 +290,7 @@ export default function WeaponSkillPreview({
   if (!skill) return <Empty description={relic ? '未找到遗物指定的战技' : '当前品质暂无可核验的战技来源'} />;
 
   const sample = getWeaponSkillSample(skill, familyId);
+  const note = sample?.note && <BlessingText text={sample.note} weapon={familyId} renderPlain={renderImpulseText} />;
   const comparing = sample?.hits?.find((hit) => hit.attackId === compareId);
   const rows = (sample?.hits ?? []).map((hit) => ({
     ...hit,
@@ -341,7 +343,7 @@ export default function WeaponSkillPreview({
       {sample?.buff ? (
         <>
           <SkillBuff buff={sample.buff} />
-          <p className={styles.notes}>{skill.note}</p>
+          <p className={styles.notes}>{note}</p>
         </>
       ) : rows.length > 0 ? (
         <>
@@ -397,14 +399,14 @@ export default function WeaponSkillPreview({
                 {dot.changeHpPoint}，持续 {dot.effectEndurance} 秒。连续命中的刷新与叠加待实测。
               </p>
             )}
-            {sample?.note && <p>{renderImpulseText(sample.note)}</p>}
+            {note && <p>{note}</p>}
             <p>
               参考攻击力按各命中段单独试算，使用 ×{WEAPON_REFERENCE_PANEL_RATE} 口径。目标减伤、取整及实战扣血待核验。
             </p>
           </div>
         </>
       ) : (
-        !skill.noSkill && <p className={styles.notes}>{sample?.note ?? '该武器可获得此战技，命中段与数值待核验。'}</p>
+        !skill.noSkill && <p className={styles.notes}>{note ?? '该武器可获得此战技，命中段与数值待核验。'}</p>
       )}
       {sample?.source && <p className={styles.notes}>{sample.source}</p>}
     </div>

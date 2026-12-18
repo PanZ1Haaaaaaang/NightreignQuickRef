@@ -64,7 +64,8 @@ const renderActionName = (name: string, { group, icon }: AggroRecord) => {
   if (group === 'misc') {
     const [source] = name.split('-');
     if (source === '风暴管束者') return <WeaponArtName name={source} label={name} />;
-    return <WeaponName name={weaponAliases[source] ?? source} label={name} />;
+    // 局内杂项中的传说武器行记录庇佑的命中段（处决爆火、雷云等）。
+    return <WeaponName name={weaponAliases[source] ?? source} label={name} blessing />;
   }
   if (group === 'spell' || group === 'incant') {
     return <SpellName name={name.split(/[·（(-]/)[0]} label={name} />;

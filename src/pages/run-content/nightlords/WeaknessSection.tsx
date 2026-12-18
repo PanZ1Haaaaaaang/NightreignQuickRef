@@ -183,7 +183,7 @@ const BuildupTable: React.FC<{
       key: 'name',
       width: '32%',
       render: (name: string, { weapon }) => {
-        if (weapon) return <WeaponName name={weapon} label={name} />;
+        if (weapon) return <WeaponName name={weapon} label={name} blessing />;
         const [action] = name.split('-');
         if (category === 'arts') {
           const variant = artWeapons[action];

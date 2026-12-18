@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import { Input, Table } from 'antd';
+import { useMemo, useState } from 'react';
+import { Input, Space, Table } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import AttackBonusButton from '@/components/common/AttackBonusButton';
+import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import { BlessingHitBonuses } from '@/components/common/WeaponHitBonuses';
+import WieldingPreview from '@/components/common/WieldingPreview';
 import { weaponImageColumn } from '@/components/common/weaponImageColumn';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { WEAPON_BLESSING_REFERENCE } from '@/config/dataSourceConfig';
@@ -18,7 +20,7 @@ const matchesBonus = (row: Blessing, name: string) =>
     (hit) => !('npc' in hit && hit.npc) && matchAttackBonuses(hit.subCategories).some((bonus) => bonus.name === name),
   );
 
-const columns: TableColumnsType<Blessing> = [
+const getColumns = (wielded: boolean): TableColumnsType<Blessing> => [
   { ...weaponImageColumn, dataIndex: 'name' },
   { title: '武器名称', dataIndex: 'name', width: 122 },
   {
@@ -28,7 +30,17 @@ const columns: TableColumnsType<Blessing> = [
     filters: [...new Set(rows.map((row) => row.类型))].map((value) => ({ text: value, value })),
     onFilter: (value, row) => row.类型 === value,
   },
-  { title: '庇佑', dataIndex: '特效', width: 124 },
+  {
+    title: '庇佑',
+    dataIndex: '特效',
+    width: 152,
+    render: (name, row) => (
+      <Space size={6}>
+        <EntryStatusIcon iconId={row.statusIconId} framed wielded={wielded} />
+        {name}
+      </Space>
+    ),
+  },
   {
     title: '作用',
     dataIndex: '作用',
@@ -52,6 +64,8 @@ const columns: TableColumnsType<Blessing> = [
 
 export default function WeaponBlessingView({ initialKeyword }: { initialKeyword: string }) {
   const [keyword, setKeyword] = useState(initialKeyword);
+  const [wielded, setWielded] = useState(true);
+  const columns = useMemo(() => getColumns(wielded), [wielded]);
   const search = keyword.trim();
   const results = rows.filter(
     (row) => row.name.includes(search) || row.特效.includes(search) || row.作用.includes(search),
@@ -70,6 +84,7 @@ export default function WeaponBlessingView({ initialKeyword }: { initialKeyword:
           className={styles.blessingSearch}
         />
         <AttackBonusButton />
+        <WieldingPreview wielded={wielded} onChange={setWielded} />
       </div>
       <Table
         className={styles.table}
@@ -79,7 +94,7 @@ export default function WeaponBlessingView({ initialKeyword }: { initialKeyword:
         pagination={false}
         size="small"
         bordered
-        scroll={{ x: 1210 + weaponImageColumn.width }}
+        scroll={{ x: 1238 + weaponImageColumn.width }}
         locale={{ emptyText: '没有匹配的武器或庇佑' }}
       />
       <p className={styles.blessingSource}>

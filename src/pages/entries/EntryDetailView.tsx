@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import type { PageTabProps } from '@/config/navigationConfig';
-import { Input, Select, Tabs, Tag, Spin, Button, Checkbox, Segmented, Space, Tooltip } from 'antd';
+import { Input, Select, Tabs, Tag, Spin, Button, Checkbox, Space, Tooltip } from 'antd';
 import { message } from '@/utils/feedback';
 import type { TableColumnsType, TableProps } from 'antd';
 import type { EntryData, ItemEffect } from '@/types';
@@ -18,6 +18,7 @@ import GoodsLabel from '@/components/common/GoodsLabel';
 import { MixedMagicName, SpellName, WeaponArtName } from '@/components/common/SkillName';
 import SpecialTerrainTag from '@/components/common/SpecialTerrainTag';
 import WeaponName from '@/components/common/WeaponName';
+import WieldingPreview from '@/components/common/WieldingPreview';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { DEEP_NIGHT_IN_GAME_TYPE_ORDER } from '@/config/entryTypeConfig';
 import { POTENTIAL_POOL_TAGS } from '@/config/potentialPoolConfig';
@@ -31,7 +32,7 @@ const renderEnhancementSkill = (type: string | undefined, label: string) => {
   const [name] = label.split('(');
   switch (type) {
     case '庇佑':
-      return <WeaponName name={name} label={label} />;
+      return <WeaponName name={name} label={label} blessing />;
     case '战技':
       return <WeaponArtName name={name.split('战技')[0]} label={label} />;
     case '魔法':
@@ -343,7 +344,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
   const [sortedInfo, setSortedInfo] = useState<Sorts>({});
   // 是否展示未实装词条（默认不展示）
   const [showNotImplemented, setShowNotImplemented] = useState(false);
-  const [wieldingPreview, setWieldingPreview] = useState('已握持');
+  const [wielded, setWielded] = useState(true);
   const [data, setData] = useState<DataState>({
     outsiderEntries: [],
     talismanEntries: [],
@@ -603,7 +604,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
           <EntryStatusIcon
             iconId={record.statusIconId}
             framed={framed}
-            wielded={record.requiresWielding ? wieldingPreview === '已握持' : undefined}
+            wielded={record.requiresWielding ? wielded : undefined}
           />
           {label}
         </Space>
@@ -1225,17 +1226,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
     );
   };
 
-  const wieldingControl = (
-    <Space wrap>
-      <span>手标表示仅握持时生效</span>
-      <Segmented
-        aria-label="握持状态预览"
-        options={['已握持', '未握持']}
-        value={wieldingPreview}
-        onChange={setWieldingPreview}
-      />
-    </Space>
-  );
+  const wieldingControl = <WieldingPreview wielded={wielded} onChange={setWielded} />;
 
   // 渲染搜索和筛选器的函数
   const renderSearchAndFilter = (tabKey: string) => {

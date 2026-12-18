@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { InputNumber, Tag } from 'antd';
+import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import { BlessingHitBonuses } from '@/components/common/WeaponHitBonuses';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import { attackBonusHint } from '@/features/weapons/attackBonuses';
@@ -17,6 +18,7 @@ export default function WeaponBlessingPreview({ weaponId, rawTotal }: { weaponId
   return (
     <div className={styles.skillPreview}>
       <div className={styles.weaponTitle}>
+        <EntryStatusIcon iconId={blessing.statusIconId} framed wielded />
         <strong>{blessing.特效}</strong>
         <Tag color="gold">{blessing.作用}</Tag>
       </div>

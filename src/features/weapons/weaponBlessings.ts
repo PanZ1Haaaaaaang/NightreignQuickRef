@@ -1,8 +1,10 @@
 import blessingData from '@/data/zh-CN/legendary-weapon-effects.json';
+import { blessingOf } from './blessingReferences';
 
 export const weaponBlessings = Object.entries(blessingData[0]).map(([name, effects]) => ({
   name,
   ...effects,
+  statusIconId: blessingOf(effects.weaponId)?.iconId,
   hits: '命中段' in effects ? effects.命中段 : [],
   bonusNote: '词条说明' in effects ? effects.词条说明 : undefined,
 }));

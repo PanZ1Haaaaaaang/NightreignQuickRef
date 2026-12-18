@@ -6,7 +6,12 @@
   vertical-align: middle;
 }
 
-.name > span {
+.name > span:not(:last-child) {
+  flex: none;
+  margin-inline-end: 3px;
+}
+
+.name > span:last-child {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -19,7 +24,7 @@ a.name {
   color: inherit;
 }
 
-a.name:is(:hover, :focus-visible) > span {
+a.name:is(:hover, :focus-visible) > span:last-child {
   text-decoration: underline;
   text-underline-offset: 3px;
 }

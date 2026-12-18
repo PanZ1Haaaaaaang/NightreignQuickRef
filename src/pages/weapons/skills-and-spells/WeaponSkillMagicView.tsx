@@ -15,6 +15,7 @@ import weaponArtCategoryHints from '@/data/zh-CN/weapon-art-category-hints.json'
 import { HintOption } from '@/components/HintOption';
 import { DAMAGE_LABELS, damageTypeOf } from '@/assets/icons/damage';
 import { spellIdOf, weaponArtIdOf } from '@/assets/icons/skillIcons';
+import BlessingText from '@/components/common/BlessingText';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import SkillLabel from '@/components/common/SkillLabel';
 import { weaponImageColumn } from '@/components/common/weaponImageColumn';
@@ -660,7 +661,9 @@ const uniqueWeaponArtColumns: PageLocalColumns<Row> = [
   textColumn('特殊加成', '特殊加成', 100),
   textColumn('削韧', '削韧', 180),
   damageTypeColumn(110),
-  textColumn('备注', '备注', 320, renderImpulseText),
+  textColumn('备注', '备注', 320, (text, row) => (
+    <BlessingText text={text} weapon={row.武器} renderPlain={renderImpulseText} />
+  )),
 ];
 
 const mergeKey = (...parts: string[]) => parts.join('\u0000');

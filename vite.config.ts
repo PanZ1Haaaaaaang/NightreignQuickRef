@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import inGameEntries from './src/data/zh-CN/in-game-entries.json' with { type: 'json' };
 import itemEffects from './src/data/zh-CN/item-effects.json' with { type: 'json' };
+import legendaryEffects from './src/data/zh-CN/legendary-weapon-effects.json' with { type: 'json' };
 import weaponPanel from './src/data/zh-CN/weapon-panel.json' with { type: 'json' };
 
 // GitHub Pages 部署在子路径，Vercel 部署在根路径
@@ -8,6 +10,21 @@ const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
 
 // 让资料表按名称查物品图标，兼容锻造石编号的全角和半角写法。
 const goodsImagesByName = Object.fromEntries(itemEffects.map(({ name, image }) => [name.normalize('NFKC'), image]));
+
+// 同名庇佑可来自不同武器。按词条 ID 关联，其他页面只加载名称与图标索引。
+const blessingStatusIcons = new Map(
+  inGameEntries
+    .filter((entry) => entry.entry_type === '庇佑')
+    .map(({ entry_id, statusIconId }) => [Number(entry_id), statusIconId]),
+);
+const blessingReferences = Object.entries(legendaryEffects[0]).map(
+  ([weapon, { weaponId, attachEffectId, 特效: name }]) => ({
+    weapon,
+    weaponId,
+    name,
+    iconId: blessingStatusIcons.get(attachEffectId),
+  }),
+);
 
 // 资料页只需要图标和图鉴链接，避免在浏览器里加载整份面板参数。
 const weaponReferences: Record<string, { iconId: number; familyId?: number }> = {};
@@ -36,6 +53,7 @@ export default defineConfig({
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
     __GOODS_IMAGES_BY_NAME__: JSON.stringify(goodsImagesByName),
+    __BLESSING_REFERENCES__: JSON.stringify(blessingReferences),
     __WEAPON_REFERENCES__: JSON.stringify(weaponReferences),
   },
   build: {

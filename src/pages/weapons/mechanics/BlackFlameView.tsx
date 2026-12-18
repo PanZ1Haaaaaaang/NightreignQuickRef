@@ -2,6 +2,7 @@ import React from 'react';
 import { Space, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { nightlordImageOf } from '@/assets/icons/nightlords';
+import BlessingText from '@/components/common/BlessingText';
 import GameIcon from '@/components/common/GameIcon';
 import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
@@ -12,6 +13,8 @@ import styles from './blackFlameView.module.css';
 const DATA = flameJson as unknown as BlackFlameData;
 
 const BLESSING_SUFFIX = '·庇佑';
+const blessingWeapon = (name: string) =>
+  name.endsWith(BLESSING_SUFFIX) ? name.slice(0, -BLESSING_SUFFIX.length) : undefined;
 const weaponArts: ReadonlyMap<string, string> = new Map([
   ['玛利喀斯的黑剑·战技', '命定之死'],
   ['狩猎神祇大剑·战技', '女王黑焰'],
@@ -20,7 +23,8 @@ const weaponArts: ReadonlyMap<string, string> = new Map([
 ]);
 
 const renderSource = (name: string) => {
-  if (name.endsWith(BLESSING_SUFFIX)) return <WeaponName name={name.slice(0, -BLESSING_SUFFIX.length)} label={name} />;
+  const weapon = blessingWeapon(name);
+  if (weapon) return <WeaponName name={weapon} label={name} blessing />;
   if (name.startsWith('祷告-')) return <SpellName name={name.slice(3)} label={name} />;
   const art = name.startsWith('战技-') ? name.slice(3) : weaponArts.get(name);
   return art ? <WeaponArtName name={art} label={name} /> : name;
@@ -80,7 +84,12 @@ const BlackFlameView: React.FC = () => {
       width: '10%',
       render: (v: string) => <span className={styles.mono}>{v}</span>,
     },
-    { title: '说明', dataIndex: 'note', key: 'note' },
+    {
+      title: '说明',
+      dataIndex: 'note',
+      key: 'note',
+      render: (text: string, row) => <BlessingText text={text} weapon={blessingWeapon(row.name)} />,
+    },
   ];
 
   const maxHpColumns: TableColumnsType<BlackFlameMaxHpRow> = [
@@ -171,7 +180,7 @@ const BlackFlameView: React.FC = () => {
       />
 
       <div className={styles.source}>
-        数据来自 {DATA.meta.source}；{DATA.meta.verified}。{DATA.meta.note}
+        数据来自 {DATA.meta.source}；{DATA.meta.verified}。<BlessingText text={DATA.meta.note} />
       </div>
     </div>
   );

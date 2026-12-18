@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Button, Checkbox, Input, Segmented, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { FilterOutlined, SearchOutlined } from '@ant-design/icons';
+import BlessingText from '@/components/common/BlessingText';
 import deathJson from '@/data/zh-CN/instant-death.json';
 import type { InstantDeathData, InstantDeathEnemyRow, InstantDeathProbabilityRow } from '@/types';
 import PagedTable from '@/components/common/PagedTable';
@@ -180,7 +181,7 @@ const InstantDeathView: React.FC = () => {
       <div className={styles.notes}>
         {DATA.notes.map((note) => (
           <p key={note} className={styles.noteItem}>
-            {note}
+            <BlessingText text={note} />
           </p>
         ))}
       </div>
@@ -192,7 +193,9 @@ const InstantDeathView: React.FC = () => {
           value={probTab}
           onChange={(v) => setProbTab(v as (typeof PROBABILITY_KEYS)[number])}
         />
-        <span className={styles.probDesc}>{prob.desc}</span>
+        <span className={styles.probDesc}>
+          <BlessingText text={prob.desc} />
+        </span>
       </div>
       <Table
         columns={probColumns}
