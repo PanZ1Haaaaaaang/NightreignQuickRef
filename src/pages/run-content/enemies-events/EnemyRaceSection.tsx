@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Select, Table, Tag } from 'antd';
+import { Select, Space, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import EntryStatusIcon from '@/components/common/EntryStatusIcon';
+import GoodsLabel from '@/components/common/GoodsLabel';
 import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
@@ -22,6 +24,7 @@ interface SpecialWeaponRow {
 interface SpecialBuffRow {
   name: string;
   type: string;
+  statusIconId?: number;
   races: string;
   effect: string;
   note: string;
@@ -192,14 +195,23 @@ const SpecialBuffSection: React.FC = () => {
       title: '名称',
       dataIndex: 'name',
       key: 'name',
-      width: 240,
-      render: (name: string, { type }) => {
+      width: 270,
+      render: (name: string, { type, statusIconId }) => {
         if (type === '战技') return <WeaponArtName name={name.split('（')[0]} label={name} />;
         if (type === '魔法' || type === '祷告') return <SpellName name={name} />;
+        if (type === '道具') return <GoodsLabel>{name}</GoodsLabel>;
+        if (type === '潜在能力' && statusIconId !== undefined) {
+          return (
+            <Space size={6}>
+              <EntryStatusIcon iconId={statusIconId} />
+              {name}
+            </Space>
+          );
+        }
         return name;
       },
     },
-    { title: '类型', dataIndex: 'type', key: 'type', width: 110, align: 'center' },
+    { title: '类型', dataIndex: 'type', key: 'type', width: 80, align: 'center' },
     {
       title: '特攻种族',
       dataIndex: 'races',

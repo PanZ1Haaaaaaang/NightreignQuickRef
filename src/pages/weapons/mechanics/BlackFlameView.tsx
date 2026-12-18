@@ -1,6 +1,8 @@
 import React from 'react';
-import { Table, Tag } from 'antd';
+import { Space, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
+import { nightlordImageOf } from '@/assets/icons/nightlords';
+import GameIcon from '@/components/common/GameIcon';
 import { SpellName, WeaponArtName } from '@/components/common/SkillName';
 import WeaponName from '@/components/common/WeaponName';
 import flameJson from '@/data/zh-CN/black-flame.json';
@@ -115,7 +117,21 @@ const BlackFlameView: React.FC = () => {
       width: '12%',
       render: (id: string) => <span className={styles.mono}>{id}</span>,
     },
-    { title: '来源', dataIndex: 'source', key: 'source', width: '22%' },
+    {
+      title: '来源',
+      dataIndex: 'source',
+      key: 'source',
+      width: '22%',
+      render: (source: string, { nightlordIconId }) =>
+        nightlordIconId ? (
+          <Space size={6}>
+            <GameIcon src={nightlordImageOf(nightlordIconId)} size={28} loading="lazy" />
+            {source}
+          </Space>
+        ) : (
+          source
+        ),
+    },
     {
       title: '效果',
       dataIndex: 'effect',

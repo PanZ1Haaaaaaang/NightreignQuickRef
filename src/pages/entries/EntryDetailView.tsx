@@ -11,6 +11,7 @@ import { debounce } from 'lodash';
 import { SearchOutlined } from '@ant-design/icons';
 import PagedTable from '@/components/common/PagedTable';
 import type { PageLocalColumns } from '@/components/common/PagedTable';
+import AbilityIcon from '@/components/common/AbilityIcon';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import EntryStatusIcon from '@/components/common/EntryStatusIcon';
 import GoodsLabel from '@/components/common/GoodsLabel';
@@ -38,9 +39,31 @@ const renderEnhancementSkill = (type: string | undefined, label: string) => {
       return <SpellName name={name} label={label} />;
     case '技艺':
       return label === '隐士: 混合吐息' ? <MixedMagicName name={label} mark="魔火圣" /> : label;
+    case '绝招':
+      return (
+        <Space size={6}>
+          <AbilityIcon character={name.split('绝招')[0]} kind="ultimate" size={20} loading="lazy" />
+          {label}
+        </Space>
+      );
+    case '道具':
+      return <GoodsLabel>{label}</GoodsLabel>;
     default:
       return label;
   }
+};
+
+// 只为备注中明确引用的招式加图，保留引号及“不属于”等限定语。
+const renderEnhancementNotes = (notes: string[]) => {
+  if (!notes?.length) return '-';
+  return notes
+    .join('; ')
+    .split(/(战技「[^」]+」|"[^"]+")/)
+    .map((part, index) => {
+      if (part.startsWith('战技「')) return <WeaponArtName key={index} name={part.slice(3, -1)} label={part} />;
+      if (part.startsWith('"')) return <SpellName key={index} name={part.slice(1, -1)} label={part} />;
+      return part;
+    });
 };
 
 // 自定义搜索组件接口
@@ -1004,9 +1027,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
         dataIndex: 'notes',
         key: 'notes',
         width: '25%',
-        render: (notes: string[]) => {
-          return notes && notes.length > 0 ? notes.join('; ') : '-';
-        },
+        render: renderEnhancementNotes,
         onCell: (record: EnhancedEnhancementCategory, index?: number) => {
           const info = rowSpanInfo.get(record.category);
           if (info && index === info.firstIndex) {

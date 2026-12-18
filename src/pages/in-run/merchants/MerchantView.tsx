@@ -69,10 +69,7 @@ interface MerchantData {
 
 const merchantData = merchantJson as unknown as MerchantData;
 
-const goodsImagesByName = __GOODS_IMAGES_BY_NAME__;
-const renderGoodsName = (name: string) => (
-  <GoodsLabel image={goodsImagesByName[name.normalize('NFKC')]}>{name}</GoodsLabel>
-);
+const renderGoodsName = (name: string) => <GoodsLabel>{name}</GoodsLabel>;
 
 // 去掉武器名后的变体括注（如「志留亚的树矛(强化防御反击)」→「志留亚的树矛」）
 const stripVariant = (name: string): string => name.replace(/[（(][^（(）)]*[）)]/g, '').trim();

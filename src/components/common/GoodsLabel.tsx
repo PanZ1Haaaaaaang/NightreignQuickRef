@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import GameIcon from './GameIcon';
 import styles from './goodsLabel.module.css';
 
+const goodsImagesByName = __GOODS_IMAGES_BY_NAME__;
+
 const GOODS_IMAGES = import.meta.glob<string>('../../assets/Goods/*.png', {
   eager: true,
   import: 'default',
@@ -15,7 +17,8 @@ interface GoodsLabelProps {
 }
 
 const GoodsLabel = ({ image, children, showPlaceholder }: GoodsLabelProps) => {
-  const src = image ? GOODS_IMAGES[`../../assets/Goods/${image}.png`] : undefined;
+  const key = image ?? (typeof children === 'string' ? goodsImagesByName[children.normalize('NFKC')] : undefined);
+  const src = key ? GOODS_IMAGES[`../../assets/Goods/${key}.png`] : undefined;
   if (!src && !showPlaceholder) return children;
 
   return (

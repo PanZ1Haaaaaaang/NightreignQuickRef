@@ -418,6 +418,7 @@ export interface BlackFlameMaxHpRow {
 export interface BossHpEffectRow {
   id: string;
   source: string;
+  nightlordIconId?: number;
   effect: string;
   duration: string;
   note: string;

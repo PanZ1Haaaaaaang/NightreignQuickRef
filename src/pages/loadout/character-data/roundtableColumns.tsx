@@ -1,6 +1,10 @@
+import type { ReactNode } from 'react';
 import { Space, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import executorUltimateArt from '@/assets/char/ExecutorUltimateArt.png';
+import frederick from '@/assets/char/s41400.webp';
+import helen from '@/assets/char/s41401.webp';
+import sebastian from '@/assets/char/s41402.webp';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import GameIcon from '@/components/common/GameIcon';
@@ -8,6 +12,14 @@ import StatusIcon from '@/components/common/StatusIcon';
 import { getAbsorptionClass, getLocationColor, getResistanceClass } from '@/components/common/combatTablePresentation';
 import styles from '@/components/common/combatTable.module.css';
 import type { CharacterData } from '@/types';
+
+const specialPortraits: Readonly<Record<string, ReactNode>> = {
+  熔炉百相之兽: <GameIcon src={executorUltimateArt} alt="执行者绝招" />,
+  // BuddyParam 27000000 / 27100000 / 27200000 对应 41401 / 41400 / 41402。
+  海伦: <GameIcon src={helen} size={24} loading="lazy" />,
+  弗雷德利克: <GameIcon src={frederick} size={24} loading="lazy" />,
+  塞巴斯蒂安: <GameIcon src={sebastian} size={24} loading="lazy" />,
+};
 
 const resistanceColumns = [
   { field: 'bleed', status: 'bleed', label: '出血' },
@@ -29,9 +41,9 @@ export const characterColumns: ColumnsType<CharacterData> = [
     fixed: 'left',
     render: (name: string) => (
       <strong>
-        {name === '熔炉百相之兽' ? (
+        {specialPortraits[name] ? (
           <Space size={4} align="center">
-            <GameIcon src={executorUltimateArt} alt="执行者绝招" />
+            {specialPortraits[name]}
             <span>{name}</span>
           </Space>
         ) : (
