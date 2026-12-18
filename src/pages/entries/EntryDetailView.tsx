@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import type { PageTabProps } from '@/config/navigationConfig';
-import { Input, Select, Tabs, Tag, Spin, Button, Checkbox, Space, Tooltip } from 'antd';
+import { Input, Select, Tabs, Tag, Spin, Button, Checkbox, Segmented, Space, Tooltip } from 'antd';
 import { message } from '@/utils/feedback';
 import type { TableColumnsType, TableProps } from 'antd';
 import type { EntryData, ItemEffect } from '@/types';
@@ -343,6 +343,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
   const [sortedInfo, setSortedInfo] = useState<Sorts>({});
   // 是否展示未实装词条（默认不展示）
   const [showNotImplemented, setShowNotImplemented] = useState(false);
+  const [wieldingPreview, setWieldingPreview] = useState('已握持');
   const [data, setData] = useState<DataState>({
     outsiderEntries: [],
     talismanEntries: [],
@@ -599,7 +600,11 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
     const nameWithIcon =
       record.statusIconId !== undefined ? (
         <Space size={6}>
-          <EntryStatusIcon iconId={record.statusIconId} framed={framed} />
+          <EntryStatusIcon
+            iconId={record.statusIconId}
+            framed={framed}
+            wielded={record.requiresWielding ? wieldingPreview === '已握持' : undefined}
+          />
           {label}
         </Space>
       ) : (
@@ -708,7 +713,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
   ];
 
   // 局内词条表格列定义
-  const inGameColumns: TableColumnsType<EntryData> = [
+  const createInGameColumns = (framed: boolean): TableColumnsType<EntryData> => [
     {
       title: 'ID',
       dataIndex: 'entry_id',
@@ -730,7 +735,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
       sorter: compareEntryNames,
       sortDirections: ['ascend', 'descend'],
       sortOrder: sortedInfo.columnKey === 'entry_name' ? sortedInfo.order : null,
-      render: (text: string, record: EntryData) => renderEntryName(text, record),
+      render: (text: string, record: EntryData) => renderEntryName(text, record, framed),
     },
     {
       title: '解释',
@@ -785,7 +790,8 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
     },
   ];
 
-  // 深夜模式局外词条表格列定义（复用局外词条的列定义）
+  const inGameColumns = createInGameColumns(true);
+
   // 「局内-潜在能力」页签额外展示各词条出现的池
   const potentialPoolColumn: TableColumnsType<EntryData>[number] = {
     title: '出现池',
@@ -814,7 +820,9 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
   };
 
   const potentialColumns: TableColumnsType<EntryData> = [
-    ...inGameColumns.map((column) => (column.key === 'explanation' ? { ...column, width: '28%' } : column)),
+    ...createInGameColumns(false).map((column) =>
+      column.key === 'explanation' ? { ...column, width: '28%' } : column,
+    ),
     potentialPoolColumn,
   ];
 
@@ -1217,6 +1225,18 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
     );
   };
 
+  const wieldingControl = (
+    <Space wrap>
+      <span>手标表示仅握持时生效</span>
+      <Segmented
+        aria-label="握持状态预览"
+        options={['已握持', '未握持']}
+        value={wieldingPreview}
+        onChange={setWieldingPreview}
+      />
+    </Space>
+  );
+
   // 渲染搜索和筛选器的函数
   const renderSearchAndFilter = (tabKey: string) => {
     // 「局内词条」和「潜在能力」共用同一套筛选控件，只有类型选项不同
@@ -1435,6 +1455,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
                 清除所有
               </Button>
             </div>
+            {wieldingControl}
           </div>
         </div>
       );
@@ -1496,6 +1517,7 @@ const EntryDetailView: React.FC<EntryDetailViewProps> = ({ activeSubTab: activeE
                 清除所有
               </Button>
             </div>
+            {(tabKey === '局内词条' || tabKey === '潜在能力') && wieldingControl}
           </div>
         </div>
       );

@@ -36,6 +36,8 @@ export interface EntryData {
   pools?: string[];
   /** 词条图标，取自 AttachEffectParam.statusIconId。 */
   statusIconId?: number;
+  /** 局内武器词条的握持限制，对应 AttachEffectParam.isPersistentEffect = 0。 */
+  requiresWielding?: boolean;
   /** 护符词条的分类：属性抗性类 / 增伤类 / 杂项类 / 其他 */
   category?: string;
   /** 护符的额外掉落来源，如「魔法师塔」 */
