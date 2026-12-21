@@ -895,7 +895,8 @@ export interface NightfarerSkillRow {
   base: string;
   scaling: string;
   poise: string;
-  rescue: string;
+  /** 分支、不同距离或家人的示例值分列，避免被当作一次攻击合算。 */
+  rescue: string | { label: string; value: number | string }[];
   note: string;
 }
 

@@ -10,7 +10,7 @@ import CharacterAvatar from '@/components/common/CharacterAvatar';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import styles from './nightfarerSkills.module.css';
 
-const DATA = skillJson as unknown as NightfarerSkillData;
+const DATA: NightfarerSkillData = skillJson;
 
 /** 连续同一角色的行合并 */
 const groupSpans = (rows: NightfarerSkillRow[]) => {
@@ -29,10 +29,18 @@ const NightfarerSkills: React.FC = () => {
   const [keyword, setKeyword] = useState('');
 
   const rows = useMemo(() => {
-    const kw = keyword.trim();
+    const kw = keyword.replace(/\s/g, '').toLowerCase();
     if (!kw) return DATA.rows;
-    return DATA.rows.filter(
-      (row) => row.character.includes(kw) || row.skill.includes(kw) || row.note.includes(kw) || row.base.includes(kw),
+    return DATA.rows.filter(({ character, skill, note, base, scaling, poise, rescue }) =>
+      [
+        character,
+        skill,
+        note,
+        base,
+        scaling,
+        poise,
+        ...(typeof rescue === 'string' ? [rescue] : rescue.map(({ label, value }) => `${label} ${value}`)),
+      ].some((text) => text.replace(/\s/g, '').toLowerCase().includes(kw)),
     );
   }, [keyword]);
 
@@ -52,7 +60,7 @@ const NightfarerSkills: React.FC = () => {
       title: '技能',
       dataIndex: 'skill',
       key: 'skill',
-      width: '21%',
+      width: '16%',
       render: (skill: string, record) => {
         const separator = skill.indexOf('：');
         const type = separator < 0 ? skill : skill.slice(0, separator);
@@ -68,24 +76,38 @@ const NightfarerSkills: React.FC = () => {
         );
       },
     },
-    { title: '基础值', dataIndex: 'base', key: 'base', width: '16%' },
-    { title: '补正', dataIndex: 'scaling', key: 'scaling', width: '19%' },
-    { title: '削韧', dataIndex: 'poise', key: 'poise', width: '12%' },
-    { title: '救人值', dataIndex: 'rescue', key: 'rescue', width: '9%', align: 'center' },
+    { title: '基础值', dataIndex: 'base', key: 'base', width: '13%' },
+    { title: '补正', dataIndex: 'scaling', key: 'scaling', width: '14%' },
+    { title: '削韧', dataIndex: 'poise', key: 'poise', width: '10%' },
+    {
+      title: '救人值',
+      dataIndex: 'rescue',
+      key: 'rescue',
+      width: '11%',
+      align: 'center',
+      render: (rescue: NightfarerSkillRow['rescue']) =>
+        typeof rescue === 'string'
+          ? rescue
+          : rescue.map(({ label, value }) => (
+              <div key={label}>
+                {label} {value}
+              </div>
+            )),
+    },
     { title: '备注', dataIndex: 'note', key: 'note', render: renderImpulseText },
   ];
 
   return (
-    <div className={styles.wrap} id="nightfarer-skills">
+    <div className={styles.wrap}>
       <div className={styles.toolbar}>
-        <span className={styles.hint}>共 {DATA.rows.length} 条技能数据</span>
+        <span className={styles.hint}>共 {rows.length} 条技能数据</span>
         <Input
           allowClear
-          placeholder="搜索角色 / 技能 / 备注"
+          placeholder="搜索角色 / 技能 / 数值 / 备注"
           prefix={<SearchOutlined />}
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
-          style={{ width: 220 }}
+          style={{ width: 260 }}
         />
       </div>
 
@@ -96,6 +118,7 @@ const NightfarerSkills: React.FC = () => {
         size="small"
         bordered
         pagination={false}
+        scroll={{ x: 1160 }}
         locale={{ emptyText: '没有匹配的技能' }}
       />
 

@@ -4,11 +4,13 @@ import styles from './rescueView.module.css';
 
 interface RescueScore {
   total: number | null;
+  direct?: boolean;
   scoreLabel?: string;
   durationSeconds?: number;
 }
 
 function count(row: RescueScore, target: number) {
+  if (row.direct) return 1;
   const times = required(target, row.total);
   if (times == null) return '—';
   if (row.durationSeconds == null) return times;
@@ -27,7 +29,7 @@ export function rescueResultColumns<Row extends RescueScore>(
       key: 'score',
       align: 'center',
       width: compact ? 76 : 94,
-      sorter: (a, b) => (a.total ?? -1) - (b.total ?? -1),
+      sorter: (a, b) => Number(!!a.direct) - Number(!!b.direct) || (a.total ?? -1) - (b.total ?? -1),
       render: (_, row) => <strong className={styles.score}>{row.scoreLabel ?? row.total ?? '待核实'}</strong>,
     },
     compact

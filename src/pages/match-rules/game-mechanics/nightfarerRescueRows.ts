@@ -5,6 +5,7 @@ import type { NightfarerSkillRow } from '@/types';
 interface RescueReading {
   detail: string;
   total: number | null;
+  direct?: boolean;
   scoreLabel?: string;
   durationSeconds?: number;
 }
@@ -16,8 +17,15 @@ export interface NightfarerRescueRow extends RescueReading {
   image?: string;
 }
 
-// 资料表同时包含分段、持续命中和互斥判定。只合算明确的加法与乘法，未知写法保留原文。
+function reading(detail: string, value: number | string): RescueReading {
+  if (typeof value === 'number') return { detail, total: value };
+  return { detail, total: null, scoreLabel: value, direct: value === '直接救起' };
+}
+
+// 具名分段分别展示。只有明确写出加法与乘法的连续命中才合算。
 function skillReadings({ skill, rescue, note }: NightfarerSkillRow): RescueReading[] {
+  if (Array.isArray(rescue)) return rescue.map(({ label, value }) => reading(label, value));
+  if (rescue === '直接救起') return [reading('范围内', rescue)];
   const value = rescue.replace(/\s/g, '');
   if (!value || value === '/') return [];
 
@@ -32,40 +40,10 @@ function skillReadings({ skill, rescue, note }: NightfarerSkillRow): RescueReadi
       },
     ];
 
-  const wings = skill === '绝招：救世展翼' && value.match(/^(\d+)\+(\d+)$/);
-  if (wings)
-    return [
-      { detail: '起飞', total: Number(wings[1]) },
-      { detail: '落地 · 直接救起', total: Number(wings[2]) },
-    ];
-
-  const wave = value.match(/^(?:(\d+)\+)?贴脸(\d+)\/震波(\d+)$/);
-  if (wave) {
-    const first = Number(wave[1] ?? 0);
-    return ['贴脸', '震波'].map((type, index) => {
-      const last = Number(wave[index + 2]);
-      return { detail: first ? `${type} · ${first} + ${last}` : type, total: first + last };
-    });
-  }
-  const l2 = value.match(/^不强化(\d+)，强化(\d+)$/);
-  if (l2)
-    return [
-      { detail: '不强化', total: Number(l2[1]) },
-      { detail: '强化', total: Number(l2[2]) },
-    ];
-  const fire = value.match(/^空中每次(\d+)\+爆炸(\d+)$/);
-  if (fire)
-    return [
-      { detail: '空中每次命中', total: Number(fire[1]) },
-      { detail: '爆炸', total: Number(fire[2]) },
-    ];
   if (/^基础\d+$/.test(value)) return [{ detail: '随攻击动作变化', scoreLabel: rescue, total: null }];
   const hit = value.match(/^(每次|护罩反击)(\d+)$/);
   if (hit) return [{ detail: hit[1] === '每次' ? '每次命中' : hit[1], total: Number(hit[2]) }];
-  if (/^\d+$/.test(value)) {
-    const detail = skill === '绝招：不死行军' ? '范围内直接救起' : skill === '遗物效果：大招地火' ? '每次命中' : '单次';
-    return [{ detail, total: Number(value) }];
-  }
+  if (/^\d+$/.test(value)) return [reading('单次', Number(value))];
   if (/^\d+(?:×\d+)?(?:\+\d+(?:×\d+)?)*$/.test(value)) {
     const total = value.split('+').reduce((sum, part) => {
       const [points, hits = 1] = part.split('×').map(Number);
