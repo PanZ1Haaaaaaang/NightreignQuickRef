@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Button, Select } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { abilityKindOf } from '@/assets/icons/abilities';
+import { revenantFamilyIconOf } from '@/assets/icons/revenantFamily';
 import AbilityIcon from '@/components/common/AbilityIcon';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
+import GameIcon from '@/components/common/GameIcon';
 import GoodsLabel from '@/components/common/GoodsLabel';
 import PagedTable from '@/components/common/PagedTable';
 import { MixedMagicName } from '@/components/common/SkillName';
@@ -20,14 +22,44 @@ function ActionName({ row, compact = false }: { row: NightfarerRescueRow; compac
   const { character, skill, image } = row;
   const label = compact ? skill.slice(skill.indexOf('：') + 1) : skill;
   if (image) return <GoodsLabel image={image}>{label}</GoodsLabel>;
-  const combo = skill.match(/混合魔法（(.+)）/)?.[1];
-  if (combo) return <MixedMagicName name={label} mark={combo.replace(/[3+\s]/g, '')} />;
+  if (skill.startsWith('技艺：混合魔法（')) return <MixedMagicName name={label} />;
 
   const kind = abilityKindOf(skill.split('：')[0]);
   if (!kind) return label;
+  const icon = <AbilityIcon character={character} kind={kind} size={20} loading="lazy" />;
+  const summon = label.match(/^((?:技艺：)?召唤灵魂)（([^·）]+)(?:·(.+))?）$/);
+  if (summon) {
+    const [, title, member, move] = summon;
+    const skillName = (
+      <span className={styles.ability}>
+        {icon}
+        {title}
+      </span>
+    );
+    const memberName = (
+      <span className={styles.ability}>
+        <GameIcon src={revenantFamilyIconOf(member)} size={20} loading="lazy" />
+        {member}
+      </span>
+    );
+    if (compact)
+      return (
+        <>
+          {skillName}
+          {memberName}
+          {move && <span>{move}</span>}
+        </>
+      );
+    return (
+      <span>
+        {skillName}（{memberName}
+        {move && `·${move}`}）
+      </span>
+    );
+  }
   return (
     <span className={styles.ability}>
-      <AbilityIcon character={character} kind={kind} size={20} loading="lazy" />
+      {icon}
       <span>{label}</span>
     </span>
   );
@@ -84,7 +116,9 @@ export default function NightfarerRescue({ keyword, onSearch, compact }: Nightfa
     (row) =>
       (!character || row.character === character) &&
       (!query ||
-        [row.character, row.skill, row.detail].some((text) => text.toLowerCase().replace(/\s/g, '').includes(query))),
+        [row.character, row.skill, row.detail, row.searchAlias].some((text) =>
+          text?.toLowerCase().replace(/\s/g, '').includes(query),
+        )),
   );
   return (
     <>

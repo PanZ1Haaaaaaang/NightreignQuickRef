@@ -7,6 +7,7 @@ import type { NightfarerSkillData, NightfarerSkillRow } from '@/types';
 import { abilityKindOf } from '@/assets/icons/abilities';
 import AbilityIcon from '@/components/common/AbilityIcon';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
+import { MixedMagicName } from '@/components/common/SkillName';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import styles from './nightfarerSkills.module.css';
 
@@ -69,8 +70,14 @@ const NightfarerSkills: React.FC = () => {
         return (
           <Tooltip title={type} placement="top" mouseEnterDelay={0.2}>
             <span className={`${styles.skill}${kind ? '' : ' ' + styles.skillNoIcon}`}>
-              {kind && <AbilityIcon character={record.character} kind={kind} size={22} />}
-              <span>{name}</span>
+              {name.startsWith('混合魔法（') ? (
+                <MixedMagicName name={name} size={22} />
+              ) : (
+                <>
+                  {kind && <AbilityIcon character={record.character} kind={kind} size={22} />}
+                  <span>{name}</span>
+                </>
+              )}
             </span>
           </Tooltip>
         );

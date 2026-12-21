@@ -14,6 +14,7 @@ export interface NightfarerRescueRow extends RescueReading {
   key: string;
   character: string;
   skill: string;
+  searchAlias?: string;
   image?: string;
 }
 
@@ -55,12 +56,18 @@ function skillReadings({ skill, rescue, note }: NightfarerSkillRow): RescueReadi
 }
 
 export const nightfarerRescueRows: NightfarerRescueRow[] = skills.rows.flatMap((row) =>
-  skillReadings(row).map((reading, index) => ({
-    key: [row.character, row.skill, index].join('-'),
-    character: row.character,
-    skill: row.skill,
-    ...reading,
-  })),
+  skillReadings(row).map((reading, index) => {
+    // 普攻共用一行技能数据，家人姓名只写在「海伦普攻」等分段标签中。
+    const member = row.skill === '技艺：召唤灵魂' && reading.detail.match(/^(.+)普攻$/)?.[1];
+    return {
+      ...reading,
+      key: [row.character, row.skill, index].join('-'),
+      character: row.character,
+      skill: member ? `${row.skill}（${member}）` : row.skill,
+      detail: member ? '普攻' : reading.detail,
+      searchAlias: member ? reading.detail : undefined,
+    };
+  }),
 );
 
 // 只读取明确标为救人值的每秒数值，避免误取同一句中的回血量。

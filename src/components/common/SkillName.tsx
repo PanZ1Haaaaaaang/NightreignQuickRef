@@ -45,18 +45,19 @@ export function SpellName({ name, label = name }: NameProps) {
   );
 }
 
-export function MixedMagicName({ name, mark }: { name: string; mark?: string }) {
+export function MixedMagicName({ name, mark, size = 20 }: { name: string; mark?: string; size?: number }) {
   const elements =
     mark ??
     name
-      .split(/[-（]/)[1]
+      .split(/[-（）]/)[1]
       ?.replace(/^[三3]/, '')
+      .replace(/[+\s]/g, '')
       .replace('雷火', '火雷');
   const src = elements && mixedMagicIconOf(elements);
   if (!src) return name;
   return (
     <span className={styles.label}>
-      <GameIcon src={src} className={styles.mixedMagic} size={20} loading="lazy" />
+      <GameIcon src={src} className={styles.mixedMagic} size={size} loading="lazy" />
       <span>{name}</span>
     </span>
   );
