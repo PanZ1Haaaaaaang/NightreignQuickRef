@@ -33,7 +33,7 @@
 
 ## 功能一览
 
-- **游戏机制**：每日时间线与缩圈时间、升级所需卢恩、封印监牢 / 夜雨机制、深夜模式评分规则、圣杯瓶回血量计算器
+- **游戏机制**：每日时间线与缩圈时间、升级所需卢恩、封印监牢 / 夜雨机制、深夜模式评分规则、圣杯瓶回血量计算器、濒死量表与救人值查询、冲击力和仇恨机制
 - **角色数据**：全渡夜者（含 DLC 角色学者、送葬者）各等级属性成长、能力值评级、翻滚无敌帧、属性雷达图
 - **词条详细数据**：局外词条（遗物 + 武器固有效果）、局内词条（武器随机 buff）、潜在能力、护符词条、深夜模式词条，支持搜索与筛选
 - **夜王 Boss 数据**：夜王抗性 / 血量 / 韧性（含深夜模式倍率）、野外 Boss 位置与抗性、敌人种族特攻说明、永夜山羊罪人 NPC 预设
@@ -90,6 +90,10 @@
 - [【黑环大学习】大空洞全摸金点](https://bili2233.cn/nhZNUZo)
 
 #### 其他资源
+- [Zullie the Witch · 救援机制解析](https://www.youtube.com/watch?v=8HUe7JUs8_M)
+- [GamesRadar+ · 倒地惩罚与赐福重置](https://www.gamesradar.com/games/action-rpg/elden-ring-nightreign-data-miner-uses-math-to-prove-fromsoftware-really-wants-you-to-stay-dead-reviving-teammates-gets-exponentially-harder-the-more-they-die/)
+- [Eldenpedia · 濒死量表与回填](https://eldenring.wiki.gg/wiki/Near-Death_Gauge)
+- [双人模式救援次数实测](https://www.reddit.com/r/Nightreign/comments/1mhnbvi/)
 - [黑夜君临官方网站（新闻 / 维护公告）](https://nightreign.eldenring.jp/news.html)
 - [每日缩圈时间（mobalytics）](https://mobalytics.gg/elden-ring-nightreign/guides/day-length)
 - [角色升级所需卢恩（game8）](https://game8.co/games/Elden-Ring-Nightreign/archives/522643)

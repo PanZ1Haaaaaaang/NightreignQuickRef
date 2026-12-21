@@ -33,6 +33,29 @@ export const WEAPON_BLESSING_REFERENCE: DataSourceItem = {
   icon: 'baidu',
 };
 
+export const RESCUE_REFERENCES: DataSourceItem[] = [
+  {
+    title: 'Zullie the Witch · 救援机制解析',
+    url: 'https://www.youtube.com/watch?v=8HUe7JUs8_M',
+    icon: 'link',
+  },
+  {
+    title: 'GamesRadar+ · 倒地惩罚与赐福重置',
+    url: 'https://www.gamesradar.com/games/action-rpg/elden-ring-nightreign-data-miner-uses-math-to-prove-fromsoftware-really-wants-you-to-stay-dead-reviving-teammates-gets-exponentially-harder-the-more-they-die/',
+    icon: 'link',
+  },
+  {
+    title: 'Eldenpedia · 濒死量表与回填',
+    url: 'https://eldenring.wiki.gg/wiki/Near-Death_Gauge',
+    icon: 'link',
+  },
+  {
+    title: '双人模式救援次数实测',
+    url: 'https://www.reddit.com/r/Nightreign/comments/1mhnbvi/',
+    icon: 'link',
+  },
+];
+
 export const EXTRA_POWER_MAP: DataSourceItem = {
   title: 'ExtraPower 点位地图 by：Smillick',
   url: 'https://extrapower.smillick.org/',
@@ -294,6 +317,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://eldenring.wiki.gg/wiki/Nightreign:Armament_Attack_Power_based_on_Character',
         icon: 'link',
       },
+      ...RESCUE_REFERENCES,
       EXTRA_POWER_MAP,
     ],
   },

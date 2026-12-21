@@ -1,6 +1,6 @@
 import React from 'react';
 import type { PageTabProps } from '@/config/navigationConfig';
-import { Typography, Timeline, Table, Alert, Tabs } from 'antd';
+import { Typography, Timeline, Table, Alert, Tabs, Spin } from 'antd';
 import {
   CheckCircleTwoTone,
   ClockCircleTwoTone,
@@ -24,6 +24,7 @@ import Panel from '@/components/common/Panel';
 import styles from './gameMechanicsView.module.css';
 
 const { Title, Text } = Typography;
+const RescueView = React.lazy(() => import('./RescueView'));
 
 interface GameMechanicsViewProps extends PageTabProps {
   functionName: string;
@@ -46,6 +47,7 @@ const GameMechanicsView: React.FC<GameMechanicsViewProps> = ({
             { key: '游戏时间机制', label: '⏰ 游戏时间机制' },
             { key: '深夜模式评分规则', label: '🌌 深夜模式评分规则' },
             { key: '回血量计算器', label: '❤️ 回血量计算器' },
+            { key: '救人值', label: '🛟 救人值' },
             { key: '冲击力机制', label: '💥 冲击力机制' },
             { key: '仇恨机制', label: '😡 仇恨机制' },
           ]}
@@ -532,6 +534,13 @@ const GameMechanicsView: React.FC<GameMechanicsViewProps> = ({
             </>
           )}
 
+          {activeMechanicsTab === '救人值' && (
+            <div id="rescue-value">
+              <React.Suspense fallback={<Spin aria-label="加载救人值" />}>
+                <RescueView />
+              </React.Suspense>
+            </div>
+          )}
           {activeMechanicsTab === '冲击力机制' && <ImpulseView />}
           {activeMechanicsTab === '仇恨机制' && <AggroView />}
         </div>
