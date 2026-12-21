@@ -81,6 +81,7 @@
 - [黑夜君临 1.03.4更新内容(Reg版本)](https://www.bilibili.com/opus/1158092104127217697)
 - [黑夜君临 执行者弹刀、开刃机制详解](https://www.bilibili.com/opus/1134615426311913481)
 - [黑夜君临 动作仇恨值一览](https://www.bilibili.com/opus/1216365314145517591)
+- [黑夜君临 新角色数值与学者道具强化详细数据（Supuritto，共感术救人值传递比例待实测）](https://www.bilibili.com/opus/1143126651336392741)
 
 #### 摸金点位视频
 
@@ -90,6 +91,7 @@
 - [【黑环大学习】大空洞全摸金点](https://bili2233.cn/nhZNUZo)
 
 #### 其他资源
+- [黑环抽象研究 · 共感术遗物持续救助](https://steamcommunity.com/sharedfiles/filedetails/?id=3603437009&l=tchinese)
 - [Zullie the Witch · 救援机制解析](https://www.youtube.com/watch?v=8HUe7JUs8_M)
 - [GamesRadar+ · 倒地惩罚与赐福重置](https://www.gamesradar.com/games/action-rpg/elden-ring-nightreign-data-miner-uses-math-to-prove-fromsoftware-really-wants-you-to-stay-dead-reviving-teammates-gets-exponentially-harder-the-more-they-die/)
 - [Eldenpedia · 濒死量表与回填](https://eldenring.wiki.gg/wiki/Near-Death_Gauge)

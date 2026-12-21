@@ -207,7 +207,7 @@ function Notes() {
                   渡夜者与道具的救人值取自{' '}
                   <a href="?page=characters&section=nightfarer-skills">渡夜者能力 / 技艺 / 绝招</a> 和{' '}
                   <a href="?page=characters&section=scholar-knowledge">学者携物知识</a>
-                  ，直接按表中分段计算。未列数值的效果不计入查询。
+                  ，按表中分段计算。已知能救助队友但点数待实测的效果仅展示触发条件，不估算救起次数。
                 </p>
               </div>
             ),
@@ -217,7 +217,7 @@ function Notes() {
       <footer className={styles.sources}>
         <div>
           Smithbox · Reg Ver. {NIGHTREIGN_VERSION.regulationVersion} · GameSystemCommonParam / EquipParamWeapon /
-          AtkParam_Pc / Magic / Bullet / BehaviorParam_PC
+          AtkParam_Pc / Magic / Bullet / BehaviorParam_PC / SpEffectParam
         </div>
         <div>动作对应与取整参考虚空蛋黄酱《黑夜君临 n合一计算器 v1.03.3》</div>
         <div>

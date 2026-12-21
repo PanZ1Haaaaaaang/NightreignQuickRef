@@ -35,6 +35,16 @@ export const WEAPON_BLESSING_REFERENCE: DataSourceItem = {
 
 export const RESCUE_REFERENCES: DataSourceItem[] = [
   {
+    title: 'Supuritto · 共感术救人值传递比例（待实测）',
+    url: 'https://www.bilibili.com/opus/1143126651336392741',
+    icon: 'bilibili',
+  },
+  {
+    title: '黑环抽象研究 · 共感术遗物持续救助',
+    url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3603437009&l=tchinese',
+    icon: 'link',
+  },
+  {
     title: 'Zullie the Witch · 救援机制解析',
     url: 'https://www.youtube.com/watch?v=8HUe7JUs8_M',
     icon: 'link',
@@ -232,6 +242,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://www.bilibili.com/opus/1216365314145517591',
         icon: 'bilibili',
       },
+      ...RESCUE_REFERENCES.filter(({ icon }) => icon === 'bilibili'),
     ],
   },
   {
@@ -317,7 +328,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://eldenring.wiki.gg/wiki/Nightreign:Armament_Attack_Power_based_on_Character',
         icon: 'link',
       },
-      ...RESCUE_REFERENCES,
+      ...RESCUE_REFERENCES.filter(({ icon }) => icon !== 'bilibili'),
       EXTRA_POWER_MAP,
     ],
   },

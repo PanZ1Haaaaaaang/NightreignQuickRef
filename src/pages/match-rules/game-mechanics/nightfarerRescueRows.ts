@@ -17,9 +17,20 @@ export interface NightfarerRescueRow extends RescueReading {
 }
 
 // 资料表同时包含分段、持续命中和互斥判定。只合算明确的加法与乘法，未知写法保留原文。
-function skillReadings({ skill, rescue }: NightfarerSkillRow): RescueReading[] {
+function skillReadings({ skill, rescue, note }: NightfarerSkillRow): RescueReading[] {
   const value = rescue.replace(/\s/g, '');
   if (!value || value === '/') return [];
+
+  if (skill === '遗物效果：共感术（持续伤害）') return [{ detail: note, scoreLabel: rescue, total: null }];
+
+  if (skill === '绝招：共感术')
+    return [
+      {
+        detail: '命中已连结的敌人时，向已连结的濒死队友传递本次攻击的部分救人值，不产生救人仇恨。',
+        scoreLabel: rescue,
+        total: null,
+      },
+    ];
 
   const wings = skill === '绝招：救世展翼' && value.match(/^(\d+)\+(\d+)$/);
   if (wings)

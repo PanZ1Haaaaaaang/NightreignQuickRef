@@ -111,7 +111,7 @@ export default function NightfarerRescue({ keyword, onSearch, compact }: Nightfa
         <span aria-live="polite">{rows.length} 条</span>
       </div>
       <div className={styles.hint}>
-        多段按全中合计，持续效果按命中次数计算。温热石按单颗持续救援估算。横线表示单颗不足或仅有基础值。均未计入量表回填。
+        多段按全中合计，持续效果按命中次数计算。温热石按单颗持续救援估算。横线表示单颗不足、救人值随攻击变化或数值待实测。均未计入量表回填。
       </div>
       <PagedTable
         rowKey="key"
