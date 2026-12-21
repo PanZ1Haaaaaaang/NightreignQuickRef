@@ -38,7 +38,7 @@ for (const [id, { name, familyId, iconId }] of Object.entries(weaponPanel.weapon
 // 图鉴只需附魔参数和固定战技的映射，具体命中段仍在展开战技试算时加载。
 const enchantments = Object.fromEntries(
   Object.entries(skillPreview.skills).flatMap(([id, skill]) =>
-    'enchantment' in skill ? [[id, { name: skill.name, ...skill.enchantment }]] : [],
+    'enchantments' in skill ? [[id, { name: skill.name, effects: skill.enchantments }]] : [],
   ),
 );
 const skillPools: Record<number, number[]> = skillPreview.pools;
@@ -47,7 +47,8 @@ for (const [id, weapon] of Object.entries(skillPreview.weapons)) {
   const art = weapon.directArt ?? weapon.baseArt;
   if (!enchantments[art]) continue;
   if (
-    weapon.directArt !== null ||
+    // 出击武器用初始战技，掉落武器还可能有随机战技，不能只看 directArt。
+    (weapon.directArt !== null && weapon.pools.some(({ tableId }) => tableId === 1200)) ||
     weapon.pools.every(({ tableId }) => tableId === -1 || skillPools[tableId].every((skill) => skill === art))
   ) {
     fixedEnchantments[Number(id)] = art;

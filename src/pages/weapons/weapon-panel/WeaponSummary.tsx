@@ -1,4 +1,4 @@
-import { Button, Checkbox, Popover, Spin, Tag, Tooltip } from 'antd';
+import { Button, Popover, Spin, Tag, Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import magicFire from '@/assets/Negations/s40125.webp';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
@@ -6,14 +6,20 @@ import { STATUS_LABELS } from '@/assets/icons/status';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
 import GameIcon from '@/components/common/GameIcon';
 import StatusIcon from '@/components/common/StatusIcon';
-import { attackAttribute, enchantmentBonus, panelElements } from '@/features/weapons/weaponAttributes';
+import {
+  attackAttribute,
+  enchantedReference,
+  flatEnchantmentBonus,
+  panelElements,
+  type weaponEnchantments,
+} from '@/features/weapons/weaponAttributes';
 import type { WeaponRelicAddition } from '@/features/weapons/weaponRelics';
-import type { WeaponPanelCatalog } from '@/types';
+import type { WeaponEnchantment, WeaponPanelCatalog } from '@/types';
+import EnchantmentControl, { EnchantmentText } from './EnchantmentControl';
 import { WEAPON_CATEGORIES } from './weaponCatalog';
 import type { ComparisonRow } from './weaponCharacters';
 import styles from './weaponPanelView.module.css';
 
-type Enchantment = (typeof __WEAPON_ENCHANTMENTS__.skills)[number];
 interface Props {
   data: WeaponPanelCatalog;
   variant: number;
@@ -24,9 +30,9 @@ interface Props {
   panel?: ComparisonRow['panel'];
   loading: boolean;
   addition?: WeaponRelicAddition;
-  enchantment: Enchantment;
-  enabled: boolean;
-  onToggle: (checked: boolean) => void;
+  enchantment: ReturnType<typeof weaponEnchantments>;
+  active?: WeaponEnchantment;
+  onToggle: (id?: number) => void;
 }
 
 function attributeLabel(value: ReturnType<typeof attackAttribute>) {
@@ -58,17 +64,16 @@ export default function WeaponSummary({
   loading,
   addition,
   enchantment,
-  enabled,
+  active,
   onToggle,
 }: Props) {
   const weapon = data.weapons[variant];
-  const active = enabled ? enchantment : undefined;
   const elements = panelElements(weapon, addition);
   const statuses = new Set(panel?.buildup.map(({ status }) => status));
-  if (active?.hitStatus) statuses.add(active.hitStatus);
+  if (active?.buildup) statuses.add(active.buildup.status);
   const expression = attackAttribute(data, variant, addition, active);
   const spell = panel?.spellScaling;
-  const extra = active ? enchantmentBonus(active.damageType, active) : 0;
+  const extra = flatEnchantmentBonus(active);
   const loadingValue = loading ? <Spin size="small" /> : '—';
   return (
     <div className={styles.catalogBody}>
@@ -80,23 +85,31 @@ export default function WeaponSummary({
         )}
       </div>
       <div className={styles.identity}>
-        <h2>{weapon.name}</h2>
-        <div className={styles.category}>
-          {image && WEAPON_CATEGORIES[weapon.wepType]}
-          <Tag color={quality.color} className={styles.qualityTag}>
-            {quality.label}
-          </Tag>
-          {source && <Tag>{source}</Tag>}
-          {blessingHref && (
-            <Button href={blessingHref} type="link" size="small">
-              查看庇佑
-            </Button>
-          )}
+        <div className={styles.weaponName}>
+          <h2>{weapon.name}</h2>
+          <div className={styles.category}>
+            {image && WEAPON_CATEGORIES[weapon.wepType]}
+            <Tag color={quality.color} className={styles.qualityTag}>
+              {quality.label}
+            </Tag>
+            {source && <Tag>{source}</Tag>}
+            {blessingHref && (
+              <Button href={blessingHref} type="link" size="small">
+                查看庇佑
+              </Button>
+            )}
+          </div>
         </div>
         {enchantment && (
-          <Checkbox className={styles.enchant} checked={enabled} onChange={(event) => onToggle(event.target.checked)}>
-            {enchantment.name}附魔
-          </Checkbox>
+          <div className={styles.enchant}>
+            {enchantment.effects.length > 1 && <span className={styles.points}>{enchantment.name}</span>}
+            <EnchantmentControl group={enchantment} active={active} onChange={onToggle} />
+            {active && (
+              <span className={styles.points}>
+                <EnchantmentText effect={active} />
+              </span>
+            )}
+          </div>
         )}
       </div>
       <div className={styles.totals} aria-live="polite">
@@ -138,15 +151,17 @@ export default function WeaponSummary({
                     </Tooltip>
                   );
                 })}
-                <strong>{panel.referenceTotal}</strong>
+                <strong>{enchantedReference(panel, active)}</strong>
               </div>
-              {active && (
-                <Tooltip title={`${active.name} · 持续 ${active.duration} 秒`}>
+              {active?.flat && (
+                <Tooltip
+                  title={`${enchantment?.name} · 参考 +${Number(extra.toFixed(2))} · 持续 ${active.duration} 秒`}
+                >
                   <span className={styles.extra}>
                     +{' '}
                     <DamageTypeIcon
-                      type={active.damageType === 'physical' ? 'standard' : active.damageType}
-                      alt={active.damageType === 'physical' ? '物理' : DAMAGE_LABELS[active.damageType]}
+                      type={active.flat.type === 'physical' ? 'standard' : active.flat.type}
+                      alt={active.flat.type === 'physical' ? '物理' : DAMAGE_LABELS[active.flat.type]}
                       size={21}
                     />
                     {Math.floor(extra)}

@@ -8,7 +8,15 @@ import { blessingAttackPercent, weaponBlessings } from '@/features/weapons/weapo
 import { WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import styles from './weaponPanelView.module.css';
 
-export default function WeaponBlessingPreview({ weaponId, rawTotal }: { weaponId: number; rawTotal: number }) {
+export default function WeaponBlessingPreview({
+  weaponId,
+  rawTotal,
+  hasEnchantment,
+}: {
+  weaponId: number;
+  rawTotal: number;
+  hasEnchantment: boolean;
+}) {
   const [count, setCount] = useState(0);
   const blessing = weaponBlessings.find((entry) => entry.weaponId === weaponId);
   if (!blessing) return null;
@@ -51,7 +59,11 @@ export default function WeaponBlessingPreview({ weaponId, rawTotal }: { weaponId
         </div>
       )}
       <div className={styles.notes}>
-        <p>庇佑效果单独列出，基础试算和渡夜者对比均未计入。</p>
+        <p>
+          {hasEnchantment
+            ? '可在武器图鉴预览庇佑附魔。开启后，附加攻击力会计入「攻击与防御」和渡夜者对比。'
+            : '庇佑效果单独列出，基础试算和渡夜者对比均未计入。'}
+        </p>
         <p>
           装备 {weaponId} · 庇佑 {blessing.attachEffectId}
         </p>

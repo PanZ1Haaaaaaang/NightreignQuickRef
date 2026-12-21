@@ -623,12 +623,18 @@ export interface WeaponSkillHit {
 }
 
 export interface WeaponEnchantment {
-  damageType: WeaponScalingDamageType;
-  attack: number;
   duration: number;
   effectIds: readonly number[];
   spAttribute: number;
-  hitStatus?: StatusType;
+  branch?: '轻击' | '重击';
+  blessing?: boolean;
+  flat?: { type: WeaponScalingDamageType; power: number };
+  buildup?: { status: StatusType; amount: number; effectId: number };
+  /** AttackPowerRate 作用于武器分项，AttackRate 在伤害结算时生效。 */
+  physicalRate?: number;
+  damageRate?: number;
+  criticalRate?: number;
+  guard?: { weaponType: number; staminaRate: number; hardnessRate: number };
 }
 
 interface WeaponSkillSequence {
@@ -673,7 +679,7 @@ export interface WeaponSkillCatalog {
         hits?: readonly WeaponSkillHit[];
         note?: string;
         fullHit?: WeaponSkillSequence;
-        enchantment?: WeaponEnchantment;
+        enchantments?: readonly WeaponEnchantment[];
         buff?: {
           behaviorId: number;
           bulletId: number;

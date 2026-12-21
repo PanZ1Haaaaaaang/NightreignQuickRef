@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Button, Checkbox, Empty, Grid, Modal, Table, Tag } from 'antd';
+import { useEffect, useState } from 'react';
+import { Button, Empty, Grid, Modal, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import { STATUS_LABELS } from '@/assets/icons/status';
@@ -11,10 +11,19 @@ import BlessingText from '@/components/common/BlessingText';
 import { renderImpulseText } from '@/components/common/renderImpulseText';
 import skillData from '@/data/zh-CN/weapon-skill-preview.json';
 import { attackBonusHint } from '@/features/weapons/attackBonuses';
+import { flatEnchantmentBonus, weaponEnchantments } from '@/features/weapons/weaponAttributes';
 import { calculateWeaponSkillHit, WEAPON_REFERENCE_PANEL_RATE } from '@/features/weapons/weaponPanel';
 import type { WeaponRelicOption } from '@/features/weapons/weaponRelics';
 import { getWeaponSkillOptions, getWeaponSkillSample } from '@/features/weapons/weaponSkillOptions';
-import type { DamageType, WeaponPanelParameters, WeaponSkillCatalog, WeaponSkillHit, WeaponSource } from '@/types';
+import type {
+  DamageType,
+  WeaponEnchantment,
+  WeaponPanelCatalog,
+  WeaponSkillCatalog,
+  WeaponSkillHit,
+  WeaponSource,
+} from '@/types';
+import EnchantmentControl, { EnchantmentText } from './EnchantmentControl';
 import { renderComparisonName, type ComparisonRow } from './weaponCharacters';
 import SkillSelect from './SkillSelect';
 import styles from './weaponPanelView.module.css';
@@ -175,7 +184,7 @@ function SkillBuff({ buff }: { buff: NonNullable<WeaponSkillCatalog['skills'][nu
 }
 
 interface WeaponSkillPreviewProps {
-  parameters: WeaponPanelParameters;
+  parameters: WeaponPanelCatalog;
   weaponId: number;
   familyId: number;
   level: number;
@@ -184,8 +193,10 @@ interface WeaponSkillPreviewProps {
   current: ComparisonRow;
   characters: ComparisonRow[];
   relic?: WeaponRelicOption;
-  enchantmentActive: boolean;
-  onEnchantmentChange: (skillId: number, enabled: boolean) => void;
+  selection?: number;
+  onSkillResolved: (value: number | undefined) => void;
+  activeEnchantment?: WeaponEnchantment;
+  onEnchantmentChange: (skillId: number, effectId?: number) => void;
 }
 
 function HitComparison({
@@ -275,12 +286,13 @@ export default function WeaponSkillPreview({
   current,
   characters,
   relic,
-  enchantmentActive,
+  selection,
+  onSkillResolved,
+  activeEnchantment,
   onEnchantmentChange,
 }: WeaponSkillPreviewProps) {
   const { panel, stats } = current;
   const { md } = Grid.useBreakpoint();
-  const [selection, setSelection] = useState<number>();
   const [compareId, setCompareId] = useState<number>();
   const options = relic ? [] : getWeaponSkillOptions(CATALOG, weaponId, level, cursed, source);
   const previewArt = CATALOG.weapons[weaponId]?.previewArt;
@@ -291,6 +303,10 @@ export default function WeaponSkillPreview({
     options.find((option) => CATALOG.skills[option.value].sampleFamilyId === familyId)?.value ??
     options[0]?.value;
   const skill = CATALOG.skills[value];
+  // 随机武器在首次展开试算时才加载候选。图鉴沿用这次选中的战技，附魔仍由玩家手动开启。
+  useEffect(() => {
+    if (!relic && selection !== value) onSkillResolved(value);
+  }, [onSkillResolved, relic, selection, value]);
   if (!skill) return <Empty description={relic ? '未找到遗物指定的战技' : '当前品质暂无可核验的战技来源'} />;
 
   const sample = getWeaponSkillSample(skill, familyId);
@@ -301,7 +317,7 @@ export default function WeaponSkillPreview({
     ...calculateWeaponSkillHit(parameters, CATALOG.attackElementCorrections, weaponId, panel, stats, hit),
   }));
   const dot = sample?.hits?.find((hit) => hit.damageOverTime)?.damageOverTime;
-  const enchantment = sample?.enchantment;
+  const enchantment = weaponEnchantments(value, parameters.weapons[weaponId].wepType);
   const fullHit = sample?.fullHit;
   const fullHitValue = fullHit
     ? rows
@@ -318,10 +334,7 @@ export default function WeaponSkillPreview({
               id="weapon-skill-choice"
               value={value}
               options={options}
-              onChange={(id) => {
-                setSelection(id);
-                onEnchantmentChange(id, false);
-              }}
+              onChange={(id) => onEnchantmentChange(id)}
             />
           </div>
         ) : (
@@ -340,13 +353,28 @@ export default function WeaponSkillPreview({
           </span>
         )}
         {enchantment && (
-          <Checkbox checked={enchantmentActive} onChange={(e) => onEnchantmentChange(value, e.target.checked)}>
-            在武器面板预览附魔
-          </Checkbox>
+          <EnchantmentControl
+            inPreview
+            group={enchantment}
+            active={activeEnchantment}
+            onChange={(effectId) => onEnchantmentChange(value, effectId)}
+          />
         )}
       </div>
       {relic && <p className={styles.notes}>已按出击遗物「{relic.label}」改写战技。</p>}
       {skill.description && <p className={styles.notes}>{skill.description}</p>}
+      {enchantment && !sample?.metrics && (
+        <div className={styles.notes}>
+          {enchantment.effects.map((effect) => (
+            <p key={effect.effectIds[0]}>
+              {effect.blessing ? '庇佑附魔' : '施放后'}
+              {effect.branch && ` · 接${effect.branch}`}　<EnchantmentText effect={effect} detail />
+              。特殊效果 {effect.effectIds.join(' / ')}
+              {effect.buildup && ` → ${effect.buildup.effectId}`}。
+            </p>
+          ))}
+        </div>
+      )}
       {sample?.metrics && (
         <dl className={styles.skillBuff}>
           {Object.entries(sample.metrics).map(([label, result]) => (
@@ -356,6 +384,9 @@ export default function WeaponSkillPreview({
             </div>
           ))}
         </dl>
+      )}
+      {enchantment?.effects.some((effect) => effect.damageRate) && (
+        <p className={styles.notes}>伤害倍率单独结算，不计入参考面板。</p>
       )}
       {sample?.buff ? (
         <>
@@ -403,11 +434,10 @@ export default function WeaponSkillPreview({
           )}
           <div className={styles.notes}>
             <p>{attackBonusHint}标签只针对直接命中，参考合计未计入词条加成。</p>
-            {enchantment && (
+            {sample?.metrics && enchantment?.effects[0]?.flat && (
               <p>
-                附魔增加 {enchantment.attack} 点{damageName(enchantment.damageType)}攻击参数，参考换算为 +
-                {format(enchantment.attack * WEAPON_REFERENCE_PANEL_RATE)}，持续 {enchantment.duration} 秒。特殊效果{' '}
-                {enchantment.effectIds.join(' / ')}。
+                附魔攻击力参考换算为 +{format(flatEnchantmentBonus(enchantment.effects[0]))}
+                ，已附魔的命中段按各自倍率计算。
               </p>
             )}
             {dot && (
