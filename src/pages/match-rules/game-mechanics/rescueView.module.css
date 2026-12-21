@@ -102,6 +102,27 @@
   max-width: 100%;
 }
 
+.characterSelect {
+  width: 122px;
+}
+
+.ability {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.compactAbility {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.condition {
+  color: var(--theme-text-secondary);
+}
+
 .weapons {
   display: grid;
   grid-template-columns: minmax(0, 128px) minmax(0, 224px);
@@ -189,6 +210,10 @@
 }
 
 @media (max-width: 767px) {
+  .selection {
+    column-gap: 8px;
+  }
+
   .weapons {
     width: 100%;
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
@@ -266,5 +291,11 @@
 
   .select {
     width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .root :global(.ant-segmented[aria-label='救援方式'] .ant-segmented-item) {
+    flex: 1 0 50%;
   }
 }

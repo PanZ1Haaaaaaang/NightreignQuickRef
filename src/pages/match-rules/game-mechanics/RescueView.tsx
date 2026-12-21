@@ -1,5 +1,5 @@
-import { Fragment, useMemo, useState } from 'react';
-import { Button, Checkbox, Collapse, Grid, Segmented, Select } from 'antd';
+import { Fragment, lazy, Suspense, useMemo, useState } from 'react';
+import { Button, Checkbox, Collapse, Grid, Segmented, Select, Spin } from 'antd';
 import type { TableColumnsType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import FilterBar from '@/components/common/FilterBar';
@@ -12,7 +12,6 @@ import {
   baseGroups,
   catalystBase,
   claw,
-  required,
   rescue,
   skillRows,
   skillWeapons,
@@ -25,12 +24,15 @@ import {
   weaponsById,
 } from './rescue';
 import type { RescueRow } from './rescue';
+import { rescueResultColumns } from './rescueResultColumns';
 import styles from './rescueView.module.css';
 
+const NightfarerRescue = lazy(() => import('./NightfarerRescue'));
 const categories = [
   { label: '武器动作', value: 'weapon' },
   { label: '战技', value: 'skill' },
   { label: '魔法与祷告', value: 'spell' },
+  { label: '渡夜者与道具', value: 'nightfarer' },
 ];
 const skillOptions = weaponOptions.filter((w) => skillWeapons.has(w.value));
 const typeOptions = weaponTypes.map(({ value, name }) => ({ value, label: name }));
@@ -132,26 +134,8 @@ function rescueColumns(compact: boolean, showSkillWeapons: boolean): TableColumn
       </div>
     ),
   };
-  const score: TableColumnsType<RescueRow>[number] = {
-    title: '救人值',
-    key: 'score',
-    align: 'center',
-    width: compact ? 76 : 94,
-    sorter: (a, b) => (a.total ?? -1) - (b.total ?? -1),
-    render: (_, row) => <strong className={styles.score}>{row.total ?? '待核实'}</strong>,
-  };
-  if (compact)
-    return [
-      action,
-      score,
-      {
-        title: '一 / 二 / 三倒',
-        key: 'counts',
-        align: 'center',
-        width: 94,
-        render: (_, row) => tiers.map(({ target }) => required(target, row.total) ?? '—').join(' / '),
-      },
-    ];
+  const results = rescueResultColumns<RescueRow>(compact);
+  if (compact) return [action, ...results];
   return [
     action,
     {
@@ -168,17 +152,7 @@ function rescueColumns(compact: boolean, showSkillWeapons: boolean): TableColumn
       width: 155,
       render: (_, row) => row.hits.map((h) => h.rate + '%').join(' + '),
     },
-    score,
-    {
-      title: '满量表所需次数',
-      children: tiers.map(({ name, target, blocks }) => ({
-        key: name,
-        title: blocks === 3 ? '三倒+' : name,
-        width: 70,
-        align: 'center' as const,
-        render: (_, row) => required(target, row.total) ?? '—',
-      })),
-    },
+    ...results,
   ];
 }
 
@@ -215,7 +189,7 @@ function Notes() {
             children: (
               <div className={styles.notes}>
                 <p>
-                  每段救人值取「基础值 ×
+                  武器动作、战技和法术的每段救人值取「基础值 ×
                   救人倍率」的整数部分，再将命中段相加。满量表所需次数按量表总值除以本行救人值、向上取整。连击中的某一击按该击重复命中估算，不包含前置动作或量表回填。
                 </p>
                 <p>
@@ -230,8 +204,10 @@ function Notes() {
                   。三倒回填速度的资料与参数直接折算结果不同，实际每秒回填量待实测。双人模式另有差异，表中次数仅供三人模式参考。
                 </p>
                 <p>
-                  其他救援方式见 <a href="?page=characters&section=nightfarer-skills">渡夜者能力 / 技艺 / 绝招</a> 和{' '}
-                  <a href="?page=characters&section=scholar-knowledge">学者携物知识</a>。
+                  渡夜者与道具的救人值取自{' '}
+                  <a href="?page=characters&section=nightfarer-skills">渡夜者能力 / 技艺 / 绝招</a> 和{' '}
+                  <a href="?page=characters&section=scholar-knowledge">学者携物知识</a>
+                  ，直接按表中分段计算。未列数值的效果不计入查询。
                 </p>
               </div>
             ),
@@ -272,11 +248,16 @@ export default function RescueView() {
   const keyword = query.trim().toLowerCase();
   const isWeapon = mode === 'weapon';
   const isSkill = mode === 'skill';
+  const isNightfarer = mode === 'nightfarer';
   const motions = useMemo(() => weaponRows(weapon ? [weapon] : category.weapons, special), [category, weapon, special]);
   const compare = isWeapon && !weapon;
   const canCompare = compare && motions.some((r) => r.differs) && motions.some((r) => !r.differs);
-  const pool = isWeapon ? motions : isSkill ? skillRows : spellRows;
-  const rows = pool.filter(
+  const attacks: Record<string, { pool: RescueRow[]; placeholder: string }> = {
+    weapon: { pool: motions, placeholder: '搜索动作或攻击 ID' },
+    skill: { pool: skillRows, placeholder: '搜索战技、命中段或攻击 ID' },
+    spell: { pool: spellRows, placeholder: '搜索法术、命中段或攻击 ID' },
+  };
+  const rows = (attacks[mode]?.pool ?? []).filter(
     (row) =>
       (!canCompare || !onlyDifferences || row.differs) &&
       (!isSkill || !skillWeapon || row.weapons?.some((w) => w.id === skillWeapon)) &&
@@ -313,9 +294,7 @@ export default function RescueView() {
         categoryLabel="救援方式"
         searchValue={query}
         onSearchChange={setQuery}
-        searchPlaceholder={
-          isWeapon ? '搜索动作或攻击 ID' : isSkill ? '搜索战技、命中段或攻击 ID' : '搜索法术、命中段或攻击 ID'
-        }
+        searchPlaceholder={attacks[mode]?.placeholder ?? '搜索角色、技能或道具'}
         actions={
           isWeapon ? (
             <div className={styles.weapons}>
@@ -350,74 +329,82 @@ export default function RescueView() {
               allowClear
               onChange={setSkillWeapon}
             />
-          ) : (
+          ) : mode === 'spell' ? (
             <Button onClick={() => setQuery('海摩炮弹')}>海摩炮弹</Button>
-          )
+          ) : null
         }
       />
-      <div className={styles.selection}>
-        {compare && (
-          <span>
-            {category.name}共 {category.weapons.length} 把 · 基础救人值 <b>{category.bases}</b>
-          </span>
-        )}
-        {selected && (
-          <>
-            <WeaponName name={selected.name} label={weaponLabel(selected)} />
-            <span>
-              基础救人值 <b>{selected.base}</b>
-            </span>
-          </>
-        )}
-        {isWeapon && hero && (
-          <Segmented
-            aria-label="武器动作模组"
-            value={special ? 'hero' : 'general'}
-            onChange={(v) => {
-              setSpecial(v === 'hero');
-              setOnlyDifferences(false);
-            }}
-            options={[
-              { label: '通用动作', value: 'general' },
-              { label: <CharacterAvatar name={hero} />, value: 'hero' },
-            ]}
+      {isNightfarer ? (
+        <Suspense fallback={<Spin aria-label="加载渡夜者与道具救人值" />}>
+          <NightfarerRescue keyword={keyword} onSearch={setQuery} compact={!md} />
+        </Suspense>
+      ) : (
+        <>
+          <div className={styles.selection}>
+            {compare && (
+              <span>
+                {category.name}共 {category.weapons.length} 把 · 基础救人值 <b>{category.bases}</b>
+              </span>
+            )}
+            {selected && (
+              <>
+                <WeaponName name={selected.name} label={weaponLabel(selected)} />
+                <span>
+                  基础救人值 <b>{selected.base}</b>
+                </span>
+              </>
+            )}
+            {isWeapon && hero && (
+              <Segmented
+                aria-label="武器动作模组"
+                value={special ? 'hero' : 'general'}
+                onChange={(v) => {
+                  setSpecial(v === 'hero');
+                  setOnlyDifferences(false);
+                }}
+                options={[
+                  { label: '通用动作', value: 'general' },
+                  { label: <CharacterAvatar name={hero} />, value: 'hero' },
+                ]}
+              />
+            )}
+            {canCompare && (
+              <Checkbox checked={onlyDifferences} onChange={(event) => setOnlyDifferences(event.target.checked)}>
+                只看差异
+              </Checkbox>
+            )}
+            {compare && special && category.weapons.some((w) => !w.hero) && <span>无专属动作的武器沿用通用动作。</span>}
+            {isWeapon && (weapon?.id === 33770000 || (compare && weaponType === 57)) && (
+              <span>征兆版隐士的手杖仅列行为参数 1102 可核实的重攻击。</span>
+            )}
+            {isSkill && !selected && <span>同一战技按动作模组与基础值分行，展开可查看对应武器。</span>}
+            {mode === 'spell' && (
+              <span>
+                法杖和圣印记的基础救人值均为 <b>{catalystBase}</b>。多发法术按所列命中段计算。
+              </span>
+            )}
+            <span aria-live="polite">{rows.length} 条</span>
+          </div>
+          <div className={styles.hint}>
+            {compare && '同类武器共用的动作合并显示，有差异时标出适用武器。'}
+            基础值 × 救人倍率，逐段向下取整后相加。次数按各段全中、期间无回填估算。展开可查{compare && '武器名单、'}攻击
+            ID 和分段数值。
+          </div>
+          <PagedTable
+            rowKey="key"
+            size="small"
+            bordered
+            className={styles.table}
+            columns={rescueColumns(!md, isSkill && !selected)}
+            dataSource={rows}
+            contextKey={JSON.stringify([mode, weaponType, weaponId, special, onlyDifferences, skillWeapon, keyword])}
+            tableLayout="fixed"
+            scroll={{ x: md ? 780 : 280 }}
+            expandable={{ columnWidth: md ? 44 : 30, expandedRowRender: (row) => <Breakdown row={row} /> }}
+            locale={{ emptyText: '没有匹配的攻击记录' }}
           />
-        )}
-        {canCompare && (
-          <Checkbox checked={onlyDifferences} onChange={(event) => setOnlyDifferences(event.target.checked)}>
-            只看差异
-          </Checkbox>
-        )}
-        {compare && special && category.weapons.some((w) => !w.hero) && <span>无专属动作的武器沿用通用动作。</span>}
-        {isWeapon && (weapon?.id === 33770000 || (compare && weaponType === 57)) && (
-          <span>征兆版隐士的手杖仅列行为参数 1102 可核实的重攻击。</span>
-        )}
-        {isSkill && !selected && <span>同一战技按动作模组与基础值分行，展开可查看对应武器。</span>}
-        {mode === 'spell' && (
-          <span>
-            法杖和圣印记的基础救人值均为 <b>{catalystBase}</b>。多发法术按所列命中段计算。
-          </span>
-        )}
-        <span aria-live="polite">{rows.length} 条</span>
-      </div>
-      <div className={styles.hint}>
-        {compare && '同类武器共用的动作合并显示，有差异时标出适用武器。'}
-        基础值 × 救人倍率，逐段向下取整后相加。次数按各段全中、期间无回填估算。展开可查{compare && '武器名单、'}攻击 ID
-        和分段数值。
-      </div>
-      <PagedTable
-        rowKey="key"
-        size="small"
-        bordered
-        className={styles.table}
-        columns={rescueColumns(!md, isSkill && !selected)}
-        dataSource={rows}
-        contextKey={JSON.stringify([mode, weaponType, weaponId, special, onlyDifferences, skillWeapon, keyword])}
-        tableLayout="fixed"
-        scroll={{ x: md ? 780 : 280 }}
-        expandable={{ columnWidth: md ? 44 : 30, expandedRowRender: (row) => <Breakdown row={row} /> }}
-        locale={{ emptyText: '没有匹配的攻击记录' }}
-      />
+        </>
+      )}
       <Notes />
     </div>
   );
