@@ -2,11 +2,18 @@ import { WEAPON_CATEGORIES } from '@/features/weapons/weaponCategories';
 import data from '@/data/zh-CN/rescue.json';
 
 type Weapon = (typeof data.weapons)[number];
+interface MotionSource {
+  ids: number[];
+  weapons: Weapon[];
+}
+
 export interface RescueRow {
   key: string;
   name: string;
   skill?: { id: number; name: string };
   weapons?: Weapon[];
+  sources?: MotionSource[];
+  differs?: boolean;
   base: number;
   hits: { id: number; rate: number; points: number; fixed?: number }[];
   alternatives?: number[];
@@ -51,6 +58,20 @@ export const weaponOptions = data.weapons.map((w) => ({
   value: w.id,
   label: `${WEAPON_CATEGORIES[w.type]} · ${weaponLabel(w)}`,
 }));
+export const weaponTypes = Object.entries(WEAPON_CATEGORIES)
+  .map(([key, name]) => {
+    const value = Number(key);
+    const weapons = data.weapons.filter((w) => w.type === value);
+    return {
+      value,
+      name,
+      weapons,
+      options: weapons.map((w) => ({ value: w.id, label: weaponLabel(w) })),
+      bases: [...new Set(weapons.map((w) => w.base))].join(' / '),
+      hero: weapons.find((w) => w.hero)?.hero,
+    };
+  })
+  .filter((type) => type.weapons.length);
 const rates: Record<number, number> = data.rates;
 const fixed: Record<number, number> = data.fixed;
 
@@ -66,13 +87,36 @@ function score(ids: number[], base: number) {
   return { base, hits, total };
 }
 
-export function weaponRows(weapon: Weapon, useSpecial: boolean): RescueRow[] {
-  const index = useSpecial && weapon.special != null ? weapon.special : weapon.moves;
-  return data.modules[index].map(([action, ...ids]) => ({
-    key: `motion-${weapon.id}-${index}-${action}`,
-    name: data.actions[action],
-    ...score(ids, weapon.base),
-  }));
+// 同类武器逐个动作比较。攻击 ID 可能不同，保留各自的来源供搜索和展开核对。
+export function weaponRows(weapons: Weapon[], useSpecial: boolean): RescueRow[] {
+  const groups = new Map<string, { action: number; weapons: Weapon[]; sources: MotionSource[] }>();
+  for (const weapon of weapons) {
+    const index = useSpecial && weapon.special != null ? weapon.special : weapon.moves;
+    for (const [action, ...ids] of data.modules[index]) {
+      // 不能只比较取整后的合计，分段、顺序和每段的倍率都需要相同。
+      const key = JSON.stringify([action, weapon.base, ids.map((id) => [rates[id], fixed[id]])]);
+      let group = groups.get(key);
+      if (!group) {
+        group = { action, weapons: [], sources: [] };
+        groups.set(key, group);
+      }
+      group.weapons.push(weapon);
+      const source = group.sources.find((s) => s.ids.every((id, i) => id === ids[i]));
+      if (source) source.weapons.push(weapon);
+      else group.sources.push({ ids, weapons: [weapon] });
+    }
+  }
+
+  return [...groups.values()]
+    .sort((a, b) => a.action - b.action || b.weapons.length - a.weapons.length)
+    .map(({ action, weapons: members, sources }) => ({
+      key: `motion-${members[0].id}-${useSpecial}-${action}`,
+      name: data.actions[action],
+      weapons: members,
+      differs: members.length !== weapons.length,
+      sources,
+      ...score(sources[0].ids, members[0].base),
+    }));
 }
 
 // 同一战技先区分武器动作模组，再合并同基础值的武器。

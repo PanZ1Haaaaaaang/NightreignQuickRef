@@ -102,6 +102,17 @@
   max-width: 100%;
 }
 
+.weapons {
+  display: grid;
+  grid-template-columns: minmax(0, 128px) minmax(0, 224px);
+  gap: var(--spacing-sm);
+  max-width: 100%;
+}
+
+.weapons :global(.ant-select) {
+  min-width: 0;
+}
+
 .selection,
 .action,
 .sources > div:last-child {
@@ -120,6 +131,21 @@
 .action > span + span {
   color: var(--theme-text-secondary);
   font-size: 13px;
+}
+
+.action .applies {
+  color: var(--color-text-1);
+  line-height: 1.45;
+}
+
+.source {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.source code {
+  margin-inline-end: 12px;
+  color: var(--theme-text-secondary);
 }
 
 .hint {
@@ -163,6 +189,11 @@
 }
 
 @media (max-width: 767px) {
+  .weapons {
+    width: 100%;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  }
+
   .table :global(.ant-table) {
     min-width: 0;
   }
@@ -179,6 +210,11 @@
 
   .action {
     gap: 4px;
+  }
+
+  .action .applies {
+    flex-basis: 100%;
+    font-size: 12px;
   }
 
   .breakdown {

@@ -1,5 +1,5 @@
-import { Fragment, useState } from 'react';
-import { Button, Collapse, Grid, Segmented, Select } from 'antd';
+import { Fragment, useMemo, useState } from 'react';
+import { Button, Checkbox, Collapse, Grid, Segmented, Select } from 'antd';
 import type { TableColumnsType } from 'antd';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import FilterBar from '@/components/common/FilterBar';
@@ -21,6 +21,7 @@ import {
   weaponLabel,
   weaponOptions,
   weaponRows,
+  weaponTypes,
   weaponsById,
 } from './rescue';
 import type { RescueRow } from './rescue';
@@ -32,6 +33,7 @@ const categories = [
   { label: '魔法与祷告', value: 'spell' },
 ];
 const skillOptions = weaponOptions.filter((w) => skillWeapons.has(w.value));
+const typeOptions = weaponTypes.map(({ value, name }) => ({ value, label: name }));
 
 function NearDeath() {
   return (
@@ -74,13 +76,14 @@ function NearDeath() {
 }
 
 function Breakdown({ row }: { row: RescueRow }) {
+  const multipleSources = row.sources && row.sources.length > 1;
   return (
     <div className={styles.breakdown}>
       {row.hits.map((hit, i) => (
         <div key={i}>
           <b>{row.hits.length > 1 && (row.skill?.id === 4080 ? ['弹体', '爆炸'][i] : `第 ${i + 1} 段`)}</b> {row.base} ×{' '}
           {hit.rate}% → {hit.points} 点{hit.fixed ? `，另有固定值 ${hit.fixed}，两者如何合算待核实` : null}
-          <span>AtkParam_Pc · {hit.id}</span>
+          {!multipleSources && <span>AtkParam_Pc · {hit.id}</span>}
         </div>
       ))}
       {!!row.alternatives?.length && <div>同倍率的其他攻击行 {row.alternatives.join('、')}，未重复累加。</div>}
@@ -89,16 +92,23 @@ function Breakdown({ row }: { row: RescueRow }) {
           逐段取整后合计 {row.hits.map((h) => h.points).join(' + ')} = {row.total} 点。只命中部分时，仅计算命中段。
         </div>
       )}
-      {row.weapons && (
-        <div>
-          同模组、同基础值的武器（{row.weapons.length}） {row.weapons.map(weaponLabel).join('、')}
-        </div>
-      )}
+      {multipleSources
+        ? row.sources?.map(({ ids, weapons }) => (
+            <div className={styles.source} key={ids.join('-')}>
+              <code>AtkParam_Pc · {ids.join(' + ')}</code>
+              {weapons.map(weaponLabel).join('、')}
+            </div>
+          ))
+        : row.weapons && (
+            <div>
+              适用武器（{row.weapons.length}） {row.weapons.map(weaponLabel).join('、')}
+            </div>
+          )}
     </div>
   );
 }
 
-function rescueColumns(compact: boolean, showWeapons: boolean): TableColumnsType<RescueRow> {
+function rescueColumns(compact: boolean, showSkillWeapons: boolean): TableColumnsType<RescueRow> {
   const action: TableColumnsType<RescueRow>[number] = {
     title: compact ? '动作' : '动作 / 命中段',
     key: 'action',
@@ -106,7 +116,14 @@ function rescueColumns(compact: boolean, showWeapons: boolean): TableColumnsType
       <div className={styles.action}>
         {row.skill && <SkillLabel paramId={row.skill.id}>{row.skill.name}</SkillLabel>}
         <span>{row.name}</span>
-        {showWeapons && row.weapons && (
+        {row.differs && row.weapons && (
+          <span className={styles.applies}>
+            {row.weapons.length <= 3
+              ? row.weapons.map(weaponLabel).join('、')
+              : `${weaponLabel(row.weapons[0])}等 ${row.weapons.length} 把`}
+          </span>
+        )}
+        {showSkillWeapons && row.weapons && (
           <span>
             {weaponLabel(row.weapons[0])}
             {row.weapons.length > 1 && `等 ${row.weapons.length} 把`}
@@ -242,25 +259,45 @@ function Notes() {
 export default function RescueView() {
   const { md } = Grid.useBreakpoint();
   const [mode, setMode] = useState('weapon');
-  const [weaponId, setWeaponId] = useState(3020000);
+  const [weaponType, setWeaponType] = useState(5);
+  const [weaponId, setWeaponId] = useState<number>();
+  const [searchingWeapons, setSearchingWeapons] = useState(false);
+  const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [skillWeapon, setSkillWeapon] = useState<number>();
   const [special, setSpecial] = useState(false);
   const [query, setQuery] = useState('');
-  const weapon = weaponsById.get(weaponId)!;
+  const category = weaponTypes.find((type) => type.value === weaponType)!;
+  const weapon = weaponId == null ? undefined : weaponsById.get(weaponId);
+  const hero = weapon ? weapon.hero : category.hero;
   const keyword = query.trim().toLowerCase();
   const isWeapon = mode === 'weapon';
   const isSkill = mode === 'skill';
-  const pool = isWeapon ? weaponRows(weapon, special) : isSkill ? skillRows : spellRows;
+  const motions = useMemo(() => weaponRows(weapon ? [weapon] : category.weapons, special), [category, weapon, special]);
+  const compare = isWeapon && !weapon;
+  const canCompare = compare && motions.some((r) => r.differs) && motions.some((r) => !r.differs);
+  const pool = isWeapon ? motions : isSkill ? skillRows : spellRows;
   const rows = pool.filter(
     (row) =>
+      (!canCompare || !onlyDifferences || row.differs) &&
       (!isSkill || !skillWeapon || row.weapons?.some((w) => w.id === skillWeapon)) &&
       (!keyword ||
-        [row.name, row.skill?.name, ...row.hits.map((h) => h.id), ...(row.alternatives ?? [])]
+        [
+          row.name,
+          row.skill?.name,
+          ...(row.sources?.flatMap((s) => s.ids) ?? row.hits.map((h) => h.id)),
+          ...(row.alternatives ?? []),
+        ]
           .join(' ')
           .toLowerCase()
           .includes(keyword)),
   );
   const selected = isWeapon ? weapon : isSkill && skillWeapon ? weaponsById.get(skillWeapon) : undefined;
+  function selectWeapon(type: number, id?: number) {
+    setWeaponType(type);
+    setWeaponId(id);
+    if (type !== weaponType || (id != null && !weaponsById.get(id)?.hero)) setSpecial(false);
+    setOnlyDifferences(false);
+  }
 
   return (
     <div className={styles.root}>
@@ -280,22 +317,38 @@ export default function RescueView() {
           isWeapon ? '搜索动作或攻击 ID' : isSkill ? '搜索战技、命中段或攻击 ID' : '搜索法术、命中段或攻击 ID'
         }
         actions={
-          isWeapon || isSkill ? (
+          isWeapon ? (
+            <div className={styles.weapons}>
+              <Select<number>
+                aria-label="武器类别"
+                showSearch={{ optionFilterProp: 'label' }}
+                options={typeOptions}
+                value={weaponType}
+                onChange={(type) => selectWeapon(type)}
+              />
+              <Select<number>
+                aria-label="指定武器"
+                placeholder={md ? '全部武器 · 可搜武器名' : '全部 · 搜武器'}
+                allowClear
+                showSearch={{ optionFilterProp: 'label', onSearch: (value) => setSearchingWeapons(!!value) }}
+                onOpenChange={(open) => {
+                  if (!open) setSearchingWeapons(false);
+                }}
+                options={searchingWeapons ? weaponOptions : category.options}
+                value={weaponId}
+                onChange={(id) => selectWeapon(weaponsById.get(id)?.type ?? weaponType, id)}
+              />
+            </div>
+          ) : isSkill ? (
             <Select<number>
-              aria-label={isWeapon ? '选择武器' : '按武器筛选战技'}
+              aria-label="按武器筛选战技"
               className={styles.select}
               showSearch={{ optionFilterProp: 'label' }}
-              options={isWeapon ? weaponOptions : skillOptions}
-              value={isWeapon ? weaponId : skillWeapon}
+              options={skillOptions}
+              value={skillWeapon}
               placeholder="全部武器"
-              allowClear={isSkill}
-              onChange={(value) => {
-                if (isSkill) setSkillWeapon(value);
-                else {
-                  setWeaponId(value);
-                  setSpecial(false);
-                }
-              }}
+              allowClear
+              onChange={setSkillWeapon}
             />
           ) : (
             <Button onClick={() => setQuery('海摩炮弹')}>海摩炮弹</Button>
@@ -303,6 +356,11 @@ export default function RescueView() {
         }
       />
       <div className={styles.selection}>
+        {compare && (
+          <span>
+            {category.name}共 {category.weapons.length} 把 · 基础救人值 <b>{category.bases}</b>
+          </span>
+        )}
         {selected && (
           <>
             <WeaponName name={selected.name} label={weaponLabel(selected)} />
@@ -311,18 +369,29 @@ export default function RescueView() {
             </span>
           </>
         )}
-        {isWeapon && weapon.hero && (
+        {isWeapon && hero && (
           <Segmented
             aria-label="武器动作模组"
             value={special ? 'hero' : 'general'}
-            onChange={(v) => setSpecial(v === 'hero')}
+            onChange={(v) => {
+              setSpecial(v === 'hero');
+              setOnlyDifferences(false);
+            }}
             options={[
               { label: '通用动作', value: 'general' },
-              { label: <CharacterAvatar name={weapon.hero} />, value: 'hero' },
+              { label: <CharacterAvatar name={hero} />, value: 'hero' },
             ]}
           />
         )}
-        {isWeapon && weapon.id === 33770000 && <span>征兆版仅列行为参数 1102 可核实的重攻击。</span>}
+        {canCompare && (
+          <Checkbox checked={onlyDifferences} onChange={(event) => setOnlyDifferences(event.target.checked)}>
+            只看差异
+          </Checkbox>
+        )}
+        {compare && special && category.weapons.some((w) => !w.hero) && <span>无专属动作的武器沿用通用动作。</span>}
+        {isWeapon && (weapon?.id === 33770000 || (compare && weaponType === 57)) && (
+          <span>征兆版隐士的手杖仅列行为参数 1102 可核实的重攻击。</span>
+        )}
         {isSkill && !selected && <span>同一战技按动作模组与基础值分行，展开可查看对应武器。</span>}
         {mode === 'spell' && (
           <span>
@@ -332,7 +401,9 @@ export default function RescueView() {
         <span aria-live="polite">{rows.length} 条</span>
       </div>
       <div className={styles.hint}>
-        基础值 × 救人倍率，逐段向下取整后相加。次数按本行各段全部命中、期间无回填估算。展开可查攻击 ID 和分段数值。
+        {compare && '同类武器共用的动作合并显示，有差异时标出适用武器。'}
+        基础值 × 救人倍率，逐段向下取整后相加。次数按各段全中、期间无回填估算。展开可查{compare && '武器名单、'}攻击 ID
+        和分段数值。
       </div>
       <PagedTable
         rowKey="key"
@@ -341,7 +412,7 @@ export default function RescueView() {
         className={styles.table}
         columns={rescueColumns(!md, isSkill && !selected)}
         dataSource={rows}
-        contextKey={JSON.stringify([mode, weaponId, special, skillWeapon, keyword])}
+        contextKey={JSON.stringify([mode, weaponType, weaponId, special, onlyDifferences, skillWeapon, keyword])}
         tableLayout="fixed"
         scroll={{ x: md ? 780 : 280 }}
         expandable={{ columnWidth: md ? 44 : 30, expandedRowRender: (row) => <Breakdown row={row} /> }}
