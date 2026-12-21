@@ -555,6 +555,8 @@ interface WeaponPanelCatalogRow extends WeaponPanelWeaponParam {
 export interface WeaponPanelCatalog extends WeaponPanelParameters {
   meta: { regulation: string; familyCount: number; variantCount: number; source: string };
   families: Readonly<Record<number, readonly number[]>>;
+  /** EquipParamWeapon.spAttribute 按编号分组，未列出的武器行取 0。 */
+  spAttributes: Readonly<Record<number, readonly number[]>>;
   weapons: Readonly<Record<number, WeaponPanelCatalogRow>>;
 }
 
@@ -620,6 +622,15 @@ export interface WeaponSkillHit {
   };
 }
 
+export interface WeaponEnchantment {
+  damageType: WeaponScalingDamageType;
+  attack: number;
+  duration: number;
+  effectIds: readonly number[];
+  spAttribute: number;
+  hitStatus?: StatusType;
+}
+
 interface WeaponSkillSequence {
   label: string;
   attackIds: readonly number[];
@@ -662,12 +673,7 @@ export interface WeaponSkillCatalog {
         hits?: readonly WeaponSkillHit[];
         note?: string;
         fullHit?: WeaponSkillSequence;
-        enchantment?: {
-          damageType: WeaponScalingDamageType;
-          attack: number;
-          duration: number;
-          effectIds: readonly number[];
-        };
+        enchantment?: WeaponEnchantment;
         buff?: {
           behaviorId: number;
           bulletId: number;

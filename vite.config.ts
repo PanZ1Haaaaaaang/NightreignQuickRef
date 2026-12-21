@@ -4,6 +4,7 @@ import inGameEntries from './src/data/zh-CN/in-game-entries.json' with { type: '
 import itemEffects from './src/data/zh-CN/item-effects.json' with { type: 'json' };
 import legendaryEffects from './src/data/zh-CN/legendary-weapon-effects.json' with { type: 'json' };
 import weaponPanel from './src/data/zh-CN/weapon-panel.json' with { type: 'json' };
+import skillPreview from './src/data/zh-CN/weapon-skill-preview.json' with { type: 'json' };
 
 // GitHub Pages 部署在子路径，Vercel 部署在根路径
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
@@ -34,6 +35,25 @@ for (const [id, { name, familyId, iconId }] of Object.entries(weaponPanel.weapon
   weaponReferences[name] = weaponReferences[name] ? { iconId } : { iconId, familyId };
 }
 
+// 图鉴只需附魔参数和固定战技的映射，具体命中段仍在展开战技试算时加载。
+const enchantments = Object.fromEntries(
+  Object.entries(skillPreview.skills).flatMap(([id, skill]) =>
+    'enchantment' in skill ? [[id, { name: skill.name, ...skill.enchantment }]] : [],
+  ),
+);
+const skillPools: Record<number, number[]> = skillPreview.pools;
+const fixedEnchantments: Record<number, number> = {};
+for (const [id, weapon] of Object.entries(skillPreview.weapons)) {
+  const art = weapon.directArt ?? weapon.baseArt;
+  if (!enchantments[art]) continue;
+  if (
+    weapon.directArt !== null ||
+    weapon.pools.every(({ tableId }) => tableId === -1 || skillPools[tableId].every((skill) => skill === art))
+  ) {
+    fixedEnchantments[Number(id)] = art;
+  }
+}
+
 // 第三方依赖分包规则（Vite 8 基于 Rolldown，manualChunks 只接受函数形式）
 const vendorGroups: Array<{ name: string; test: RegExp }> = [
   // 图表库单独成 chunk：只有「角色数据 / 夜王Boss数据」两个懒加载页面会 import，
@@ -55,6 +75,7 @@ export default defineConfig({
     __GOODS_IMAGES_BY_NAME__: JSON.stringify(goodsImagesByName),
     __BLESSING_REFERENCES__: JSON.stringify(blessingReferences),
     __WEAPON_REFERENCES__: JSON.stringify(weaponReferences),
+    __WEAPON_ENCHANTMENTS__: JSON.stringify({ skills: enchantments, fixed: fixedEnchantments }),
   },
   build: {
     rolldownOptions: {

@@ -9,16 +9,14 @@
   min-width: 0;
 }
 
-.catalog,
 .detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 16px 20px;
 }
 
 .sectionHeading,
-.catalogTitle,
-.catalogActions,
 .weaponTitle,
 .category,
 .damageLabel {
@@ -51,12 +49,13 @@
 
 .catalogBody {
   display: grid;
-  grid-template-columns: 144px minmax(0, 1fr) auto;
-  grid-template-areas:
-    'artwork identity totals'
-    'artwork filters filters';
-  gap: 14px 20px;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  grid-template-areas: 'artwork identity totals';
+  gap: 12px 16px;
   align-items: center;
+  padding: 12px;
+  background: var(--content-bg);
+  border-radius: var(--radius-lg);
 }
 
 .artwork {
@@ -110,16 +109,10 @@
   grid-area: identity;
 }
 
-.weaponOption {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .sectionHeading > span,
-.catalogTitle span,
 .category,
-.total span,
+.total > span,
+.totalLabel,
 .field label,
 .points,
 .notes {
@@ -127,23 +120,36 @@
   font-size: 0.875rem;
 }
 
-.catalogFilters,
 .configuration {
   display: grid;
   gap: 12px;
-}
-
-.catalogFilters {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr);
-}
-
-.catalogBody .catalogFilters {
-  grid-area: filters;
-}
-
-.configuration {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   align-items: end;
+}
+
+.options {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--theme-text-secondary);
+  font-size: 0.875rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--theme-primary) 6%, var(--content-bg));
+  border-radius: var(--radius-md);
+}
+
+.choices button[aria-pressed='true'] {
+  background: var(--content-bg);
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+  font-weight: 600;
 }
 
 .relicField {
@@ -233,17 +239,22 @@
   grid-area: totals;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: stretch;
+  row-gap: 10px;
 }
 
 .total {
   display: grid;
   justify-items: start;
-  padding: 8px 16px;
-  min-width: 104px;
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius-md);
-  background: var(--content-bg);
+  grid-template-rows: 24px auto;
+  align-items: center;
+  padding: 0 20px;
+  gap: 5px;
+  min-width: 126px;
+}
+
+.total + .total {
+  border-inline-start: 1px solid var(--panel-border);
 }
 
 .total strong {
@@ -251,6 +262,86 @@
   font-size: 1.65rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
+}
+
+.power,
+.totalLabel,
+.extra,
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.totalLabel {
+  gap: 2px;
+}
+.totalLabel button {
+  color: inherit;
+}
+.power .damageLabel,
+.statuses .damageLabel {
+  gap: 4px;
+}
+.statuses {
+  font-size: 0.875rem;
+  gap: 5px 12px;
+  min-height: 32px;
+}
+.extra {
+  flex-wrap: nowrap;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-text-1);
+  font-size: 1.25rem;
+}
+
+.expression {
+  max-width: min(270px, 72vw);
+  color: var(--theme-text-secondary);
+}
+.identity .enchant {
+  margin-top: 8px;
+}
+.extraValue {
+  color: var(--theme-primary);
+}
+
+.attackDetails {
+  min-width: 0;
+}
+
+.attackDetails summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.attackDetails summary::-webkit-details-marker {
+  display: none;
+}
+
+.attackDetails h3 :global(.anticon) {
+  margin-inline-end: 8px;
+  font-size: 0.75rem;
+}
+
+.attackDetails[open] h3 :global(.anticon) {
+  transform: rotate(90deg);
+}
+
+.attackTable {
+  --table-hover-bg: color-mix(in srgb, var(--theme-primary) 9%, var(--content-bg));
+  margin-top: 16px;
+}
+
+.attackTable .enchanted > td {
+  background: color-mix(in srgb, var(--theme-primary) 6%, var(--content-bg));
+}
+
+.attackTable :global(.ant-table-expanded-row) .notes {
+  color: var(--color-text-1);
 }
 
 .qualityTag {
@@ -427,13 +518,36 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1020px) {
+  .total {
+    padding: 0 12px;
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 900px) {
   .catalogBody {
-    grid-template-columns: 88px minmax(0, 1fr) auto;
+    grid-template-columns: 82px minmax(0, 1fr);
     grid-template-areas:
-      'artwork identity totals'
-      'filters filters filters';
+      'artwork identity'
+      'totals totals';
     gap: 12px;
+  }
+
+  .totals {
+    padding-top: 10px;
+    border-top: 1px solid var(--panel-border);
+  }
+  .total {
+    flex: 1;
+    min-width: 94px;
+    padding: 0 10px;
+  }
+  .total:first-child {
+    padding-left: 0;
+  }
+  .total:last-child {
+    padding-right: 0;
   }
 
   .configuration {
@@ -441,46 +555,60 @@
   }
 
   .configuration > button {
-    grid-column: span 2;
+    width: 100%;
   }
 }
 
 @media (max-width: 660px) {
-  .catalog {
-    scroll-margin-top: 60px;
-  }
-
-  .catalogActions {
-    width: 100%;
-  }
-
-  .catalogActions > button {
-    flex: 1;
-  }
-
   .catalogBody {
-    grid-template-columns: 76px minmax(0, 1fr);
-    grid-template-areas:
-      'artwork identity'
-      'totals totals'
-      'filters filters';
+    padding: 10px;
+    grid-template-columns: 70px minmax(0, 1fr);
   }
 
   .identity h2 {
     font-size: 1.125rem;
   }
 
-  .total {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 8px;
-  }
-
   .total strong {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
+  }
+  .total:has(.power) {
+    flex: 1.4;
+    min-width: 128px;
+  }
+  .totals:has(.total:nth-child(3)) .total:last-child {
+    flex-basis: 100%;
+    border: 0;
+    display: flex;
+    padding: 0;
+    gap: 12px;
+  }
+  .power img,
+  .statuses img {
+    max-width: 18px;
+    height: auto;
+  }
+  .extra {
+    font-size: 1.125rem;
+  }
+  .power {
+    gap: 4px;
+  }
+  .choices {
+    display: grid;
+    flex: 1;
+    min-width: min(100%, 210px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .choices button {
+    padding-inline: 0;
+  }
+  .attackTable :global(.ant-table-cell) {
+    font-size: 0.8125rem;
+    padding-inline: 4px !important;
+  }
+  .attackTable .damageLabel {
+    gap: 4px;
   }
 
   .sourceFields .field {
@@ -502,7 +630,6 @@
     padding: 12px;
   }
 
-  .catalog,
   .detail {
     min-width: 0;
     padding: 12px;
@@ -510,14 +637,6 @@
 
   .characterChoices {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .catalogFilters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .catalogFilters > :last-child {
-    grid-column: span 2;
   }
 
   .scaling {

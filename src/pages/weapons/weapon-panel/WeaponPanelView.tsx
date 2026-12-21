@@ -1,14 +1,13 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { Button, Collapse, Empty, Select, Spin, Table, Tag } from 'antd';
+import { Button, Collapse, Empty, Grid, Select, Spin, Table } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { ExperimentOutlined } from '@ant-design/icons';
+import { ExperimentOutlined, RightOutlined } from '@ant-design/icons';
+import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import { STATUS_LABELS } from '@/assets/icons/status';
-import { weaponImageOf } from '@/assets/icons/weapons';
 import AttackBonusButton from '@/components/common/AttackBonusButton';
 import CharacterAvatar from '@/components/common/CharacterAvatar';
 import CharacterStatLabel from '@/components/common/CharacterStatLabel';
 import DamageTypeIcon from '@/components/common/DamageTypeIcon';
-import GameIcon from '@/components/common/GameIcon';
 import SkillLabel from '@/components/common/SkillLabel';
 import PageShell from '@/components/common/PageShell';
 import Panel from '@/components/common/Panel';
@@ -16,6 +15,7 @@ import ScalingCurveButton from '@/components/common/ScalingCurveButton';
 import StatusIcon from '@/components/common/StatusIcon';
 import { useNightfarerLevels } from '@/features/nightfarers/useNightfarerLevel15';
 import { AFFINITY_LABELS } from '@/features/weapons/weaponAffinities';
+import { enchantmentBonus } from '@/features/weapons/weaponAttributes';
 import {
   calculateWeaponGuardBoost,
   weaponScalingGrade,
@@ -27,7 +27,14 @@ import {
   WEAPON_RELIC_KIND_LABELS,
   WEAPON_RELIC_KINDS,
 } from '@/features/weapons/weaponRelics';
-import type { NightfarerName, StatusType, WeaponPanelCatalog, WeaponScalingDamageType, WeaponSource } from '@/types';
+import type {
+  NightfarerName,
+  StatusType,
+  WeaponEnchantment,
+  WeaponPanelCatalog,
+  WeaponScalingDamageType,
+  WeaponSource,
+} from '@/types';
 import DataManager from '@/utils/dataManager';
 import {
   getCharacterPanels,
@@ -36,6 +43,9 @@ import {
   type ComparisonRow,
 } from './weaponCharacters';
 import WeaponCharacterDrawer from './WeaponCharacterDrawer';
+import { availableCurses, catalogFamilies, QUALITIES } from './weaponCatalog';
+import WeaponPicker from './WeaponPicker';
+import WeaponSummary from './WeaponSummary';
 import styles from './weaponPanelView.module.css';
 
 const WeaponSkillPreview = lazy(() => import('./WeaponSkillPreview'));
@@ -45,50 +55,6 @@ const WeaponBlessingPreview = lazy(() => import('./WeaponBlessingPreview'));
 type Weapon = WeaponPanelCatalog['weapons'][number];
 type PanelResult = ComparisonRow['panel'];
 type PanelPart = PanelResult['parts'][number];
-
-const WEAPON_CATEGORIES: Readonly<Record<number, string>> = {
-  1: '短剑',
-  3: '直剑',
-  5: '大剑',
-  7: '特大剑',
-  9: '曲剑',
-  11: '大曲剑',
-  13: '刀',
-  14: '双头剑',
-  15: '刺剑',
-  16: '重刺剑',
-  17: '斧',
-  19: '大斧',
-  21: '槌',
-  23: '大槌',
-  24: '连枷',
-  25: '矛',
-  28: '大矛',
-  29: '戟',
-  31: '镰刀',
-  35: '拳头',
-  37: '钩爪',
-  39: '软鞭',
-  41: '特大武器',
-  51: '弓',
-  53: '大弓',
-  55: '弩',
-  56: '弩炮',
-  57: '法杖',
-  61: '圣印记',
-  65: '小盾',
-  67: '中盾',
-  69: '大盾',
-  87: '火把',
-};
-
-const QUALITIES = [
-  { label: '白色', short: '白', color: 'default', value: 0 },
-  { label: '蓝色', short: '蓝', color: 'blue', value: 1 },
-  { label: '紫色', short: '紫', color: 'purple', value: 2 },
-  { label: '金色（传说武器）', short: '金', color: 'gold', value: 3 },
-] as const;
-const CURSED_QUALITY = { label: '红色（诅咒武器）', value: 4 };
 
 const DAMAGE_ROWS = [
   { key: 'physical', label: '物理', icon: 'standard', attack: 'attackBasePhysics', guard: 'physGuardCutRate' },
@@ -105,8 +71,6 @@ const SCALING_FIELDS = [
   ['感应', 'correctLuck'],
 ] as const;
 const LEVEL_OPTIONS = Array.from({ length: 15 }, (_, index) => ({ label: `${index + 1} 级`, value: index + 1 }));
-const CATEGORY_OPTIONS = Object.entries(WEAPON_CATEGORIES).map(([value, label]) => ({ label, value: Number(value) }));
-const QUALITY_OPTIONS = [...QUALITIES, CURSED_QUALITY];
 const numberFormat = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 const formatSpellValue = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 4 }).format;
 const format = (value: number) => numberFormat.format(value);
@@ -134,18 +98,11 @@ function panelCurveUses({ parts, spellScaling, buildup }: PanelResult, arcane: n
   ];
 }
 
-function availableCurses(weapon: Weapon) {
-  const sources = getWeaponSources(weapon.familyId);
-  return !sources.length || sources.some((s) => s.value === 'invader') ? weapon.cursedInstances : [];
-}
-
-function qualityOptions(weapon: Weapon, cursedOnly: boolean) {
-  const ordinary = cursedOnly
-    ? []
-    : weapon.levels.map((level) => {
-        const { short, color } = QUALITIES[Math.min(weapon.rarity + level, 3)];
-        return { value: `normal-${level}`, label: `${short} · +${level}`, level, color };
-      });
+function qualityOptions(weapon: Weapon) {
+  const ordinary = weapon.levels.map((level) => {
+    const { short, color } = QUALITIES[Math.min(weapon.rarity + level, 3)];
+    return { value: `normal-${level}`, label: `${short} · +${level}`, level, color };
+  });
   const cursed = [...new Set(availableCurses(weapon).map(({ level }) => level))].map((level) => ({
     value: `cursed-${level}`,
     label: `红 · 诅咒 +${level}`,
@@ -159,6 +116,7 @@ type DamageRow = (typeof DAMAGE_ROWS)[number] & {
   raw: number;
   guardRate: number;
   part?: PanelPart;
+  enchantment: number;
 };
 
 function relicAdjustment({ relicRate, relicOffset, base }: PanelPart) {
@@ -167,19 +125,24 @@ function relicAdjustment({ relicRate, relicOffset, base }: PanelPart) {
   return '';
 }
 
-function referenceFormula(part: PanelPart) {
+function referenceFormula(part: PanelPart, enchantment: number) {
   const sum = `${format(part.base)} + ${format(part.bonus)}`;
   const adjustment = relicAdjustment(part);
   const expression = part.relicOffset ? `（${sum} ${adjustment}）` : `（${sum}）${adjustment}`;
   const adjusted = part.clamped ? `max（0，${expression}）` : expression;
-  return `参考分项${adjusted} × ${WEAPON_REFERENCE_PANEL_RATE} = ${format(referencePart(part))}`;
+  const extra = enchantment ? ` + ${format(enchantment)}（附魔）` : '';
+  return `参考分项${adjusted} × ${WEAPON_REFERENCE_PANEL_RATE}${extra} = ${format(referencePart(part) + enchantment)}`;
 }
 
-const damageColumns = (withAddition: boolean): TableColumnsType<DamageRow> => [
+const damageColumns = (
+  withAddition: boolean,
+  withEnchantment: boolean,
+  compact: boolean,
+): TableColumnsType<DamageRow> => [
   {
     title: '属性',
     key: 'damage',
-    width: 100,
+    width: compact ? 68 : 100,
     render: (_, row) => (
       <span className={styles.damageLabel}>
         <DamageTypeIcon type={row.icon} size={16} />
@@ -187,9 +150,10 @@ const damageColumns = (withAddition: boolean): TableColumnsType<DamageRow> => [
       </span>
     ),
   },
-  { title: '基础攻击力', dataIndex: 'raw', width: 104, align: 'right' },
+  { title: '基础攻击力', dataIndex: 'raw', width: 104, align: 'right', hidden: compact },
   {
     title: '强化后基值',
+    hidden: compact,
     key: 'reinforced',
     width: 104,
     align: 'right',
@@ -197,6 +161,7 @@ const damageColumns = (withAddition: boolean): TableColumnsType<DamageRow> => [
   },
   {
     title: '能力补正加成',
+    hidden: compact,
     key: 'bonus',
     width: 116,
     align: 'right',
@@ -207,20 +172,36 @@ const damageColumns = (withAddition: boolean): TableColumnsType<DamageRow> => [
     key: 'relic',
     width: 96,
     align: 'right',
-    hidden: !withAddition,
+    hidden: !withAddition || compact,
     render: (_, { part }) => (part && relicAdjustment(part)) || '—',
   },
   {
-    title: '参考分项',
-    key: 'reference',
-    width: 96,
+    title: '武器',
+    key: 'weapon',
+    hidden: !compact || !withEnchantment,
     align: 'right',
-    render: (_, { part }) => (part ? <strong>{format(referencePart(part))}</strong> : '—'),
+    render: (_, { part }) => (part ? format(referencePart(part)) : '—'),
   },
   {
-    title: '基础防御减伤率',
+    title: compact ? '附魔' : '附魔加成',
+    key: 'enchantment',
+    hidden: !withEnchantment,
+    width: compact ? 48 : 96,
+    align: 'right',
+    render: (_, { enchantment }) =>
+      enchantment ? <strong className={styles.extraValue}>+{format(enchantment)}</strong> : '—',
+  },
+  {
+    title: compact && withEnchantment ? '合计' : '参考分项',
+    key: 'reference',
+    width: compact ? undefined : 96,
+    align: 'right',
+    render: (_, { part, enchantment }) => (part ? <strong>{format(referencePart(part) + enchantment)}</strong> : '—'),
+  },
+  {
+    title: compact ? '减伤率' : '基础防御减伤率',
     dataIndex: 'guardRate',
-    width: 132,
+    width: compact ? 66 : 132,
     align: 'right',
     render: (value: number) => `${format(value)}%`,
   },
@@ -230,19 +211,20 @@ const comparisonValue = (row: ComparisonRow, type: WeaponScalingDamageType) => {
   const part = panelPart(row.panel, type);
   return part ? referencePart(part) : 0;
 };
-const comparisonDamageColumns: TableColumnsType<ComparisonRow> = DAMAGE_ROWS.map(({ key, label, icon }) => ({
-  title: (
-    <span className={styles.damageLabel}>
-      <DamageTypeIcon type={icon} size={16} />
-      {label}
-    </span>
-  ),
-  key,
-  width: 93,
-  align: 'right',
-  sorter: (a, b) => comparisonValue(a, key) - comparisonValue(b, key),
-  render: (_, row) => format(comparisonValue(row, key)),
-}));
+const comparisonDamageColumns = (enchantment?: WeaponEnchantment): TableColumnsType<ComparisonRow> =>
+  DAMAGE_ROWS.map(({ key, label, icon }) => ({
+    title: (
+      <span className={styles.damageLabel}>
+        <DamageTypeIcon type={icon} size={16} />
+        {label}
+      </span>
+    ),
+    key,
+    width: 93,
+    align: 'right',
+    sorter: (a, b) => comparisonValue(a, key) - comparisonValue(b, key),
+    render: (_, row) => format(comparisonValue(row, key) + enchantmentBonus(key, enchantment)),
+  }));
 
 function buildupLabel(status: StatusType) {
   return (
@@ -253,7 +235,7 @@ function buildupLabel(status: StatusType) {
   );
 }
 
-function comparisonColumns(panel?: PanelResult): TableColumnsType<ComparisonRow> {
+function comparisonColumns(panel?: PanelResult, enchantment?: WeaponEnchantment): TableColumnsType<ComparisonRow> {
   const columns: TableColumnsType<ComparisonRow> = [
     {
       title: '渡夜者',
@@ -285,14 +267,19 @@ function comparisonColumns(panel?: PanelResult): TableColumnsType<ComparisonRow>
       render: (_, row) => format(value(row)),
     });
   });
-  columns.push(...comparisonDamageColumns, {
+  columns.push(...comparisonDamageColumns(enchantment), {
     title: panel?.spellScaling ? '近战合计' : '参考合计',
     key: 'total',
     width: 112,
     align: 'right',
     sorter: (a, b) => a.panel.referenceTotal - b.panel.referenceTotal,
     defaultSortOrder: panel?.spellScaling ? undefined : 'descend',
-    render: (_, { panel }) => <strong>{format(panel.referenceTotal)}</strong>,
+    render: (_, { panel }) => (
+      <strong>
+        {format(panel.referenceTotal)}
+        {enchantment && ` + ${Math.floor(enchantmentBonus(enchantment.damageType, enchantment))}`}
+      </strong>
+    ),
   });
   return columns;
 }
@@ -304,8 +291,8 @@ interface WeaponPanelProps {
 
 function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelProps & { data: WeaponPanelCatalog }) {
   const nightfarers = useNightfarerLevels();
-  const [category, setCategory] = useState<number>();
-  const [rarity, setRarity] = useState<number | undefined>(compareLegendary ? 3 : undefined);
+  const { md } = Grid.useBreakpoint();
+  const families = useMemo(() => catalogFamilies(data), [data]);
   const [selectedFamily, setSelectedFamily] = useState(initialFamilyId);
   const [selection, setSelection] = useState<{
     family: number;
@@ -320,45 +307,20 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [relicSelection, setRelicSelection] = useState<{ family: number; entryId: string }>();
   const [additionSelection, setAdditionSelection] = useState<{ family: number; entryId: string }>();
-  const families = useMemo(() => {
-    const ids = Object.keys(data.families).map(Number);
-    const nameCounts = new Map<string, number>();
-    for (const id of ids) {
-      const { name } = data.weapons[id];
-      nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1);
-    }
-    return ids.map((id) => {
-      const { name } = data.weapons[id];
-      return {
-        value: id,
-        image: weaponImageOf(data.weapons[id].iconId),
-        label: nameCounts.get(name) === 1 ? name : `${name}（${id}）`,
-        hasCurse: data.families[id].some((variant) => availableCurses(data.weapons[variant]).length > 0),
-      };
-    });
-  }, [data]);
-  const cursedOnly = rarity === CURSED_QUALITY.value;
-  const familyOptions = families.filter(({ value, hasCurse }) => {
-    const weapon = data.weapons[value];
-    const matchesQuality = rarity === undefined || (cursedOnly ? hasCurse : weapon.rarity === rarity);
-    return (category === undefined || weapon.wepType === category) && matchesQuality;
-  });
-
-  const selected = familyOptions.find(({ value }) => value === selectedFamily) ?? familyOptions[0];
+  const [enchanted, setEnchanted] = useState(false);
+  const [chosenSkill, setChosenSkill] = useState<number>();
+  const selected =
+    families.find(({ value }) => value === selectedFamily) ??
+    (compareLegendary ? families.find((item) => item.rarity === 3) : undefined) ??
+    families[0];
   const family = selected?.value;
-  const image = selected?.image;
-  const variants =
-    family === undefined
-      ? []
-      : data.families[family].filter((id) => !cursedOnly || availableCurses(data.weapons[id]).length);
+  const variants = data.families[family] ?? [];
   const currentSelection = selection?.family === family ? selection : undefined;
   const variant = variants.find((id) => id === currentSelection?.variant) ?? variants[0];
   const weapon = data.weapons[variant];
   const sources = weapon ? getWeaponSources(weapon.familyId) : [];
   const qualities = weapon
-    ? qualityOptions(weapon, cursedOnly).filter(
-        (option) => !sources.length || sources.some((s) => s.minLevel <= option.level),
-      )
+    ? qualityOptions(weapon).filter((option) => !sources.length || sources.some((s) => s.minLevel <= option.level))
     : [];
   const quality = qualities.find(({ value }) => value === currentSelection?.quality) ?? qualities[0];
   // 红武只来自掉落。切回低于掉落等级的品质时，恢复出击装备。
@@ -388,6 +350,36 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
   const selectedRelic = relicConfig?.options.find(
     ({ entryId, enabled }) => enabled && entryId === relicSelection?.entryId && relicSelection?.family === family,
   );
+  const fixedArt =
+    source?.value === 'invader' || source?.value === 'omen' ? undefined : __WEAPON_ENCHANTMENTS__.fixed[variant];
+  const art = selectedRelic?.targetId ?? fixedArt ?? chosenSkill;
+  const enchantment = art === undefined ? undefined : __WEAPON_ENCHANTMENTS__.skills[art];
+  const active = enchanted ? enchantment : undefined;
+
+  function resetEnchantment() {
+    setChosenSkill(undefined);
+    setEnchanted(false);
+  }
+
+  function chooseWeapon(id: number, cursed: boolean) {
+    if (id === family && cursed === (quality?.color === 'red')) return;
+    const redVariant = cursed && data.families[id].find((key) => availableCurses(data.weapons[key]).length);
+    setSelectedFamily(id);
+    setSelection(
+      redVariant
+        ? {
+            family: id,
+            variant: redVariant,
+            quality: `cursed-${availableCurses(data.weapons[redVariant])[0].level}`,
+          }
+        : undefined,
+    );
+    resetEnchantment();
+    if (id !== family) {
+      setRelicSelection(undefined);
+      setAdditionSelection(undefined);
+    }
+  }
   const relicGroups = relicConfig
     ? WEAPON_RELIC_KINDS.map((kind) => ({
         label: WEAPON_RELIC_KIND_LABELS[kind],
@@ -413,118 +405,44 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
 
   return (
     <PageShell className={styles.page}>
-      <Panel id="weapon-catalog" className={styles.catalog}>
-        <div className={styles.sectionHeading}>
-          <div className={styles.catalogTitle}>
-            <h2>武器图鉴</h2>
-            <span>
-              {familyOptions.length} / {data.meta.familyCount} 把武器
-            </span>
-          </div>
-          <div className={styles.catalogActions}>
-            {weapon && panel && stats && (
-              <ScalingCurveButton
-                current={{
-                  title: `${weapon.name} · ${character} ${level} 级`,
-                  uses: panelCurveUses(panel, stats.感应),
-                }}
-              />
-            )}
-            <AttackBonusButton />
-          </div>
-        </div>
-        <div className={weapon && quality ? styles.catalogBody : undefined}>
-          {weapon && quality && (
+      {selected && (
+        <WeaponPicker
+          families={families}
+          current={selected}
+          legendary={compareLegendary}
+          onChoose={chooseWeapon}
+          actions={
             <>
-              <div className={styles.artwork} data-quality={quality.color}>
-                {image ? (
-                  <GameIcon className={styles.portrait} src={image} size={144} alt={weapon.name} loading="lazy" />
-                ) : (
-                  <span>{WEAPON_CATEGORIES[weapon.wepType]}</span>
-                )}
-              </div>
-              <div className={styles.identity}>
-                <h2>{weapon.name}</h2>
-                <div className={styles.category}>
-                  {image && WEAPON_CATEGORIES[weapon.wepType]}
-                  <Tag color={quality.color} className={styles.qualityTag}>
-                    {quality.label}
-                  </Tag>
-                  {source && <Tag>{source.label}</Tag>}
-                  {blessingHref && (
-                    <Button href={blessingHref} type="link" size="small">
-                      查看庇佑
-                    </Button>
-                  )}
-                </div>
-              </div>
-              <div className={styles.totals} aria-live="polite">
-                {spell && (
-                  <div className={styles.total}>
-                    <span>{spell.label}</span>
-                    <strong>{spell.total}</strong>
-                  </div>
-                )}
-                <div className={styles.total}>
-                  <span>{spell ? '近战参考面板' : '参考面板'}</span>
-                  {panel ? (
-                    <strong>{format(panel.referenceTotal)}</strong>
-                  ) : nightfarers ? (
-                    <strong>—</strong>
-                  ) : (
-                    <Spin size="small" />
-                  )}
-                </div>
-              </div>
+              {weapon && panel && stats && (
+                <ScalingCurveButton
+                  current={{
+                    title: `${weapon.name} · ${character} ${level} 级`,
+                    uses: panelCurveUses(panel, stats.感应),
+                  }}
+                />
+              )}
+              <AttackBonusButton />
             </>
+          }
+        >
+          {weapon && quality && (
+            <WeaponSummary
+              data={data}
+              variant={variant}
+              image={selected.image}
+              quality={quality}
+              source={source?.label}
+              blessingHref={blessingHref}
+              panel={panel}
+              loading={!nightfarers}
+              addition={addition}
+              enchantment={enchantment}
+              enabled={enchanted}
+              onToggle={setEnchanted}
+            />
           )}
-          <div className={styles.catalogFilters}>
-            <div className={styles.field}>
-              <label htmlFor="weapon-category">武器类别</label>
-              <Select
-                id="weapon-category"
-                allowClear
-                placeholder="所有类别"
-                value={category}
-                options={CATEGORY_OPTIONS}
-                onChange={setCategory}
-              />
-            </div>
-            <div className={styles.field}>
-              <label htmlFor="weapon-base-rarity">品质筛选</label>
-              <Select
-                id="weapon-base-rarity"
-                allowClear
-                placeholder="所有品质"
-                value={rarity}
-                options={QUALITY_OPTIONS}
-                onChange={setRarity}
-              />
-            </div>
-            <div className={styles.field}>
-              <label htmlFor="weapon-choice">武器</label>
-              <Select
-                id="weapon-choice"
-                showSearch={{ optionFilterProp: 'label' }}
-                placeholder="搜索武器名称"
-                value={family}
-                options={familyOptions}
-                optionRender={({ data: option }) => (
-                  <span className={styles.weaponOption}>
-                    <GameIcon src={option.image} size={22} loading="lazy" />
-                    {option.label}
-                  </span>
-                )}
-                onChange={(id) => {
-                  setSelectedFamily(id);
-                  setSelection(undefined);
-                }}
-                notFoundContent="没有匹配的武器"
-              />
-            </div>
-          </div>
-        </div>
-      </Panel>
+        </WeaponPicker>
+      )}
 
       {weapon && family !== undefined && quality ? (
         <>
@@ -539,18 +457,13 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                   disabled={qualities.length === 1}
                   onChange={(value, option) => {
                     if (!option || Array.isArray(option)) return;
-                    setSelection({ family, variant, quality: value, source: sourceFor(option, source?.value)?.value });
+                    const nextSource = sourceFor(option, source?.value)?.value;
+                    // 普通强化保留原有战技，降级或切换掉落来源时要重新检查候选。
+                    const keepSkill =
+                      fixedArt || (quality.color !== 'red' && option.color !== 'red' && option.level >= quality.level);
+                    if (!keepSkill || nextSource !== source?.value) resetEnchantment();
+                    setSelection({ family, variant, quality: value, source: nextSource });
                   }}
-                />
-              </div>
-              <div className={styles.field}>
-                <label htmlFor="weapon-affinity">质变</label>
-                <Select
-                  id="weapon-affinity"
-                  value={variant}
-                  disabled={variants.length <= 1}
-                  options={variants.map((value) => ({ value, label: AFFINITY_LABELS[data.weapons[value].affinity] }))}
-                  onChange={(value) => setSelection({ family, variant: value, quality: quality.value })}
                 />
               </div>
               <div className={styles.field}>
@@ -572,6 +485,31 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                 泪滴转职{conversionCount > 0 && `（${conversionCount}）`}
               </Button>
             </div>
+            {variants.length > 1 && (
+              <div className={styles.options}>
+                <span>武器质变</span>
+                <div className={styles.choices} id="weapon-affinity" role="group" aria-label="武器质变">
+                  {variants.map((id) => {
+                    const label = AFFINITY_LABELS[data.weapons[id].affinity];
+                    return (
+                      <Button
+                        key={id}
+                        type="text"
+                        aria-pressed={id === variant}
+                        aria-label={label}
+                        onClick={() => {
+                          if (id === variant) return;
+                          resetEnchantment();
+                          setSelection({ family, variant: id, quality: quality.value });
+                        }}
+                      >
+                        {label.replace('质变', '')}
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {source && (sources.length > 1 || relicConfig) && (
               <div className={styles.relicField}>
                 <div className={styles.sourceFields}>
@@ -582,14 +520,16 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                         id="weapon-source"
                         value={source.value}
                         options={sources}
-                        disabled={cursedOnly}
                         onChange={(value) => {
                           const next = sources.find((s) => s.value === value);
                           if (!next) return;
                           const nextQuality = qualities.find(
                             (q) => q.color !== 'red' && q.level >= Math.max(quality.level, next.minLevel),
                           );
-                          if (nextQuality) setSelection({ family, variant, quality: nextQuality.value, source: value });
+                          if (nextQuality) {
+                            resetEnchantment();
+                            setSelection({ family, variant, quality: nextQuality.value, source: value });
+                          }
                         }}
                       />
                     </div>
@@ -605,6 +545,7 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                         value={selectedRelic?.entryId}
                         options={relicGroups}
                         onChange={(entryId) => {
+                          resetEnchantment();
                           if (!entryId || family === undefined) {
                             setRelicSelection(undefined);
                             return;
@@ -614,21 +555,34 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                       />
                     </div>
                   )}
-                  {relicConfig && relicConfig.additions.length > 0 && (
-                    <div className={`${styles.field} ${styles.relicChoice}`}>
-                      <label htmlFor="weapon-relic-addition">出击遗物 · 附加属性或异常</label>
-                      <Select
-                        id="weapon-relic-addition"
-                        allowClear
-                        showSearch={{ optionFilterProp: 'label' }}
-                        placeholder="选择一条附加属性或异常的遗物词条"
-                        value={addition?.value}
-                        options={[...relicConfig.additions]}
-                        onChange={(entryId) => setAdditionSelection(entryId ? { family, entryId } : undefined)}
-                      />
-                    </div>
-                  )}
                 </div>
+                {relicConfig && relicConfig.additions.length > 0 && (
+                  <div className={styles.options}>
+                    <span>出击附加</span>
+                    <div
+                      className={styles.choices}
+                      role="group"
+                      id="weapon-relic-addition"
+                      aria-label="出击遗物 · 附加属性或异常"
+                    >
+                      <Button type="text" aria-pressed={!addition} onClick={() => setAdditionSelection(undefined)}>
+                        无
+                      </Button>
+                      {relicConfig.additions.map((option) => (
+                        <Button
+                          type="text"
+                          key={option.value}
+                          aria-label={option.label}
+                          title={option.label}
+                          aria-pressed={option.value === addition?.value}
+                          onClick={() => setAdditionSelection({ family, entryId: option.value })}
+                        >
+                          {'element' in option ? DAMAGE_LABELS[option.element] : STATUS_LABELS[option.status]}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <p className={styles.notes}>
                   {relicConfig && (
                     <>
@@ -685,50 +639,70 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                 </p>
               </div>
             )}
-            <div className={styles.sectionHeading}>
-              <h3>攻击与防御</h3>
-              <span>
-                防御强度 <strong>{format(guardBoost.total)}</strong>
-                {guardBoost.rate !== 1 && `（基础 ${format(guardBoost.base)} × ${guardBoost.rate}）`}
-              </span>
-            </div>
-            <Table
-              key={`${variant}-${addition?.value ?? ''}`}
-              rowKey="key"
-              size="small"
-              columns={damageColumns(!!addition)}
-              dataSource={DAMAGE_ROWS.map((damage) => ({
-                ...damage,
-                raw: weapon[damage.attack],
-                guardRate: weapon[damage.guard],
-                part: panel && panelPart(panel, damage.key),
-              }))}
-              pagination={false}
-              expandable={{
-                columnWidth: 32,
-                rowExpandable: ({ part }) => !!(part?.base || part?.relicOffset),
-                expandedRowRender: ({ part }) =>
-                  part && (
-                    <div className={styles.notes}>
-                      {part.base > 0 && (
-                        <p>
-                          {part.curveId} 号曲线 · 强化后基值 {format(part.base)}
-                        </p>
-                      )}
-                      {part.scaling
-                        .filter(({ weight }) => weight > 0)
-                        .map(({ stat, points, weight, growth, multiplier }) => (
-                          <p key={stat}>
-                            {stat} {points} 点　{format(part.base)} × 补正权重 {format(weight)}% × 成长值{' '}
-                            {format(growth)}% = {format(part.base * multiplier)}
+            <details open className={styles.attackDetails}>
+              <summary className={styles.sectionHeading}>
+                <h3>
+                  <RightOutlined aria-hidden />
+                  攻击与防御
+                </h3>
+                <span>
+                  防御强度 <strong>{format(guardBoost.total)}</strong>
+                  {guardBoost.rate !== 1 && `（基础 ${format(guardBoost.base)} × ${guardBoost.rate}）`}
+                </span>
+              </summary>
+              <Table
+                key={`${variant}-${addition?.value ?? ''}-${active?.damageType ?? ''}`}
+                rowKey="key"
+                size="small"
+                className={styles.attackTable}
+                rowClassName={(row) => (row.enchantment ? styles.enchanted : '')}
+                columns={damageColumns(!!addition, !!active, !md)}
+                dataSource={DAMAGE_ROWS.map((damage) => ({
+                  ...damage,
+                  raw: weapon[damage.attack],
+                  guardRate: weapon[damage.guard],
+                  part: panel && panelPart(panel, damage.key),
+                  enchantment: enchantmentBonus(damage.key, active),
+                }))}
+                pagination={false}
+                expandable={{
+                  columnWidth: 32,
+                  rowExpandable: ({ part, enchantment }) => !!(part?.base || part?.relicOffset || enchantment),
+                  expandedRowRender: ({ part, raw, enchantment }) =>
+                    part && (
+                      <div className={styles.notes}>
+                        {!md && (
+                          <p>
+                            基础攻击力 {raw} · 能力补正加成 {format(part.bonus)}
+                            {relicAdjustment(part) && ` · 遗物调整 ${relicAdjustment(part)}`}
                           </p>
-                        ))}
-                      <p>{referenceFormula(part)}</p>
-                    </div>
-                  ),
-              }}
-              scroll={{ x: addition ? 780 : 684 }}
-            />
+                        )}
+                        {part.base > 0 && (
+                          <p>
+                            {part.curveId} 号曲线 · 强化后基值 {format(part.base)}
+                          </p>
+                        )}
+                        {part.scaling
+                          .filter(({ weight }) => weight > 0)
+                          .map(({ stat, points, weight, growth, multiplier }) => (
+                            <p key={stat}>
+                              {stat} {points} 点　{format(part.base)} × 补正权重 {format(weight)}% × 成长值{' '}
+                              {format(growth)}% = {format(part.base * multiplier)}
+                            </p>
+                          ))}
+                        {active && enchantment > 0 && (
+                          <p>
+                            {active.name}附魔　{active.attack} × {WEAPON_REFERENCE_PANEL_RATE} = +{format(enchantment)}
+                            ，持续 {active.duration} 秒。
+                          </p>
+                        )}
+                        <p>{referenceFormula(part, enchantment)}</p>
+                      </div>
+                    ),
+                }}
+                scroll={{ x: md ? 684 + (addition ? 96 : 0) + (active ? 96 : 0) : active ? 312 : 256 }}
+              />
+            </details>
             <div className={styles.sectionHeading}>
               <h3>基础补正</h3>
               <span>补正等级与权重</span>
@@ -826,6 +800,11 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                             current={current}
                             characters={characters}
                             relic={selectedRelic?.kind === 'skill' ? selectedRelic : undefined}
+                            enchantmentActive={!!active}
+                            onEnchantmentChange={(id, enabled) => {
+                              setChosenSkill(id);
+                              setEnchanted(enabled);
+                            }}
                           />
                         )}
                       </Suspense>
@@ -848,7 +827,7 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
                       key={[spell?.label, ...meters.map(({ status }) => status)].join('-')}
                       rowKey="name"
                       size="small"
-                      columns={comparisonColumns(panel)}
+                      columns={comparisonColumns(panel, active)}
                       showSorterTooltip={false}
                       dataSource={characters}
                       loading={!nightfarers}
@@ -870,8 +849,9 @@ function WeaponCatalog({ data, compareLegendary, initialFamilyId }: WeaponPanelP
       <div className={styles.notes}>
         <p>
           参考面板将强化后的各项基础攻击力与能力补正加成相加，计入所选出击遗物的调整，乘 {WEAPON_REFERENCE_PANEL_RATE}{' '}
-          后对合计向下取整。分项保留两位小数。
+          后对合计向下取整。分项最多保留两位小数。
         </p>
+        <p>临时附魔的额外攻击力单独显示，计入「攻击与防御」和渡夜者对比。战技试算按各命中段的生效时机独立计算。</p>
         <p>小盾、中盾、大盾和火把的防御强度随强化提升。此处按装备自身的强化倍率计算，未计持握、附魔和角色效果。</p>
         <p>
           试算使用当前等级和转职配置的能力点。动作倍率、庇佑、外部增益与目标减伤另行结算。红色品质使用该诅咒实例的基础强化等级，词条效果另计。

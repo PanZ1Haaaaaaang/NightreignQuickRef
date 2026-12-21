@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Empty, Grid, Modal, Table, Tag } from 'antd';
+import { Button, Checkbox, Empty, Grid, Modal, Table, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { DAMAGE_LABELS } from '@/assets/icons/damage';
 import { STATUS_LABELS } from '@/assets/icons/status';
@@ -184,6 +184,8 @@ interface WeaponSkillPreviewProps {
   current: ComparisonRow;
   characters: ComparisonRow[];
   relic?: WeaponRelicOption;
+  enchantmentActive: boolean;
+  onEnchantmentChange: (skillId: number, enabled: boolean) => void;
 }
 
 function HitComparison({
@@ -273,6 +275,8 @@ export default function WeaponSkillPreview({
   current,
   characters,
   relic,
+  enchantmentActive,
+  onEnchantmentChange,
 }: WeaponSkillPreviewProps) {
   const { panel, stats } = current;
   const { md } = Grid.useBreakpoint();
@@ -310,7 +314,15 @@ export default function WeaponSkillPreview({
         {options.length > 1 ? (
           <div className={styles.field}>
             <label htmlFor="weapon-skill-choice">战技候选</label>
-            <SkillSelect id="weapon-skill-choice" value={value} options={options} onChange={setSelection} />
+            <SkillSelect
+              id="weapon-skill-choice"
+              value={value}
+              options={options}
+              onChange={(id) => {
+                setSelection(id);
+                onEnchantmentChange(id, false);
+              }}
+            />
           </div>
         ) : (
           <div className={styles.weaponTitle}>
@@ -326,6 +338,11 @@ export default function WeaponSkillPreview({
             {skill.branchCosts?.map(({ label, cost }) => `${label} ${cost}`).join(' · ') ??
               `${skill.fp}${skill.followupFp > 0 ? ` · ${skill.followupLabel ?? '续发'} ${skill.followupFp}` : ''}`}
           </span>
+        )}
+        {enchantment && (
+          <Checkbox checked={enchantmentActive} onChange={(e) => onEnchantmentChange(value, e.target.checked)}>
+            在武器面板预览附魔
+          </Checkbox>
         )}
       </div>
       {relic && <p className={styles.notes}>已按出击遗物「{relic.label}」改写战技。</p>}
