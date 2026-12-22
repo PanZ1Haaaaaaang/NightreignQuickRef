@@ -1,6 +1,34 @@
-# GitHub Pages 部署指南
+# 版本管理与 GitHub Pages 部署指南
 
 本 fork 从 `self-deploy` 构建，在 `gh-pages` 分支发布静态产物。部署命令由维护者在本地执行。 [当前 fork](https://github.com/PanZ1Haaaaaaang/NightreignQuickRef) · [线上速查手册](https://PanZ1Haaaaaaang.github.io/NightreignQuickRef/)
+
+## 版本管理
+
+项目采用 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。[package.json](../package.json) 的 `version` 记录项目版本，例如 `1.0.0`。对应的 Git 标签为 `v1.0.0`。游戏的 App Ver. 和 Reg Ver. 由 [versionConfig.ts](../src/config/versionConfig.ts) 维护，发布项目时无需同步更改。
+
+从 `1.0.0` 开始，站点将已分享的页面链接和页内定位作为公开接口，包括 `?page=<slug>&section=<anchorId>` 和武器图鉴的 `weapon` 参数。调整导航或目录时，优先保留旧链接到原内容的映射。参见[链接解析逻辑](../src/utils/navigationUrl.ts)。
+
+| 变更范围 | 从 1.0.0 升至 | 示例 |
+| --- | --- | --- |
+| 修订号，兼容性修复 | `1.0.1` | 修正掉落概率、修复武器图鉴定位错误 |
+| 次版本号，兼容新增或标记弃用 | `1.1.0` | 增加查询页签，或宣布旧参数将弃用并保留兼容 |
+| 主版本号，不兼容变更 | `2.0.0` | 移除旧链接支持，导致已有收藏无法定位到原内容 |
+
+一次发行包含多种改动时，按影响最大的变更递增版本号，较低位归零。内部重构不影响公开接口时，无需因此递增主版本号。
+
+### 准备发行
+
+1. 日常开发时，在 [CHANGELOG.md](../CHANGELOG.md) 的「未发布」下记录玩家可感知的变化。按需分为新增、改进、修复和不兼容变更。涉及不兼容变更时写明替代入口或迁移方法。
+2. 发行前确定版本号，更新 `package.json` 的 `version`，将本次内容移到「未发布」下方同名版本的小节中，保留「未发布」供下次使用。发布日期以 GitHub Releases 为准。
+3. 运行 `pnpm run lint`、`pnpm run fmt:check`，按下文完成[构建与本地预览](#环境与本地预览)。确认版本号与日志一致后，将两者一并提交到 `self-deploy`，由维护者推送。示例提交标题为 `chore(release): 将项目版本更新为 1.0.0`。
+
+### 发布 GitHub Release
+
+1. 在 GitHub 确认 `self-deploy` 最新提交就是已验证的发行提交。打开[新建发行版](https://github.com/PanZ1Haaaaaaang/NightreignQuickRef/releases/new)，创建对应标签（如 `v1.0.0`），目标选择 `self-deploy`。若分支已有后续提交，先为原发行提交创建标签，再选择该标签。
+2. 标题包含标签名，例如「v1.0.0 - 首个正式版本」。将更新日志中对应版本的内容复制到发行说明。正式版不勾选预发行选项，核对后发布。
+3. 在[发行版列表](https://github.com/PanZ1Haaaaaaang/NightreignQuickRef/releases)确认标签指向预期提交。已发布的标签不移动、不复用。后续修正随新版本发行。参见 [GitHub 发行版管理指南](https://docs.github.com/zh/repositories/releasing-projects-on-github/managing-releases-in-a-repository)。
+
+GitHub Release 记录源码版本。更新线上站点需另行执行下方的 [Pages 发布步骤](#发布更新)。如需让站点与某个发行版一致，部署前确认本地工作区干净且当前提交与该标签指向同一提交。
 
 ## 环境与本地预览
 
