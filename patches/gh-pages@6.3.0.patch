@@ -1,0 +1,17 @@
+diff --git a/lib/git.js b/lib/git.js
+--- a/lib/git.js
++++ b/lib/git.js
+@@ -142,6 +142,11 @@
+-Git.prototype.rm = function (files) {
++Git.prototype.rm = async function (files) {
+   if (!Array.isArray(files)) {
+     files = [files];
+   }
+-  return this.exec('rm', '--ignore-unmatch', '-r', '-f', '--', ...files);
++  // Keep git rm below the Windows command-line limit and serialize index writes.
++  const batchSize = 50;
++  for (let i = 0; i < files.length; i += batchSize) {
++    await this.exec('rm', '--ignore-unmatch', '-r', '-f', '--', ...files.slice(i, i + batchSize));
++  }
++  return this;
+ };

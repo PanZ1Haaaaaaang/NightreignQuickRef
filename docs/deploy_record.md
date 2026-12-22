@@ -52,4 +52,12 @@ pnpm run preview
 2. 运行 `pnpm run deploy`。脚本先执行生产构建，成功后将 `dist/` 发布到 `origin` 的 `gh-pages` 分支。脚本包含远程推送。 [部署脚本](../package.json)
 3. 在 GitHub **Actions** 查看 Pages 部署状态。发布成功后打开线上站点，检查首页、页面切换和静态资源。如果资源出现 404，检查 Pages 发布分支、根目录与 Vite 基路径。 [线上速查手册](https://PanZ1Haaaaaaang.github.io/NightreignQuickRef/)
 
+## Windows 部署报错 `spawn ENAMETOOLONG`
+
+如果构建成功后错误栈指向 `Git.rm`，通常是旧资源路径合在一起超出了 [Windows 命令行长度限制](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw)。项目通过 [pnpm 配置](../pnpm-workspace.yaml) 为 `gh-pages` 应用[分批清理补丁](../patches/gh-pages@6.3.0.patch)，每批最多处理 50 条路径。
+
+拉取补丁后运行 `pnpm install --frozen-lockfile`。已有最新的 `dist/` 时，可用 `pnpm exec gh-pages -d dist --no-push` 验证清理和复制流程。该命令会读取远端分支并在本地缓存中生成提交，不会推送。正式部署仍执行 `pnpm run deploy`。
+
+升级 `gh-pages` 时先确认新版本能分批清理旧文件。验证通过后再移除补丁及对应的 `patchedDependencies` 配置，并更新锁文件。
+
 原项目由 Cecilia（xxiixi）创建和维护。 [原仓库](https://github.com/xxiixi/NightreignQuickRef) · [原站点](https://xxiixi.github.io/NightreignQuickRef/) · [站点署名配置](../src/config/siteConfig.ts)

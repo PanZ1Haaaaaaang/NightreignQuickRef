@@ -1,2 +1,5 @@
 minimumReleaseAgeExclude:
   - '@types/react@19.3.1'
+
+patchedDependencies:
+  gh-pages@6.3.0: patches/gh-pages@6.3.0.patch
