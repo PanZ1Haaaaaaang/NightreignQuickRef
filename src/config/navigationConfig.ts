@@ -340,7 +340,7 @@ export const NAV_PAGES: NavPage[] = [
     slug: 'enemies-events',
     label: '强敌与事件',
     icon: '🗺️',
-    desc: '由地图种子决定：野生Boss、种族克制、特殊地形与事件',
+    desc: '野生Boss、种族克制、特殊地形与事件、夜王推断',
     badges: ['种子'],
     group: '对局内容',
     sections: [
@@ -352,6 +352,7 @@ export const NAV_PAGES: NavPage[] = [
         anchorId: 'special-events',
         tabKey: 'special-events',
       },
+      { key: '夜王推断', label: '🔎 夜王推断', anchorId: 'nightlord-inference', tabKey: 'nightlord-inference' },
     ],
   },
 ];

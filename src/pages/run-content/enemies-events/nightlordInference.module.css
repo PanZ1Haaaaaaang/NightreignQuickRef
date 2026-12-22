@@ -1,0 +1,87 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
+.heading > span {
+  color: var(--theme-text-secondary);
+}
+
+.section strong {
+  color: var(--color-text-1);
+}
+
+.heading strong,
+.result strong {
+  font-size: 15px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.result {
+  padding: 12px var(--spacing-md);
+}
+
+.result > div {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.boss {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 999px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section .table :global(.ant-table) {
+    min-width: 0;
+    touch-action: auto;
+  }
+
+  .section .table :global(.ant-table-thead) > tr > th {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 6px;
+  }
+}

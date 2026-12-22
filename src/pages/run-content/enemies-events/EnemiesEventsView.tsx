@@ -6,6 +6,7 @@ import EnemyRaceSection from './EnemyRaceSection';
 import WildBossSection from './WildBossSection';
 
 const SpecialEventsSection = lazy(() => import('./SpecialEventsSection'));
+const NightlordInferenceSection = lazy(() => import('./NightlordInferenceSection'));
 
 const EnemiesEventsView = (props: PageTabProps) => (
   <RunContentTabs
@@ -28,6 +29,17 @@ const EnemiesEventsView = (props: PageTabProps) => (
           <div id="special-events">
             <Suspense fallback={<Spin style={{ display: 'block', margin: '50px auto' }} />}>
               <SpecialEventsSection active={props.activeSubTab === 'special-events'} />
+            </Suspense>
+          </div>
+        ),
+      },
+      {
+        key: 'nightlord-inference',
+        label: '🔎 夜王推断',
+        children: (
+          <div id="nightlord-inference">
+            <Suspense fallback={<Spin style={{ display: 'block', margin: '50px auto' }} />}>
+              <NightlordInferenceSection />
             </Suspense>
           </div>
         ),
