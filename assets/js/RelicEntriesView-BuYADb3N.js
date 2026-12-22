@@ -1,0 +1,1 @@
+import{t as r}from"./EntryDetailView-CnNcEzJW.js";import{t}from"./react-vendor-Bjh50RZr.js";var s=t(),a=t=>(0,s.jsx)(r,{...t,scope:"局外"});export{a as default};

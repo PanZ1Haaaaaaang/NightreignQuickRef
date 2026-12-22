@@ -1,0 +1,1 @@
+import{rt as r,st as a}from"./antd-vendor-CL_6rFCI.js";import{t as n}from"./react-vendor-Bjh50RZr.js";var e=n();function s({wielded:n,onChange:s}){return(0,e.jsxs)(r,{wrap:!0,children:[(0,e.jsx)("span",{children:"手标表示仅握持时生效"}),(0,e.jsx)(a,{"aria-label":"握持状态预览",options:["已握持","未握持"],value:n?"已握持":"未握持",onChange:r=>s("已握持"===r)})]})}export{s as t};
