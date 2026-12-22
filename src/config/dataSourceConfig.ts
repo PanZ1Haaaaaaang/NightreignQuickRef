@@ -33,6 +33,36 @@ export const WEAPON_BLESSING_REFERENCE: DataSourceItem = {
   icon: 'baidu',
 };
 
+export const MURK_REFERENCE: DataSourceItem = {
+  title: '打一局掉多少暗痕',
+  url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=4d1e72ef5edf&new_post_share_style_v2=1',
+  icon: 'xiaoheihe',
+};
+
+export const GREAT_HOLLOW_TOWER_REFERENCE: DataSourceItem = {
+  title: 'GameWith · 大空洞双塔暗痕奖励',
+  url: 'https://gamewith.jp/eldenring/532495',
+  icon: 'link',
+};
+
+export const SIGIL_REFERENCES: DataSourceItem[] = [
+  {
+    title: '万代南梦宫 · 永夜王首次击败奖励',
+    url: 'https://en.bandainamcoent.eu/elden-ring/news/the-everdark-sovereigns-have-emerged-elden-ring-nightreign',
+    icon: 'link',
+  },
+  {
+    title: 'Eldenpedia · 为王之证',
+    url: 'https://eldenring.wiki.gg/wiki/Sovereign_Sigils',
+    icon: 'link',
+  },
+  {
+    title: 'leporis · 深夜模式结算实测',
+    url: 'https://note.com/aim_les0121/n/n64c85f0dee2c',
+    icon: 'link',
+  },
+];
+
 export const RESCUE_REFERENCES: DataSourceItem[] = [
   {
     title: 'Supuritto · 共感术救人值传递比例（待实测）',
@@ -267,11 +297,7 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=b0e972d8c91f&new_post_share_style_v2=1',
         icon: 'xiaoheihe',
       },
-      {
-        title: '打一局掉多少暗痕',
-        url: 'https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=4d1e72ef5edf&new_post_share_style_v2=1',
-        icon: 'xiaoheihe',
-      },
+      MURK_REFERENCE,
     ],
   },
   {
@@ -329,6 +355,8 @@ export const DATA_SOURCE_CONFIG: DataSourceGroup[] = [
         icon: 'link',
       },
       ...RESCUE_REFERENCES.filter(({ icon }) => icon !== 'bilibili'),
+      GREAT_HOLLOW_TOWER_REFERENCE,
+      ...SIGIL_REFERENCES,
       EXTRA_POWER_MAP,
     ],
   },

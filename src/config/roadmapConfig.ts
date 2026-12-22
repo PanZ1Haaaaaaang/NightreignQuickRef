@@ -7,6 +7,7 @@ export interface RoadmapTodoGroup {
 }
 
 export const LATEST_UPDATES: string[] = [
+  '暗痕、为王之证赚取',
   '救人值与濒死量表查询',
   '武器图鉴补齐全部武器图片',
   '夜王头像焕新',
@@ -17,10 +18,6 @@ export const LATEST_UPDATES: string[] = [
 ];
 
 export const ROADMAP_TODO: RoadmapTodoGroup[] = [
-  {
-    page: '游戏机制',
-    items: ['暗痕、为王之证赚取'],
-  },
   {
     page: '夜王数据',
     items: ['风暴管束者'],

@@ -24,6 +24,7 @@ import Panel from '@/components/common/Panel';
 import styles from './gameMechanicsView.module.css';
 
 const { Title, Text } = Typography;
+const ExpeditionRewards = React.lazy(() => import('./ExpeditionRewards'));
 const RescueView = React.lazy(() => import('./RescueView'));
 
 interface GameMechanicsViewProps extends PageTabProps {
@@ -46,6 +47,7 @@ const GameMechanicsView: React.FC<GameMechanicsViewProps> = ({
           items={[
             { key: '游戏时间机制', label: '⏰ 游戏时间机制' },
             { key: '深夜模式评分规则', label: '🌌 深夜模式评分规则' },
+            { key: '暗痕、为王之证赚取', label: '🪙 暗痕、为王之证赚取' },
             { key: '回血量计算器', label: '❤️ 回血量计算器' },
             { key: '救人值', label: '🛟 救人值' },
             { key: '冲击力机制', label: '💥 冲击力机制' },
@@ -504,6 +506,14 @@ const GameMechanicsView: React.FC<GameMechanicsViewProps> = ({
                 </div>
               </div>
             </>
+          )}
+
+          {activeMechanicsTab === '暗痕、为王之证赚取' && (
+            <div id="expedition-rewards">
+              <React.Suspense fallback={<Spin aria-label="加载单局奖励" />}>
+                <ExpeditionRewards />
+              </React.Suspense>
+            </div>
           )}
 
           {activeMechanicsTab === '回血量计算器' && (

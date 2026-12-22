@@ -1,0 +1,323 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--theme-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.root h3,
+.root h4,
+.root p,
+.root dl,
+.root dd {
+  margin: 0;
+}
+
+.heading,
+.boss,
+.currency,
+.amount,
+.sources div,
+.totals > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heading {
+  justify-content: space-between;
+}
+
+.heading h3 {
+  font-size: 17px;
+  color: var(--color-text-1);
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.form {
+  display: grid;
+  align-content: start;
+  padding: 18px;
+  gap: 12px;
+}
+
+.fields,
+.settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.field,
+.formChoice,
+.outcome,
+.depth {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.settings :global(.ant-segmented-item-label) {
+  padding-inline: 4px;
+}
+
+.outcome {
+  grid-column: span 2;
+}
+
+.depth {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.fields {
+  padding-top: 12px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.field :global(.ant-input-number) {
+  width: 100%;
+}
+
+.root small,
+.form p,
+.details p,
+.caption,
+.sources {
+  font-size: 13px;
+  color: var(--theme-text-secondary);
+}
+
+.calculator .result {
+  background: var(--content-bg);
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: color-mix(in srgb, var(--theme-primary) 7%, var(--content-bg));
+}
+
+.totals > div {
+  padding-inline: 20px;
+  gap: 12px;
+}
+
+.totals > div + div {
+  border-inline-start: 1px solid var(--panel-border);
+}
+
+.totals strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--color-text-1);
+}
+
+.details {
+  padding: 14px 18px;
+}
+
+.details dl {
+  display: grid;
+  gap: 6px;
+  margin-block: 8px;
+}
+
+.details dl > div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 14px;
+}
+
+.details dt {
+  color: var(--theme-text-secondary);
+}
+
+.details b,
+.details h4,
+.amount b,
+.notes h4 {
+  color: var(--color-text-1);
+}
+
+.root .currentRow > td:not([rowspan]) {
+  background: color-mix(in srgb, var(--theme-primary) 8%, var(--content-bg));
+}
+
+.root .tip {
+  margin-bottom: 10px;
+}
+
+.root .caption {
+  margin-top: 8px;
+}
+
+.currency,
+.amount {
+  justify-content: center;
+}
+
+.currency {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.amount b {
+  min-width: 4ch;
+  text-align: end;
+  font-size: 15px;
+}
+
+.amount small {
+  min-width: 5ch;
+  text-align: start;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.notes p {
+  margin-top: 4px;
+}
+
+.sources {
+  overflow-wrap: anywhere;
+}
+
+.sources div {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+@media (max-width: 1199px) {
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 999px) {
+  .root .table :global(.ant-table) {
+    min-width: 0;
+  }
+
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .form,
+  .details {
+    padding: 12px;
+  }
+
+  .settings,
+  .fields {
+    gap: 8px;
+  }
+
+  .outcome {
+    grid-column: auto;
+  }
+
+  .settings {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .formChoice,
+  .depth {
+    grid-column: 1 / -1;
+  }
+
+  .details dl > div {
+    gap: 8px;
+  }
+
+  .form,
+  .details,
+  .root .table :global(.ant-table-cell) {
+    font-size: 13px;
+  }
+
+  .field small,
+  .pair div > small {
+    display: block;
+  }
+
+  .root .table :global(.ant-table-cell) {
+    padding: 8px 4px;
+  }
+
+  .currency {
+    font-size: 13px;
+    gap: 3px;
+    flex-wrap: wrap;
+    white-space: nowrap;
+  }
+
+  .currency img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pair {
+    display: grid;
+    gap: 6px;
+  }
+
+  .amount {
+    flex-wrap: wrap;
+    gap: 0 4px;
+  }
+
+  .amount b,
+  .amount small {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings > div {
+    grid-template-columns: 5em minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+  }
+
+  .totals > div {
+    padding-inline: 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .totals img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .totals strong {
+    font-size: 21px;
+  }
+}

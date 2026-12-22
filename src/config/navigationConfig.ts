@@ -66,7 +66,7 @@ export const NAV_PAGES: NavPage[] = [
     slug: 'game-mechanics',
     label: '游戏机制',
     icon: '⚙️',
-    desc: '时间轴、缩圈、卢恩、深夜评分、血量计算器、救人值、冲击力与仇恨机制',
+    desc: '时间轴、缩圈、卢恩、深夜评分、暗痕与为王之证、血量计算器、救人值、冲击力与仇恨机制',
     badges: ['通用', '工具'],
     group: '对局规则',
     sections: [
@@ -83,6 +83,12 @@ export const NAV_PAGES: NavPage[] = [
         label: '🌌 深夜模式评分规则',
         anchorId: 'deep-night-rating-rules',
         tabKey: '深夜模式评分规则',
+      },
+      {
+        key: '暗痕、为王之证赚取',
+        label: '🪙 暗痕、为王之证赚取',
+        anchorId: 'expedition-rewards',
+        tabKey: '暗痕、为王之证赚取',
       },
       { key: '血量恢复计算器', label: '❤️ 血量恢复计算器', anchorId: 'recovery-calculator', tabKey: '回血量计算器' },
       { key: '救人值', label: '🛟 救人值', anchorId: 'rescue-value', tabKey: '救人值' },
