@@ -112,10 +112,10 @@
 
 ![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=white&style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?logo=typescript&logoColor=white&style=flat-square)
-![Vite](https://img.shields.io/badge/Vite-8.3.8-646CFF?logo=vite&logoColor=white&style=flat-square)
-![Ant Design](https://img.shields.io/badge/Ant%20Design-6.7.2-0170FE?logo=ant-design&logoColor=white&style=flat-square)
-![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white&style=flat-square)
-![oxlint](https://img.shields.io/badge/oxlint-1.95.0-8B5CF6?style=flat-square)
+![Vite](https://img.shields.io/badge/Vite-8.4.5-646CFF?logo=vite&logoColor=white&style=flat-square)
+![Ant Design](https://img.shields.io/badge/Ant%20Design-6.7.4-0170FE?logo=ant-design&logoColor=white&style=flat-square)
+![Node.js](https://img.shields.io/badge/Node.js-26-339933?logo=node.js&logoColor=white&style=flat-square)
+![oxlint](https://img.shields.io/badge/oxlint-1.99.0-8B5CF6?style=flat-square)
 
 纯前端 SPA：React 19 + TypeScript + Vite 8（Rolldown 打包），UI 基于 Ant Design 6，静态 JSON 数据按页面分组懒加载，部署于 GitHub Pages。页面内集成 [giscus](https://giscus.app) 评论（基于 GitHub Discussions）。
 
@@ -123,8 +123,17 @@
 
 ### 环境要求
 
-- Node.js `24.x`，项目使用的版本见 [.nvmrc](.nvmrc)。nvm-windows 可执行 `nvm use 24.22.1`。
-- pnpm `11.28.5`，版本固定在 [package.json](package.json) 的 `packageManager` 字段。已有 Node.js 的环境可用 `npm install -g pnpm@11.28.5` 安装 pnpm。
+- Node.js `>=26.13.1 <27`，开发版本见 [.nvmrc](.nvmrc)。使用 nvm-windows 时，可用 `nvm install 26.15.1` 安装。
+- pnpm `11.28.5`，版本固定在 [package.json](package.json) 的 `packageManager` 字段。
+
+使用 nvm-windows 时，在仓库根目录的 PowerShell 中执行以下命令，即可只为当前终端选择项目的 Node.js 版本，保留系统默认版本。
+
+```powershell
+$nodeHome = Join-Path $env:NVM_HOME ('v' + (Get-Content -Raw -LiteralPath .nvmrc).Trim())
+$env:Path = "$nodeHome;$env:Path"
+```
+
+选好 Node.js 版本后，如果该版本下尚未安装 pnpm，可执行 `npm install -g pnpm@11.28.5`。
 
 ### 快速开始
 

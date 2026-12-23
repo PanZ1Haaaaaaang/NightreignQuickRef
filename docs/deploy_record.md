@@ -32,7 +32,7 @@ GitHub Release 记录源码版本。更新线上站点需另行执行下方的 [
 
 ## 环境与本地预览
 
-使用 Node.js 24 和 pnpm。项目使用的 Node 版本见 [.nvmrc](../.nvmrc)，pnpm 版本见 [package.json](../package.json) 的 `packageManager`。按锁文件安装依赖时会一并安装 `gh-pages`。
+使用 [.nvmrc](../.nvmrc) 指定的 Node.js 26 版本和 [package.json](../package.json) 中 `packageManager` 指定的 pnpm 版本。使用 nvm-windows 时，可按[环境要求](../README.md#环境要求)只在当前终端切换版本。按锁文件安装依赖时会一并安装 `gh-pages`。
 
 ```bash
 pnpm install --frozen-lockfile
